@@ -1,0 +1,1376 @@
+/* ==========================================================================
+          HEADER, MOBILE NAV & FOOTER
+========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LOCAL TOKENS
+-------------------------------------------------------------------------- */
+:root {
+  --hf-top: 0px;
+  --hf-bar-h: var(--header-height);
+  --hf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Header / mobile menu tokens (light) */
+.site-header,
+.nav-overlay {
+  --hf-accent: var(--brand-maroon);
+  --hf-gradient: linear-gradient(90deg, var(--brand-blue), var(--brand-maroon));
+  /* Cursor light (all subtle on purpose):
+     --hf-comet   = thin streak of light that travels along the bar's edge
+     --hf-ambient = strength of the very soft tint under the cursor */
+  --hf-glow-a: var(--brand-blue);
+  --hf-glow-b: var(--brand-maroon);
+  --hf-ambient: 8%;
+  --hf-ambient-shape: ellipse 320px 150px;
+  --hf-comet: linear-gradient(
+    90deg,
+    transparent,
+    var(--brand-blue) 30%,
+    var(--brand-maroon) 70%,
+    transparent
+  );
+}
+
+/* Header / mobile menu tokens (dark): maroon is lightened with brand white so
+   it stays readable on dark backgrounds (plain maroon is only ~2.3:1 there). */
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .nav-overlay {
+  --hf-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
+  --hf-gradient: linear-gradient(90deg, var(--brand-white), var(--hf-accent));
+  --hf-ambient: 45%;
+  --hf-comet: linear-gradient(
+    90deg,
+    transparent,
+    var(--brand-white) 30%,
+    var(--hf-accent) 70%,
+    transparent
+  );
+}
+
+/* Footer tokens (the footer background is dark in both themes) */
+.site-footer {
+  --hf-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
+  --hf-gradient: linear-gradient(90deg, var(--hf-accent), var(--brand-white));
+  --ft-muted: color-mix(in srgb, var(--footer-text) 72%, transparent);
+  --ft-line: color-mix(in srgb, var(--footer-text) 15%, transparent);
+  --hf-glow-a: color-mix(in srgb, var(--brand-blue) 55%, var(--brand-white));
+  --hf-glow-b: var(--brand-maroon);
+  --hf-ambient: 14%;
+  --hf-ambient-shape: circle 300px;
+  --hf-comet: linear-gradient(
+    90deg,
+    transparent,
+    var(--hf-accent) 35%,
+    var(--brand-white) 65%,
+    transparent
+  );
+}
+
+/* --------------------------------------------------------------------------
+   2. SHARED: skip link, focus, cursor glow layer
+-------------------------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: calc(var(--z-header) + 10);
+  padding: 10px 16px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--btn-primary-text);
+  background: var(--btn-primary-bg);
+  border: 1px solid var(--btn-primary-border);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+  transition: transform var(--transition);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.site-footer a:focus-visible,
+.site-footer button:focus-visible,
+.skip-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.site-footer a:focus-visible,
+.site-footer button:focus-visible {
+  outline-color: var(--brand-white);
+}
+
+/* The light layers: always behind content, never catch the pointer */
+.site-header__glow,
+.site-footer__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  background: radial-gradient(
+    var(--hf-ambient-shape) at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--hf-glow-a) calc(var(--hf-ambient) * 1), transparent) 0%,
+    color-mix(in srgb, var(--hf-glow-a) calc(var(--hf-ambient) * 0.45), transparent) 45%,
+    color-mix(in srgb, var(--hf-glow-a) calc(var(--hf-ambient) * 0.1), transparent) 80%,
+    transparent 100%
+  );
+}
+
+.site-header__glow::before,
+.site-footer__glow::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--mx, 50%) - 180px);
+  width: 360px;
+  height: 2px;
+  background: var(--hf-comet);
+}
+
+.site-header__glow::before {
+  bottom: 0;
+}
+
+.site-footer__glow::before {
+  top: 0;
+}
+
+.site-footer__glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--footer-text) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--footer-text) 16%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(circle 210px at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 210px at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%);
+}
+
+.site-header.is-glow-active .site-header__glow,
+.site-footer.is-glow-active .site-footer__glow {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. HEADER
+-------------------------------------------------------------------------- */
+body {
+  padding-top: var(--header-height);
+}
+
+.site-header {
+  position: fixed;
+  top: var(--hf-top);
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  height: var(--hf-bar-h);
+  /* full-width bar, content aligned with the 1280px .container */
+  padding-inline: max(2.5%, calc((100% - 1280px) / 2));
+  font-size: 1.4rem;
+  background: var(--header-bg); /* fallback when glass is unsupported */
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    height var(--transition),
+    backdrop-filter var(--transition),
+    -webkit-backdrop-filter var(--transition);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: color-mix(in srgb, var(--bg-primary) 55%, transparent);
+    border-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+  }
+
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--bg-primary) 80%, transparent);
+    border-color: color-mix(in srgb, var(--text-primary) 14%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+
+.site-header.is-scrolled {
+  height: calc(var(--hf-bar-h) - 10px);
+  box-shadow: var(--shadow-md);
+}
+
+.site-header__logo,
+.site-nav,
+.nav-toggle {
+  position: relative;
+  z-index: 1;
+}
+
+.site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: calc(var(--hf-bar-h) - 26px);
+  transition: transform 0.45s var(--hf-ease);
+}
+
+.site-header__logo img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+/* Desktop navigation */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 14px);
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.site-nav__link {
+  position: relative;
+  display: block;
+  padding: 10px 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  transition:
+    color var(--transition),
+    transform 0.4s var(--hf-ease);
+}
+
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hf-gradient);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s var(--hf-ease);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible,
+.site-nav__link.is-active {
+  color: var(--text-primary);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  transform: translateY(-1px);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after,
+.site-nav__link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.site-nav__link {
+  border-radius: var(--radius-sm);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+/* Services dropdown (desktop) */
+.site-nav__item {
+  position: relative;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav__chevron {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s var(--hf-ease);
+}
+
+.has-dropdown:hover .site-nav__chevron,
+.has-dropdown:focus-within .site-nav__chevron {
+  transform: rotate(180deg);
+}
+
+.site-nav__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  min-width: 250px;
+  margin-top: 12px;
+  padding: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--hf-ease),
+    visibility 0s linear 0.3s;
+}
+
+/* invisible bridge so the menu stays open while the mouse crosses the gap */
+.site-nav__dropdown::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.has-dropdown:hover .site-nav__dropdown,
+.has-dropdown:focus-within .site-nav__dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--hf-ease),
+    visibility 0s;
+}
+
+.site-nav__sublink {
+  display: block;
+  padding: 11px 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    padding-left 0.4s var(--hf-ease);
+}
+
+.site-nav__sublink:hover,
+.site-nav__sublink:focus-visible {
+  padding-left: 20px;
+  color: var(--hf-accent);
+  background: var(--bg-hover);
+}
+
+/* Theme toggle (header + mobile menu) */
+.theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    border-color var(--transition),
+    transform 0.4s var(--hf-ease);
+}
+
+.theme-toggle:hover {
+  background: var(--bg-hover);
+  border-color: var(--hf-accent);
+  transform: translateY(-1px);
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform 0.6s var(--hf-ease),
+    opacity 0.3s ease;
+}
+
+/* Light theme (default): show the moon (switches to dark) */
+.theme-toggle__icon--moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.theme-toggle__icon--sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+/* Dark theme: show the sun (switches to light) */
+[data-theme="dark"] .theme-toggle__icon--moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+[data-theme="dark"] .theme-toggle__icon--sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+/* Hamburger */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.nav-toggle:hover {
+  background: var(--bg-hover);
+  border-color: var(--hf-accent);
+}
+
+.nav-toggle__line {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  margin-left: -10px;
+  background: currentColor;
+  border-radius: 2px;
+  transition:
+    transform 0.5s var(--hf-ease),
+    opacity 0.25s ease,
+    width 0.3s ease;
+}
+
+.nav-toggle__line:nth-child(1) {
+  transform: translateY(-6px);
+}
+
+.nav-toggle__line:nth-child(2) {
+  width: 14px;
+  margin-left: -10px;
+}
+
+.nav-toggle__line:nth-child(3) {
+  transform: translateY(6px);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(1) {
+  transform: translateY(0) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(3) {
+  transform: translateY(0) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------------------
+   4. MOBILE NAVIGATION: the SAME <nav class="site-nav"> becomes a drawer
+   (desktop = inline bar, <=991px = slide-in panel under the header bar)
+-------------------------------------------------------------------------- */
+html.has-mobile-nav,
+html.has-mobile-nav body {
+  overflow: hidden;
+}
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-header) - 1); /* above the page, below the header */
+  background: color-mix(in srgb, var(--footer-bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.nav-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, visibility 0s;
+}
+
+.site-nav__tools {
+  display: flex;
+  align-items: center;
+}
+
+.site-nav__label {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   4b. BACK TO TOP (progress ring fills while you scroll)
+-------------------------------------------------------------------------- */
+.back-to-top {
+  --bt-accent: var(--brand-maroon);
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 32px);
+  z-index: calc(var(--z-header) - 2);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  color: var(--text-primary);
+  background: conic-gradient(var(--bt-accent) calc(var(--progress, 0) * 360deg), var(--border) 0);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.9);
+  transition: opacity 0.35s ease, transform 0.5s var(--hf-ease), visibility 0s linear 0.35s;
+}
+
+[data-theme="dark"] .back-to-top {
+  --bt-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
+}
+
+.back-to-top::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: var(--bg-card);
+  border-radius: 50%;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.back-to-top svg {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s var(--hf-ease);
+}
+
+.back-to-top:hover svg {
+  transform: translateY(-3px);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   5. FOOTER
+-------------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(56px, 8vw, 104px);
+  font-size: 1.5rem;
+  color: var(--footer-text);
+  background-color: var(--footer-bg);
+  background-image:
+    radial-gradient(55% 70% at 100% 100%, color-mix(in srgb, var(--brand-maroon) 26%, transparent), transparent 70%),
+    radial-gradient(45% 60% at 0% 0%, color-mix(in srgb, var(--brand-white) 6%, transparent), transparent 70%);
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+/* Brand-coloured top edge */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--brand-maroon) 25%,
+    color-mix(in srgb, var(--brand-blue) 55%, var(--brand-white)) 75%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.site-footer__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 4vw, 64px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.site-footer__col {
+  min-width: 0;
+}
+
+.site-footer__title {
+  position: relative;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--footer-text);
+}
+
+.site-footer__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 32px;
+  height: 2px;
+  background: var(--hf-gradient);
+}
+
+/* Column 1 */
+.site-footer__brand-logo {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 8px 14px;
+  background: var(--brand-white);
+  border-radius: var(--radius-sm);
+  transition: transform 0.45s var(--hf-ease);
+}
+
+.site-footer__brand-logo:hover {
+  transform: translateY(-2px);
+}
+
+.site-footer__brand-logo img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
+.site-footer__about {
+  max-width: 40ch;
+  margin-bottom: 28px;
+  font-size: 1.5rem;
+  line-height: 1.75;
+  color: var(--ft-muted);
+}
+
+.site-footer__social {
+  display: flex;
+  gap: 10px;
+}
+
+.site-footer__social a {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--footer-text);
+  border: 1px solid var(--ft-line);
+  border-radius: var(--radius-sm);
+  transition:
+    transform 0.4s var(--hf-ease),
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.site-footer__social a:hover {
+  background: var(--brand-maroon);
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.site-footer__social svg,
+.site-footer__contact-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-footer__contact-icon svg {
+  color: white;
+}
+
+/* Columns 2 + 3: links */
+.site-footer__list {
+  display: grid;
+  gap: 12px;
+}
+
+.site-footer__link {
+  position: relative;
+  padding-left: 0;
+  font-size: 1.5rem;
+  color: var(--ft-muted);
+  transition:
+    color var(--transition),
+    padding-left 0.4s var(--hf-ease);
+}
+
+.site-footer__link::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--hf-gradient);
+  transition: width 0.4s var(--hf-ease);
+}
+
+.site-footer__link:hover,
+.site-footer__link:focus-visible {
+  padding-left: 22px;
+  color: var(--footer-text);
+}
+
+.site-footer__link:hover::before,
+.site-footer__link:focus-visible::before {
+  width: 14px;
+}
+
+/* Column 4: contact */
+.site-footer__contact {
+  display: grid;
+  gap: 18px;
+  font-style: normal;
+}
+
+.site-footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--ft-muted);
+}
+
+.site-footer__contact-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  color: var(--hf-accent);
+  border: 1px solid var(--ft-line);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.site-footer__contact-item:hover .site-footer__contact-icon {
+  background: var(--brand-maroon);
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  transition: 0.5s;
+  cursor: pointer;
+}
+
+.site-footer__contact-text {
+  padding-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.site-footer__contact-text a {
+  color: inherit;
+  background: linear-gradient(var(--footer-text), var(--footer-text)) left bottom / 0 1px no-repeat;
+  transition:
+    color var(--transition),
+    background-size 0.45s var(--hf-ease);
+}
+
+.site-footer__contact-text a:hover {
+  color: var(--footer-text);
+  background-size: 100% 1px;
+}
+
+/* Bottom row */
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--ft-line);
+}
+
+.site-footer__copy {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--ft-muted);
+}
+
+/* --------------------------------------------------------------------------
+   6. THEME SWITCH TRANSITION (class toggled briefly by JS)
+-------------------------------------------------------------------------- */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 0.35s !important;
+  transition-delay: 0s !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. RESPONSIVE
+-------------------------------------------------------------------------- */
+@media only screen and (max-width: 1100px) {
+  .site-nav__link {
+    padding-inline: 11px;
+  }
+
+  .site-nav__link::after {
+    left: 11px;
+    right: 11px;
+  }
+}
+
+/* Tablet: brand + contact full width, the two link lists side by side */
+@media only screen and (max-width: 1100px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px clamp(24px, 5vw, 48px);
+  }
+
+  .site-footer__col--brand,
+  .site-footer__grid > .site-footer__col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__about {
+    max-width: 60ch;
+  }
+
+  /* contact items sit in a row instead of a tall stack */
+  .site-footer__contact {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px 24px;
+  }
+}
+
+/* Switch to the slide-in menu */
+@media only screen and (max-width: 991px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: min(100%, 420px);
+    height: calc(100vh - 100%);
+    height: calc(100dvh - 100%);
+    padding: 8px clamp(20px, 6vw, 32px) 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--bg-primary);
+    background-image:
+      radial-gradient(90% 38% at 100% 0%, color-mix(in srgb, var(--brand-maroon) 12%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--bg-primary), var(--bg-secondary));
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.5s var(--hf-ease), visibility 0s linear 0.5s;
+  }
+
+  .site-nav.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.5s var(--hf-ease), visibility 0s;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  /* staggered entrance: opacity + transform only, so hover colours stay instant */
+  .site-nav__list > li,
+  .site-nav__tools {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+
+  .site-nav.is-open .site-nav__list > li,
+  .site-nav.is-open .site-nav__tools {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.45s ease calc(0.12s + var(--i, 0) * 0.06s),
+      transform 0.6s var(--hf-ease) calc(0.12s + var(--i, 0) * 0.06s);
+  }
+
+  .site-nav__link {
+    justify-content: space-between;
+    padding: 18px 0;
+    font-size: clamp(2rem, 5vw, 2.4rem);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .site-nav__link::after {
+    display: none;
+  }
+
+  .site-nav__link.is-active {
+    color: var(--hf-accent);
+  }
+
+  /* Services becomes an accordion (tap to open) */
+  .site-nav .has-dropdown .site-nav__dropdown {
+    position: static;
+    min-width: 0;
+    max-height: 0;
+    margin: 0;
+    padding: 0 0 0 4px;
+    overflow: hidden;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: hidden;
+    transform: none;
+    transition: max-height 0.45s var(--hf-ease), visibility 0s linear 0.45s;
+  }
+
+  .site-nav .has-dropdown.is-expanded .site-nav__dropdown {
+    max-height: 320px;
+    visibility: visible;
+    transition: max-height 0.45s var(--hf-ease), visibility 0s;
+  }
+
+  .site-nav__dropdown::before {
+    display: none;
+  }
+
+  .site-nav .has-dropdown:hover .site-nav__chevron,
+  .site-nav .has-dropdown:focus-within .site-nav__chevron {
+    transform: none;
+  }
+
+  .site-nav .has-dropdown.is-expanded .site-nav__chevron {
+    transform: rotate(180deg);
+  }
+
+  .site-nav__chevron {
+    width: 20px;
+    height: 20px;
+  }
+
+  .site-nav__sublink {
+    padding: 12px 0 12px 18px;
+    font-size: 1.7rem;
+    color: var(--text-secondary);
+    background: none;
+  }
+
+  .site-nav__sublink:hover,
+  .site-nav__sublink:focus-visible {
+    padding-left: 24px;
+    background: none;
+  }
+
+  .site-nav__tools {
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 28px;
+  }
+
+  .site-nav__label {
+    display: block;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+}
+
+@media only screen and (max-width: 599px) {
+  .site-footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .site-footer__contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-footer__title {
+    margin-bottom: 20px;
+  }
+}
+
+@media only screen and (max-width: 359px) {
+  .site-header {
+    gap: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. TOUCH DEVICES + REDUCED MOTION
+   No cursor tracking here: show a calm, static brand glow instead.
+-------------------------------------------------------------------------- */
+@media not all and (hover: hover) and (pointer: fine) {
+  .site-header__glow,
+  .site-footer__glow {
+    --mx: 82%;
+    --my: 0%;
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__glow,
+  .site-footer__glow {
+    --mx: 82%;
+    --my: 0%;
+    opacity: 0.85;
+  }
+
+  .skip-link,
+  .site-header,
+  .site-header *,
+  .site-header *::before,
+  .site-header *::after,
+  .nav-overlay,
+  .site-footer,
+  .site-footer *,
+  .site-footer *::before,
+  .site-footer *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .site-nav__list > li,
+  .site-nav__tools {
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-footer.has-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   9. HOME PAGE ONLY: HERO (Vimeo background video) + TRANSPARENT HEADER
+   Needs <body class="has-hero"> on the page.
+   ========================================================================== */
+
+/* The hero sits under the fixed header, so remove the header-height spacer */
+body.has-hero {
+  padding-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   9a. HERO
+-------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-height) + 24px) 0 64px;
+  overflow: hidden;
+  color: var(--brand-white);
+  background-color: #0a0d18; /* shown while the video loads */
+}
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none; /* video is decorative, never steals clicks/scroll */
+}
+
+/* "cover" behaviour for a 16:9 iframe */
+.hero__video iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw; /* 16:9 */
+  min-width: 177.78vh; /* 16:9 */
+  min-height: 100%;
+  border: 0;
+  transform: translate(-50%, -50%);
+}
+
+/* dark brand-tinted overlay: keeps text and the transparent header readable */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(10, 13, 24, 0.65) 0%, rgba(10, 13, 24, 0.25) 35%, rgba(10, 13, 24, 0.7) 100%),
+    linear-gradient(135deg, color-mix(in srgb, var(--brand-blue) 55%, transparent), color-mix(in srgb, var(--brand-maroon) 30%, transparent));
+}
+
+/* heading kept for SEO/screen readers only, not visible */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero__content {
+  max-width: 760px;
+}
+
+.hero__eyebrow {
+  margin-bottom: 16px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--brand-maroon) 45%, var(--brand-white));
+}
+
+.hero__title {
+  margin-bottom: 20px;
+  font-size: clamp(3.4rem, 6vw, 6.4rem);
+  color: var(--brand-white);
+}
+
+.hero__text {
+  max-width: 56ch;
+  margin-bottom: 32px;
+  font-size: clamp(1.6rem, 1.6vw, 2rem);
+  color: color-mix(in srgb, var(--brand-white) 85%, transparent);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero__btn {
+  padding: 14px 28px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--btn-secondary-text);
+  background: var(--btn-secondary-bg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.hero__btn:hover,
+.hero__btn:focus-visible {
+  background: var(--btn-secondary-hover);
+  transform: translateY(-2px);
+}
+
+.hero__btn--ghost {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--brand-white) 55%, transparent);
+}
+
+.hero__btn--ghost:hover,
+.hero__btn--ghost:focus-visible {
+  background: color-mix(in srgb, var(--brand-white) 14%, transparent);
+}
+
+.hero a:focus-visible {
+  outline: 2px solid var(--brand-white);
+  outline-offset: 3px;
+}
+
+/* People who prefer less motion get a still hero instead of a looping video */
+@media (prefers-reduced-motion: reduce) {
+  .hero__video {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9b. HEADER ON HOME: transparent at the top, solid/glass once scrolled
+   (.is-scrolled is toggled by the JS at 24px of scroll)
+-------------------------------------------------------------------------- */
+body.has-hero .site-header:not(.is-scrolled) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* keeps a non-transparent logo image looking tidy */
+body.has-hero .site-header:not(.is-scrolled) .site-header__logo img {
+  border-radius: var(--radius-sm);
+}
+
+/* white controls while the header floats over the video */
+body.has-hero .site-header:not(.is-scrolled) .theme-toggle,
+body.has-hero .site-header:not(.is-scrolled) .nav-toggle {
+  color: var(--brand-white);
+  border-color: color-mix(in srgb, var(--brand-white) 40%, transparent);
+}
+
+body.has-hero .site-header:not(.is-scrolled) .theme-toggle:hover,
+body.has-hero .site-header:not(.is-scrolled) .nav-toggle:hover {
+  background: color-mix(in srgb, var(--brand-white) 14%, transparent);
+}
+
+/* white nav links on desktop only (on mobile they live inside the drawer) */
+@media only screen and (min-width: 992px) {
+  body.has-hero .site-header:not(.is-scrolled) .site-nav__link {
+    color: var(--brand-white);
+  }
+
+  body.has-hero .site-header:not(.is-scrolled) .site-nav__link:hover,
+  body.has-hero .site-header:not(.is-scrolled) .site-nav__link:focus-visible {
+    background: color-mix(in srgb, var(--brand-white) 12%, transparent);
+  }
+
+  body.has-hero .site-header:not(.is-scrolled) .site-nav__link::after {
+    background: linear-gradient(90deg, var(--brand-white), var(--brand-white));
+  }
+}
+
+/* Mobile menu open while still at the top: give the bar a solid background */
+html.has-mobile-nav body.has-hero .site-header:not(.is-scrolled) {
+  background: var(--bg-primary);
+  border-color: var(--border);
+}
+
+html.has-mobile-nav body.has-hero .site-header:not(.is-scrolled) .theme-toggle,
+html.has-mobile-nav body.has-hero .site-header:not(.is-scrolled) .nav-toggle {
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+/* ==========================================================================
+   10. INNER PAGES: fixed solid header (no video, no transparency)
+   Applies to every page that does NOT have <body class="has-hero">
+   (about, contact, services, gallery, projects...)
+   White in light mode, dark navy in dark mode.
+   ========================================================================== */
+body:not(.has-hero) .site-header,
+body:not(.has-hero) .site-header.is-scrolled {
+  background: var(--bg-primary);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body:not(.has-hero) .site-header.is-scrolled {
+  box-shadow: var(--shadow-md); /* slightly stronger shadow after scrolling */
+}

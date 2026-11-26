@@ -1,0 +1,1150 @@
+/* ==========================================================================
+   TECHNOMECH – OUR SERVICES SECTION
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LOCAL TOKENS
+   Dark mode: plain brand blue/maroon are too dark to read on the dark
+   background, so they are lightened with brand white (no new hues).
+-------------------------------------------------------------------------- */
+.sv {
+  --sv-blue: var(--brand-blue);
+  --sv-maroon: var(--brand-maroon);
+  --sv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sv-ambient: 8%;
+}
+
+[data-theme="dark"] .sv {
+  /* Fallback for older browsers (mix with white) */
+  --sv-blue: color-mix(in srgb, var(--brand-blue) 55%, var(--brand-white));
+  --sv-maroon: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
+  --sv-ambient: 14%;
+}
+
+/* Modern browsers: the SAME brand hues, just brighter and still saturated,
+   instead of washing them out with white. Contrast on the dark cards:
+   maroon about 5:1, blue about 7:1. */
+@supports (color: oklch(from red l c h)) {
+  [data-theme="dark"] .sv {
+    --sv-blue: oklch(from var(--brand-blue) 0.74 0.1 h);
+    --sv-maroon: oklch(from var(--brand-maroon) 0.67 0.15 h);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. SECTION SHELL
+   (the class selector deliberately overrides global.css `section` padding)
+-------------------------------------------------------------------------- */
+.sv {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.sv__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. DECORATIVE BACKGROUND (always behind content, never catches the pointer)
+-------------------------------------------------------------------------- */
+.sv__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Soft corner tints */
+.sv__bg::before,
+.sv__bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(10px);
+}
+
+.sv__bg::before {
+  top: -12%;
+  right: -8%;
+  width: min(52vw, 720px);
+  height: min(52vw, 720px);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--sv-maroon) 10%, transparent),
+    transparent 68%
+  );
+}
+
+.sv__bg::after {
+  bottom: -18%;
+  left: -10%;
+  width: min(56vw, 760px);
+  height: min(56vw, 760px);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--sv-blue) 9%, transparent),
+    transparent 68%
+  );
+}
+
+/* Cursor-following ambient tint (JS sets --sv-mx / --sv-my) */
+.sv__ambient {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+  background: radial-gradient(
+    ellipse 460px 300px at var(--sv-mx, 50%) var(--sv-my, 40%),
+    color-mix(in srgb, var(--sv-blue) var(--sv-ambient), transparent) 0%,
+    color-mix(
+        in srgb,
+        var(--sv-blue) calc(var(--sv-ambient) * 0.4),
+        transparent
+      )
+      50%,
+    transparent 100%
+  );
+}
+
+.sv.is-tracking .sv__ambient {
+  opacity: 1;
+}
+
+/* Engineering "blueprint" dot grid, fading out from the top-right */
+.sv__dots {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(46vw, 560px);
+  height: 340px;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text-primary) 20%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 100% 0%,
+    #000 0%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 70%);
+  opacity: 0.55;
+}
+
+/* Corner curves */
+.sv__curve {
+  position: absolute;
+  display: block;
+  height: auto;
+  fill: none;
+}
+
+.sv__curve--tl {
+  top: 0;
+  left: 0;
+  width: min(30vw, 380px);
+  transform-origin: 0 0;
+  animation: sv-float-a 18s ease-in-out infinite alternate;
+}
+
+.sv__curve--tr {
+  top: 0;
+  right: 0;
+  width: min(34vw, 430px);
+  transform-origin: 100% 0;
+  animation: sv-float-b 22s ease-in-out infinite alternate;
+}
+
+.sv__curve-blue {
+  fill: var(--brand-blue);
+}
+
+.sv__curve-maroon {
+  fill: var(--brand-maroon);
+}
+
+.sv__curve-line {
+  stroke: var(--brand-white);
+  stroke-width: 1.5;
+  opacity: 0.35;
+}
+
+.sv__curve-soft {
+  fill: color-mix(in srgb, var(--sv-maroon) 7%, transparent);
+}
+
+.sv__curve-line--soft {
+  stroke: var(--sv-maroon);
+  stroke-width: 1;
+  opacity: 0.3;
+}
+
+/* Bottom wave lines: each group = static base line + a light that flows along it */
+.sv__waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(110px, 16vw, 220px);
+}
+
+.sv__wavegrp {
+  animation: sv-drift 14s ease-in-out infinite alternate;
+}
+
+.sv__wavegrp--1 {
+  --sv-w: var(--sv-blue);
+}
+
+.sv__wavegrp--2 {
+  --sv-w: var(--sv-maroon);
+  animation-duration: 18s;
+  animation-direction: alternate-reverse;
+}
+
+.sv__wavegrp--3 {
+  --sv-w: var(--sv-blue);
+  animation-duration: 22s;
+}
+
+.sv__wave,
+.sv__wave-flow {
+  fill: none;
+  stroke: var(--sv-w);
+  vector-effect: non-scaling-stroke;
+}
+
+.sv__wave {
+  stroke-width: 1.2;
+  opacity: 0.26;
+}
+
+.sv__wavegrp--3 .sv__wave {
+  opacity: 0.17;
+}
+
+.sv__wave-flow {
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 150 850;
+  opacity: 0.85;
+  animation: sv-flow-wave 9s linear infinite;
+}
+
+.sv__wavegrp--2 .sv__wave-flow {
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+
+.sv__wavegrp--3 .sv__wave-flow {
+  animation-duration: 15s;
+  animation-delay: -8s;
+  opacity: 0.6;
+}
+
+/* Top-right lines: a light that travels along each curve */
+.sv__flow {
+  fill: none;
+  stroke: var(--sv-maroon);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 16 84;
+  opacity: 0.85;
+  animation: sv-flow 7s linear infinite;
+}
+
+.sv__flow--2 {
+  stroke: var(--sv-blue);
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+@keyframes sv-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sv-flow-wave {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sv-float-a {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(8px, 10px, 0) rotate(0.8deg);
+  }
+}
+
+@keyframes sv-float-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-10px, 8px, 0) scale(1.03);
+  }
+}
+
+@keyframes sv-drift {
+  from {
+    transform: translate3d(-60px, 0, 0);
+  }
+  to {
+    transform: translate3d(60px, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. SECTION HEADER
+-------------------------------------------------------------------------- */
+.sv__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sv__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 22px 9px 18px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--sv-blue) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sv-blue) 18%, transparent);
+  border-radius: var(--radius-pill);
+}
+
+.sv__pill-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  background: var(--sv-maroon);
+  border-radius: 50%;
+}
+
+.sv__pill-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--sv-maroon);
+  animation: sv-pulse 2.6s ease-out infinite;
+}
+
+@keyframes sv-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.sv__title {
+  margin: 16px 0 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.sv__title-accent {
+  color: var(--sv-maroon);
+}
+
+.sv__lead {
+  max-width: 60ch;
+ font-size: clamp(1.1rem, 0.9rem + 0.5vw, 1.5rem);
+line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.sv__rule {
+  display: block;
+  width: 76px;
+  height: 4px;
+  margin-top: 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--sv-blue) 50%, var(--sv-maroon) 50%);
+}
+
+/* --------------------------------------------------------------------------
+   5. GRID
+-------------------------------------------------------------------------- */
+.sv__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: 56px; /* fixed: spacing never grows with screen width */
+}
+
+.sv__item {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. CARD
+   --sv-c is the card's accent: alternates blue / maroon.
+-------------------------------------------------------------------------- */
+.sv-card {
+  --sv-c: var(--sv-blue);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  height: 100%;
+  min-height: 196px;
+  padding: 30px;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  background-image: radial-gradient(
+    circle at 100% 100%,
+    color-mix(in srgb, var(--sv-c) 7%, transparent),
+    transparent 58%
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  /* 3D tilt: JS sets --rx / --ry from the cursor position */
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  will-change: transform;
+  transition:
+    transform 0.55s var(--sv-ease),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease,
+    background-color var(--transition);
+}
+
+.sv-card--maroon {
+  --sv-c: var(--sv-maroon);
+}
+
+/* Cursor spotlight inside the card (JS sets --mx / --my) */
+.sv-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--sv-c) 11%, transparent),
+    transparent 70%
+  );
+}
+
+/* Accent line that draws across the top edge on hover */
+.sv-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 3px;
+  background: var(--sv-c);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s var(--sv-ease);
+}
+
+.sv-card:hover,
+.sv-card:focus-within {
+  transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  border-color: color-mix(in srgb, var(--sv-c) 38%, var(--border));
+  box-shadow: var(--shadow-lg);
+}
+
+/* While the cursor moves over the card the tilt follows it quickly;
+   on leave the class is removed and the card eases back slowly. */
+.sv-card.is-tilting {
+  transition:
+    transform 0.14s ease-out,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease,
+    background-color var(--transition);
+}
+
+.sv-card:hover::before,
+.sv-card:focus-within::before {
+  opacity: 1;
+}
+
+.sv-card:hover::after,
+.sv-card:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* Icon container */
+.sv-card__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  color: var(--sv-c);
+  background: color-mix(in srgb, var(--sv-c) 10%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--sv-c) 18%, transparent);
+  border-radius: var(--radius-md);
+  transition:
+    transform 0.6s var(--sv-ease),
+    box-shadow 0.5s ease,
+    background-color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.sv-card__icon svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.7s var(--sv-ease);
+}
+
+/* Dark mode: a richer tinted tile so the icon colour pops */
+[data-theme="dark"] .sv-card__icon {
+  background: color-mix(in srgb, var(--sv-c) 16%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--sv-c) 34%, transparent);
+}
+
+[data-theme="dark"] .sv-card__arrow {
+  background: color-mix(in srgb, var(--sv-c) 14%, transparent);
+  border-color: color-mix(in srgb, var(--sv-c) 30%, transparent);
+}
+
+.sv-card:hover .sv-card__icon,
+.sv-card:focus-within .sv-card__icon {
+  transform: translateY(-2px) rotate(-4deg);
+  background: color-mix(in srgb, var(--sv-c) 16%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--sv-c) 45%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--sv-c) 10%, transparent);
+}
+
+.sv-card:hover .sv-card__icon svg,
+.sv-card:focus-within .sv-card__icon svg {
+  transform: scale(1.1) rotate(4deg);
+}
+
+/* Text */
+.sv-card__body {
+  min-width: 0;
+}
+
+.sv-card__index {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  font-variant-numeric: lining-nums;
+  color: var(--sv-c);
+}
+
+.sv-card__title {
+  margin-bottom: 10px;
+  padding-right: 52px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 1.2rem + 0.9vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+/* The link stretches over the whole card, so the entire card is clickable */
+.sv-card__link {
+  color: inherit;
+}
+
+.sv-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.sv-card__link:focus-visible {
+  outline: none;
+}
+
+.sv-card__link:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -3px;
+  border-radius: var(--radius-md);
+}
+
+.sv-card__text {
+  max-width: 34ch;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* Circular arrow button */
+.sv-card__arrow {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--sv-c);
+  background: color-mix(in srgb, var(--sv-c) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sv-c) 16%, transparent);
+  border-radius: 50%;
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.5s var(--sv-ease);
+}
+
+.sv-card__arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--sv-ease);
+}
+
+.sv-card:hover .sv-card__arrow,
+.sv-card:focus-within .sv-card__arrow {
+  background: color-mix(in srgb, var(--sv-c) 18%, transparent);
+  border-color: color-mix(in srgb, var(--sv-c) 45%, transparent);
+}
+
+.sv-card:hover .sv-card__arrow svg,
+.sv-card:focus-within .sv-card__arrow svg {
+  transform: translateX(4px);
+}
+
+/* Decorative illustration, bottom-right, kept faint and under the text */
+.sv-card__art {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  z-index: -1;
+  width: 124px;
+  height: auto;
+  fill: none;
+  stroke: var(--sv-c);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.24;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 100% 100%,
+    #000 22%,
+    transparent 66%
+  );
+  mask-image: radial-gradient(ellipse at 100% 100%, #000 22%, transparent 66%);
+  /* --tx / --ty: small parallax set by JS (moves opposite to the cursor) */
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+  transition:
+    transform 0.7s var(--sv-ease),
+    opacity 0.5s ease;
+  /* idle float uses the separate "translate" property, so it adds to the
+     transform above instead of fighting with it */
+  animation: sv-art-float 7s ease-in-out infinite alternate;
+}
+
+.sv__item:nth-child(even) .sv-card__art {
+  animation-delay: -3.5s;
+}
+
+/* Every line of the illustration breathes, one after another */
+.sv-card__art > * {
+  animation: sv-art-breathe 4.8s ease-in-out infinite;
+}
+
+.sv-card__art > :nth-child(2) {
+  animation-delay: -0.6s;
+}
+.sv-card__art > :nth-child(3) {
+  animation-delay: -1.2s;
+}
+.sv-card__art > :nth-child(4) {
+  animation-delay: -1.8s;
+}
+.sv-card__art > :nth-child(5) {
+  animation-delay: -2.4s;
+}
+.sv-card__art > :nth-child(6) {
+  animation-delay: -3s;
+}
+.sv-card__art > :nth-child(7) {
+  animation-delay: -3.6s;
+}
+.sv-card__art > :nth-child(n + 8) {
+  animation-delay: -4.2s;
+}
+
+/* Circles and ellipses (fans, gears, lenses, wheels) also pulse gently */
+.sv-card__art circle,
+.sv-card__art ellipse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    sv-art-breathe 4.8s ease-in-out infinite,
+    sv-art-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes sv-art-float {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -4px -7px;
+  }
+}
+
+@keyframes sv-art-breathe {
+  0%,
+  100% {
+    stroke-opacity: 1;
+  }
+  50% {
+    stroke-opacity: 0.3;
+  }
+}
+
+@keyframes sv-art-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.sv-card:hover .sv-card__art,
+.sv-card:focus-within .sv-card__art {
+  opacity: 0.46;
+  transform: translate(
+    calc(-6px + var(--tx, 0px)),
+    calc(-6px + var(--ty, 0px))
+  );
+}
+
+/* --------------------------------------------------------------------------
+   6b. ICON ANIMATIONS (each icon has its own idle motion that matches the service)
+-------------------------------------------------------------------------- */
+.sv-ico__gear,
+.sv-ico__drop-a,
+.sv-ico__drop-b,
+.sv-ico__back,
+.sv-ico__node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Mechanical: the gear turns slowly */
+.sv-ico__gear {
+  animation: sv-ico-spin 12s linear infinite;
+}
+
+/* Electrical: the bolt flickers like a live current */
+.sv-ico__bolt {
+  animation: sv-ico-flicker 3.4s ease-in-out infinite;
+}
+
+/* Plumbing: the two drops fall gently, one after the other */
+.sv-ico__drop-a {
+  animation: sv-ico-drip 2.6s ease-in-out infinite;
+}
+
+.sv-ico__drop-b {
+  animation: sv-ico-drip 2.6s ease-in-out -1.3s infinite;
+}
+
+/* Fire alarm: the bell rings, the signal arcs pulse */
+.sv-ico__bell {
+  transform-origin: 12px 3px;
+  animation: sv-ico-ring 3.4s ease-in-out infinite;
+}
+
+.sv-ico__ring {
+  animation: sv-ico-wave 3.4s ease-in-out infinite;
+}
+
+.sv-ico__ring--l {
+  animation-delay: 0.12s;
+}
+
+/* Interior: the chair back settles in and out */
+.sv-ico__back {
+  animation: sv-ico-settle 3.2s ease-in-out infinite;
+}
+
+/* Networking: nodes pulse in turn while data flows along the links */
+.sv-ico__node {
+  animation: sv-ico-node 2.4s ease-in-out infinite;
+}
+
+.sv-ico__node--b {
+  animation-delay: 0.8s;
+}
+
+.sv-ico__node--c {
+  animation-delay: 1.6s;
+}
+
+.sv-ico__link {
+  stroke-dasharray: 3 2;
+  animation: sv-ico-data 1.4s linear infinite;
+}
+
+@keyframes sv-ico-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sv-ico-flicker {
+  0%,
+  62%,
+  100% {
+    opacity: 1;
+    stroke-width: 1.7;
+  }
+  68% {
+    opacity: 0.35;
+  }
+  74% {
+    opacity: 1;
+    stroke-width: 2.5;
+  }
+  80% {
+    opacity: 0.5;
+    stroke-width: 1.7;
+  }
+  86% {
+    opacity: 1;
+    stroke-width: 2.3;
+  }
+}
+
+@keyframes sv-ico-drip {
+  0%,
+  100% {
+    transform: translateY(-1.2px);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(1.6px);
+    opacity: 0.55;
+  }
+}
+
+@keyframes sv-ico-ring {
+  0%,
+  52%,
+  100% {
+    transform: rotate(0deg);
+  }
+  8% {
+    transform: rotate(-16deg);
+  }
+  16% {
+    transform: rotate(14deg);
+  }
+  24% {
+    transform: rotate(-11deg);
+  }
+  32% {
+    transform: rotate(8deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  46% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes sv-ico-wave {
+  0%,
+  52%,
+  100% {
+    opacity: 1;
+  }
+  10%,
+  26% {
+    opacity: 0.1;
+  }
+  18%,
+  34% {
+    opacity: 1;
+  }
+}
+
+@keyframes sv-ico-settle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.4px);
+  }
+}
+
+@keyframes sv-ico-node {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.22);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sv-ico-data {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. SCROLL REVEAL
+   .sv--js is added by services.js, so everything is visible without JS.
+-------------------------------------------------------------------------- */
+.sv--js [data-sv-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.95s var(--sv-ease);
+}
+
+.sv--js .sv__rule[data-sv-reveal] {
+  transform: scaleX(0);
+  transform-origin: center;
+}
+
+.sv--js [data-sv-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE
+-------------------------------------------------------------------------- */
+
+/* Multi-column layouts: every row the same height, even when one title wraps */
+@media only screen and (min-width: 768px) {
+  .sv__grid {
+    grid-auto-rows: 1fr;
+  }
+}
+
+/* Tablet: 2 columns */
+@media only screen and (max-width: 1099px) {
+  .sv__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sv-card__text {
+    max-width: none;
+  }
+}
+
+/* Small tablet / large phone: 1 column, lighter decoration */
+@media only screen and (max-width: 767px) {
+  .sv__grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 40px;
+  }
+
+  .sv-card {
+    min-height: 0;
+    padding: 24px;
+    gap: 18px;
+  }
+
+  .sv-card__icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .sv-card__icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .sv-card__art {
+    width: 116px;
+  }
+
+  .sv__dots,
+  .sv__curve--tr,
+  .sv__curve-line {
+    display: none;
+  }
+
+  .sv__curve--tl {
+    width: 120px;
+  }
+
+  .sv__waves {
+    height: 90px;
+  }
+
+  .sv__pill {
+    padding: 8px 18px 8px 14px;
+    font-size: 1.2rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* Phones */
+@media only screen and (max-width: 479px) {
+  .sv-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px 20px 24px;
+  }
+
+  .sv-card__icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .sv-card__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .sv-card__arrow {
+    top: 20px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .sv-card__title {
+    padding-right: 0;
+  }
+
+  .sv-card__art {
+    width: 96px;
+    opacity: 0.18;
+  }
+
+  .sv__curve--tl {
+    width: 96px;
+  }
+}
+
+@media only screen and (max-width: 359px) {
+  .sv-card {
+    padding: 20px 16px 22px;
+  }
+
+  .sv-card__title {
+    font-size: 1.9rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. TOUCH DEVICES + REDUCED MOTION
+-------------------------------------------------------------------------- */
+@media not all and (hover: hover) and (pointer: fine) {
+  .sv__ambient,
+  .sv-card::before {
+    display: none;
+  }
+
+  /* No sticky hover lift on touch */
+  .sv-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+    border-color: var(--border);
+  }
+
+  .sv-card:hover::after {
+    transform: scaleX(0);
+  }
+
+  .sv-card:hover .sv-card__icon,
+  .sv-card:hover .sv-card__icon svg,
+  .sv-card:hover .sv-card__arrow svg,
+  .sv-card:hover .sv-card__art {
+    transform: none;
+  }
+
+  .sv-card:hover .sv-card__art {
+    opacity: 0.24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv *,
+  .sv *::before,
+  .sv *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .sv__ambient,
+  .sv-card::before {
+    display: none;
+  }
+
+  .sv--js [data-sv-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sv-card:hover,
+  .sv-card:focus-within {
+    transform: none;
+  }
+}

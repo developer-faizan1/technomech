@@ -402,3 +402,164 @@ select {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   SECTION HEADING (reusable)
+   Pill label + title with accent words + lead text + blue/maroon rule.
+   Colours come only from global.css tokens, so light and dark follow the theme.
+   Load after global.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LOCAL TOKENS
+   Dark mode: plain brand blue/maroon are too dark on the dark background,
+   so the SAME hues are brightened (same logic as the services section).
+-------------------------------------------------------------------------- */
+.sec-head {
+  --sh-blue: var(--brand-blue);
+  --sh-maroon: var(--brand-maroon);
+  --sh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .sec-head {
+  /* fallback for older browsers */
+  --sh-blue: color-mix(in srgb, var(--brand-blue) 55%, var(--brand-white));
+  --sh-maroon: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
+}
+
+@supports (color: oklch(from red l c h)) {
+  [data-theme="dark"] .sec-head {
+    --sh-blue: oklch(from var(--brand-blue) 0.74 0.1 h);
+    --sh-maroon: oklch(from var(--brand-maroon) 0.67 0.15 h);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. LAYOUT
+-------------------------------------------------------------------------- */
+.sec-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+  /* bottom margin keeps cards/badges from touching the rule */
+  margin: 0 auto clamp(40px, 6vw, 64px);
+  text-align: center;
+  /* sits above 3D-transformed cards (tilt / translateZ), which would otherwise paint over it */
+  position: relative;
+  z-index: 3;
+}
+
+/* --------------------------------------------------------------------------
+   3. PILL LABEL
+-------------------------------------------------------------------------- */
+.sec-head__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 22px 9px 18px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--sh-blue) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sh-blue) 18%, transparent);
+  border-radius: var(--radius-pill);
+}
+
+.sec-head__dot {
+  position: relative;
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  background: var(--sh-maroon);
+  border-radius: 50%;
+}
+
+.sec-head__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--sh-maroon);
+  animation: sh-pulse 2.6s ease-out infinite;
+}
+
+@keyframes sh-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. TITLE (wrap the highlighted words in <span class="sec-head__accent">)
+-------------------------------------------------------------------------- */
+.sec-head__title {
+  margin: 16px 0 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.sec-head__accent {
+  color: var(--sh-maroon);
+}
+
+/* --------------------------------------------------------------------------
+   5. LEAD TEXT
+-------------------------------------------------------------------------- */
+.sec-head__lead {
+  max-width: 60ch;
+  font-size: clamp(1.1rem, 0.9rem + 0.5vw, 1.5rem);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   6. RULE (half blue, half maroon)
+-------------------------------------------------------------------------- */
+.sec-head__rule {
+  display: block;
+  width: 76px;
+  height: 2px;
+  margin-top: 16px;
+  border-radius: var(--radius-pill);
+  background: #5b6359;
+}
+
+/* --------------------------------------------------------------------------
+   7. OPTIONAL: left-aligned version (add class "sec-head--left")
+-------------------------------------------------------------------------- */
+.sec-head--left {
+  align-items: flex-start;
+  margin-inline: 0;
+  text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE + REDUCED MOTION
+-------------------------------------------------------------------------- */
+@media only screen and (max-width: 767px) {
+  .sec-head__pill {
+    padding: 8px 18px 8px 14px;
+    font-size: 1.2rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sec-head__dot::after {
+    animation: none;
+  }
+}

@@ -309,92 +309,9 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   4. SECTION HEADER
--------------------------------------------------------------------------- */
-.sv__head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 760px;
-  margin: 0 auto;
-  text-align: center;
-}
 
-.sv__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 22px 9px 18px;
-  font-family: "Poppins", sans-serif;
-  font-size: 1.3rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  background: color-mix(in srgb, var(--sv-blue) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--sv-blue) 18%, transparent);
-  border-radius: var(--radius-pill);
-}
 
-.sv__pill-dot {
-  position: relative;
-  width: 9px;
-  height: 9px;
-  background: var(--sv-maroon);
-  border-radius: 50%;
-}
 
-.sv__pill-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--sv-maroon);
-  animation: sv-pulse 2.6s ease-out infinite;
-}
-
-@keyframes sv-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  100% {
-    transform: scale(3.2);
-    opacity: 0;
-  }
-}
-
-.sv__title {
-  margin: 16px 0 8px;
-  font-family: "Poppins", sans-serif;
-  font-size: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-.sv__title-accent {
-  color: var(--sv-maroon);
-}
-
-.sv__lead {
-  max-width: 60ch;
- font-size: clamp(1.1rem, 0.9rem + 0.5vw, 1.5rem);
-line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.sv__rule {
-  display: block;
-  width: 76px;
-  height: 4px;
-  margin-top: 16px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--sv-blue) 50%, var(--sv-maroon) 50%);
-}
 
 /* --------------------------------------------------------------------------
    5. GRID
@@ -1036,11 +953,7 @@ line-height: 1.6;
     height: 90px;
   }
 
-  .sv__pill {
-    padding: 8px 18px 8px 14px;
-    font-size: 1.2rem;
-    letter-spacing: 0.18em;
-  }
+ 
 }
 
 /* Phones */

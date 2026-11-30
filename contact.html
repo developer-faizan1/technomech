@@ -1,397 +1,461 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
-    <meta name="color-scheme" content="light dark" />
 
-    <!-- theme script -->
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem("technomech-theme");
-          if (t !== "light" && t !== "dark") {
-            t = window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
-          }
-          document.documentElement.setAttribute("data-theme", t);
-        } catch (e) {}
-      })();
-    </script>
-    <!-- custom css -->
-    <link rel="stylesheet" href="./css/global.css" />
-    <link rel="stylesheet" href="./css/home-header-footer.css" />
-    <link rel="stylesheet" href="./css/services.css" />
-    <link rel="stylesheet" href="./css/home.css" />
-    <!-- aos library css  -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <!-- aos script -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <meta name="color-scheme" content="light dark" />
 
-    <!-- custom js -->
-    <script src="./js/home-header.gooter.js" defer></script>
-    <script src="./js/hero.js" defer></script>
-  </head>
+  <!-- theme script -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("technomech-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { }
+    })();
+  </script>
+  <!-- custom css -->
+  <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/home-header-footer.css" />
+  <link rel="stylesheet" href="./css/contact.css">
 
-  <body>
-    <!-- header -->
-    <a class="skip-link" href="#home">Skip to main content</a>
-    <header class="site-header" id="siteHeader">
-      <span class="site-header__glow" aria-hidden="true"></span>
+  <!-- aos library css  -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <!-- aos script -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
 
-      <!-- REPLACE: logo path (keep width/height ratio close to your real logo) -->
-      <a class="site-header__logo" href="#home" aria-label="TECHNOMECH home">
-        <img
-          src="./assets/common/tm-logo.jpeg"
-          alt="TECHNOMECH"
-          width="180"
-          height="48"
-          decoding="async"
-        />
-      </a>
+  <!-- custom js -->
+  <script src="./js/home-header.gooter.js" defer></script>
+  <script src="./js/contcat.js" defer></script>
+</head>
 
-      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-        <ul class="site-nav__list">
-          <li style="--i: 0">
-            <a class="site-nav__link" href="./index.html">Home</a>
-          </li>
-          <li class="site-nav__item has-dropdown" style="--i: 1">
-            <a class="site-nav__link" href="#" aria-haspopup="true">
-              Services
-              <svg
-                class="site-nav__chevron"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </a>
-            <ul class="site-nav__dropdown">
-              <li>
-                <a class="site-nav__sublink" href="./mechanical.html"
-                  >Mechanical Services</a
-                >
-              </li>
-              <li>
-                <a class="site-nav__sublink" href="./electrical.html"
-                  >Electrical Services</a
-                >
-              </li>
-              <li>
-                <a class="site-nav__sublink" href="./plumbing.html"
-                  >Plumbing Services</a
-                >
-              </li>
-              <li>
-                <a class="site-nav__sublink" href="./engineering.html"
-                  >Engineering Services</a
-                >
-              </li>
-              <li>
-                <a class="site-nav__sublink" href="./fire-alarms.html"
-                  >Fire Alarms</a
-                >
-              </li>
-              <li>
-                <a class="site-nav__sublink" href="./data-and-networking.html"
-                  >Data & Networking</a
-                >
-              </li>
-            </ul>
-          </li>
-          <li style="--i: 2">
-            <a class="site-nav__link" href="./project.html">Projects</a>
-          </li>
-          <li style="--i: 3">
-            <a class="site-nav__link" href="./gallery.html">Gallery</a>
-          </li>
-          <li style="--i: 4">
-            <a class="site-nav__link" href="./about.html">About</a>
-          </li>
-          <li style="--i: 5">
-            <a class="site-nav__link" href="./contact.html">Contact</a>
-          </li>
-        </ul>
+<body>
+  <!-- header -->
+  <a class="skip-link" href="#home">Skip to main content</a>
+  <header class="site-header" id="siteHeader">
+    <span class="site-header__glow" aria-hidden="true"></span>
 
-        <div class="site-nav__tools" style="--i: 6">
-          <span class="site-nav__label">Appearance</span>
-          <button
-            class="theme-toggle js-theme-toggle"
-            type="button"
-            aria-label="Switch to dark mode"
-          >
-            <svg
-              class="theme-toggle__icon theme-toggle__icon--sun"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <circle cx="12" cy="12" r="5" />
-              <line x1="12" y1="1" x2="12" y2="3" />
-              <line x1="12" y1="21" x2="12" y2="23" />
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-              <line x1="1" y1="12" x2="3" y2="12" />
-              <line x1="21" y1="12" x2="23" y2="12" />
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+    <!-- REPLACE: logo path (keep width/height ratio close to your real logo) -->
+    <a class="site-header__logo" href="#home" aria-label="TECHNOMECH home">
+      <img src="./assets/common/tm-logo.jpeg" alt="TECHNOMECH" width="180" height="48" decoding="async" />
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        <li style="--i: 0">
+          <a class="site-nav__link" href="./index.html">Home</a>
+        </li>
+        <li class="site-nav__item has-dropdown" style="--i: 1">
+          <a class="site-nav__link" href="#" aria-haspopup="true">
+            Services
+            <svg class="site-nav__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 9l6 6 6-6" />
             </svg>
-            <svg
-              class="theme-toggle__icon theme-toggle__icon--moon"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
-          </button>
-        </div>
-      </nav>
+          </a>
+          <ul class="site-nav__dropdown">
+            <li>
+              <a class="site-nav__sublink" href="./mechanical.html">Mechanical Services</a>
+            </li>
+            <li>
+              <a class="site-nav__sublink" href="./electrical.html">Electrical Services</a>
+            </li>
+            <li>
+              <a class="site-nav__sublink" href="./plumbing.html">Plumbing Services</a>
+            </li>
+            <li>
+              <a class="site-nav__sublink" href="./engineering.html">Engineering Services</a>
+            </li>
+            <li>
+              <a class="site-nav__sublink" href="./fire-alarms.html">Fire Alarms</a>
+            </li>
+            <li>
+              <a class="site-nav__sublink" href="./data-and-networking.html">Data & Networking</a>
+            </li>
+          </ul>
+        </li>
+        <li style="--i: 2">
+          <a class="site-nav__link" href="./project.html">Projects</a>
+        </li>
+        <li style="--i: 3">
+          <a class="site-nav__link" href="./gallery.html">Gallery</a>
+        </li>
+        <li style="--i: 4">
+          <a class="site-nav__link" href="./about.html">About</a>
+        </li>
+        <li style="--i: 5">
+          <a class="site-nav__link" href="./contact.html">Contact</a>
+        </li>
+      </ul>
 
-      <button
-        class="nav-toggle"
-        id="navToggle"
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-        aria-controls="siteNav"
-      >
-        <span class="nav-toggle__line"></span>
-        <span class="nav-toggle__line"></span>
-        <span class="nav-toggle__line"></span>
-      </button>
-    </header>
-
-    <!-- bg overlay -->
-    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
-    <!-- header end -->
-
-    <main class="coming-soon">
-      <div class="coming-soon__content">
-        <span class="coming-soon__label">
-          <span class="status-dot"></span>
-          PAGE UNDER DEVELOPMENT
-        </span>
-        <h1>Coming <span>Soon</span></h1>
-        <p>
-          We're preparing something for you. This page will be updated soon.
-        </p>
-        <div class="coming-soon__line"></div>
+      <div class="site-nav__tools" style="--i: 6">
+        <span class="site-nav__label">Appearance</span>
+        <button class="theme-toggle js-theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"
+            focusable="false">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"
+            focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
       </div>
-    </main>
+    </nav>
 
-    <!-- footer section -->
-    <footer class="site-footer" id="siteFooter" data-aos="fade-up">
-      <span class="site-footer__glow" aria-hidden="true"></span>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
+      aria-controls="siteNav">
+      <span class="nav-toggle__line"></span>
+      <span class="nav-toggle__line"></span>
+      <span class="nav-toggle__line"></span>
+    </button>
+  </header>
 
-      <div class="container site-footer__inner">
-        <div class="site-footer__grid">
-          <!-- COLUMN 1 – Company introduction -->
-          <div
-            class="site-footer__col site-footer__col--brand"
-            data-reveal
-            style="--i: 0"
-          >
-            <a
-              class="site-footer__brand-logo"
-              href="#home"
-              aria-label="TECHNOMECH home"
-            >
-              <img
-                src="./assets/common/tm-logo.jpeg"
-                alt="TECHNOMECH"
-                width="180"
-                height="48"
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
+  <!-- bg overlay -->
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+  <!-- header end -->
 
-            <p class="site-footer__about">
-              TECHNOMECH is an MEP engineering and contracting company
-              delivering mechanical, electrical and plumbing solutions with
-              precision, safety and reliability, from design and installation to
-              commissioning and maintenance.
-            </p>
+  <!-- banner -->
+  <section class="page-hero contact-hero">
+    <div class="page-hero-content" data-aos="zoom-in">
 
-            <!-- REPLACE: social links (href="#") -->
-            <ul class="site-footer__social" aria-label="Social media">
-              <li>
-                <a
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TECHNOMECH on LinkedIn"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path
-                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                    />
-                    <rect x="2" y="9" width="4" height="12" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TECHNOMECH on Facebook"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path
-                      d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
-                    />
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TECHNOMECH on Instagram"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                  </svg>
-                </a>
-              </li>
-            </ul>
-          </div>
+      <span class="page-hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        CONTCAT US
+        <span class="eyebrow-line"></span>
+      </span>
+      <h3>
+      Have a Project 
+        <span> in Mind? </span>
+      </h3>
+      <div class="page-hero-divider"></div>
+      <p>
+        Have an enquiry? Connect with our team for expert MEP assistance.
+      </p>
+    </div>
+  </section>
 
-          <!-- COLUMN 2 – Quick links -->
-          <nav
-            class="site-footer__col"
-            aria-label="Quick links"
-            data-reveal
-            style="--i: 1"
-          >
-            <h3 class="site-footer__title">Quick Links</h3>
-            <ul class="site-footer__list">
-              <li><a class="site-footer__link" href="#home">Home</a></li>
-              <li>
-                <a class="site-footer__link" href="#services">Services</a>
-              </li>
-              <li>
-                <a class="site-footer__link" href="#projects">Projects</a>
-              </li>
-              <li><a class="site-footer__link" href="#gallery">Gallery</a></li>
-              <li><a class="site-footer__link" href="#about">About</a></li>
-              <li><a class="site-footer__link" href="#contact">Contact</a></li>
-            </ul>
-          </nav>
+  <!-- contcat  -->
+  <section class="contact" id="contact">
+    <div class="container">
 
-          <!-- COLUMN 3 – Our services (all point to #services until you add detail pages) -->
-          <nav
-            class="site-footer__col"
-            aria-label="Our services"
-            data-reveal
-            style="--i: 2"
-          >
-            <h3 class="site-footer__title">Our Services</h3>
-            <ul class="site-footer__list">
-              <li>
-                <a class="site-footer__link" href="#services"
-                  >Mechanical Services</a
-                >
-              </li>
-              <li>
-                <a class="site-footer__link" href="#services"
-                  >Electrical Services</a
-                >
-              </li>
-              <li>
-                <a class="site-footer__link" href="#services"
-                  >Plumbing Services</a
-                >
-              </li>
-              <li>
-                <a class="site-footer__link" href="#services">HVAC Systems</a>
-              </li>
-              <li>
-                <a class="site-footer__link" href="#services"
-                  >Fire Fighting Systems</a
-                >
-              </li>
-              <li>
-                <a class="site-footer__link" href="#services"
-                  >Maintenance Services</a
-                >
-              </li>
-            </ul>
-          </nav>
+      <!-- info cards -->
+      <ul class="contact-cards">
+        <li class="contact-card" data-aos="fade-down" style="--d: 0">
+          <span class="contact-card__icon contact-card__icon--pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <g class="pin">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </g>
+            </svg>
+          </span>
+          <h3>Visit us</h3>
+          <address>
+            A Yasmeen Building, Office # 304<br />
+            Salahuddin Road, Abu Hail, Deira, Dubai<br />
+            <span>Next to Abu Hail Metro Station</span>
+          </address>
+        </li>
 
-          <!-- COLUMN 4 – Contact (email, mobile, office addresses only) -->
-          <div class="site-footer__col" data-reveal style="--i: 3">
-            <h3 class="site-footer__title">Contact</h3>
-            <address class="site-footer__contact">
-              <div class="site-footer__contact-item">
-                <span class="site-footer__contact-icon" aria-hidden="true">
+        <li class="contact-card" data-aos="fade-down" style="--d: 1">
+          <span class="contact-card__icon contact-card__icon--phone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path class="handset"
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </span>
+          <h3>Call us</h3>
+          <p>Tel: <a href="tel:+9714266757">9714 266757</a></p>
+          <p>Fax: <a href="tel:+97142628930">9714 2628930</a></p>
+        </li>
+
+        <li class="contact-card" data-aos="fade-down" style="--d: 2">
+          <span class="contact-card__icon contact-card__icon--mail" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+              <polyline class="flap" points="22,6 12,13 2,6" />
+            </svg>
+          </span>
+          <h3>Email us</h3>
+          <p><a href="mailto:info@technomechmep.com">info@technomechmep.com</a></p>
+        </li>
+      </ul>
+
+      <!-- form -->
+      <div class="contact-form-wrap" data-aos="fade-up">
+        <div class="contact-form__intro">
+          <h3 class="contact-form__title">Get in touch</h3>
+          <p class="contact-form__lead">Fill in the form and we will get back to you.</p>
+        </div>
+
+        <div class="contact-form__body">
+          <form class="contact-form" id="contactForm" novalidate>
+            <!-- spam trap (leave hidden) -->
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"
+              style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+            <div class="form-row">
+              <div class="field">
+                <input type="text" id="name" name="name" placeholder=" " autocomplete="name" required />
+                <label for="name">Name</label>
+                <span class="field__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" focusable="false">
-                    <path
-                      d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
-                    />
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+                <span class="field__line" aria-hidden="true"></span>
+                <small class="field__error" id="name-error"></small>
+              </div>
+
+              <div class="field">
+                <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required />
+                <label for="email">Email</label>
+                <span class="field__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
                     <polyline points="22,6 12,13 2,6" />
                   </svg>
                 </span>
-                <span class="site-footer__contact-text">
-                  <!-- REPLACE: email (text and mailto) -->
-                  <a href="mailto:info@your-domain.com"
-                    >technomech@alhabbai.ae</a
-                  >
+                <span class="field__line" aria-hidden="true"></span>
+                <small class="field__error" id="email-error"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <input type="text" id="subject" name="subject" placeholder=" " required />
+                <label for="subject">Subject</label>
+                <span class="field__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                    <line x1="7" y1="7" x2="7.01" y2="7" />
+                  </svg>
                 </span>
+                <span class="field__line" aria-hidden="true"></span>
+                <small class="field__error" id="subject-error"></small>
               </div>
 
-              <div class="site-footer__contact-item">
-                <span class="site-footer__contact-icon" aria-hidden="true">
+              <div class="field">
+                <input type="tel" id="phone" name="phone" placeholder=" " autocomplete="tel" inputmode="tel" />
+                <label for="phone">Phone number</label>
+                <span class="field__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" focusable="false">
                     <path
-                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-                    />
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                 </span>
-                <span class="site-footer__contact-text">
-                  <!-- REPLACE: mobile number (text and tel) -->
-                  <a href="tel:+971000000000">+971 00 000 0000</a>
-                </span>
+                <span class="field__line" aria-hidden="true"></span>
+                <small class="field__error" id="phone-error"></small>
               </div>
+            </div>
 
-              <div class="site-footer__contact-item">
-                <span class="site-footer__contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                </span>
-                <!-- REPLACE: office address 1 -->
-                <span class="site-footer__contact-text"
-                  >P.O Box 21313, Dubai – UAE</span
-                >
-              </div>
-            </address>
-          </div>
+            <div class="field field--textarea">
+              <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+              <label for="message">Message</label>
+              <span class="field__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </span>
+              <span class="field__line" aria-hidden="true"></span>
+              <small class="field__error" id="message-error"></small>
+            </div>
+
+            <button class="send-btn" id="sendBtn" type="submit">
+              <span class="send-btn__label">Send message</span>
+              <span class="send-btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </span>
+              <span class="send-btn__spinner" aria-hidden="true"></span>
+              <span class="send-btn__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+            </button>
+
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
-    </footer>
-    <!-- footer section end -->
 
-    <!-- back to top btn -->
-    <button
-      class="back-to-top"
-      id="backToTop"
-      type="button"
-      aria-label="Back to top"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M12 19V5M5 12l7-7 7 7" />
-      </svg>
-    </button>
-  </body>
+    </div>
+  </section>
+  <!-- contact end -->
+
+  <!--  map -->
+  <div class="contact-map" data-aos="fade-up">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.8492655458!2d55.34570459999999!3d25.275655600000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5ddaebb66bd9%3A0x97b89701e84d2cd9!2sAl%20Yasmeen%20Building!5e0!3m2!1sen!2sae!4v1796013422953!5m2!1sen!2sae"
+      title="TECHNOMECH office location on Google Maps" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+  </div>
+  <!-- map end -->
+
+  <!-- footer section -->
+  <footer class="site-footer" id="siteFooter" data-aos="fade-up">
+    <span class="site-footer__glow" aria-hidden="true"></span>
+
+    <div class="container site-footer__inner">
+      <div class="site-footer__grid">
+        <!-- COLUMN 1 – Company introduction -->
+        <div class="site-footer__col site-footer__col--brand" data-reveal style="--i: 0">
+          <a class="site-footer__brand-logo" href="#home" aria-label="TECHNOMECH home">
+            <img src="./assets/common/tm-logo.jpeg" alt="TECHNOMECH" width="180" height="48" loading="lazy"
+              decoding="async" />
+          </a>
+
+          <p class="site-footer__about">
+            TECHNOMECH is an MEP engineering and contracting company
+            delivering mechanical, electrical and plumbing solutions with
+            precision, safety and reliability, from design and installation to
+            commissioning and maintenance.
+          </p>
+
+          <!-- REPLACE: social links (href="#") -->
+          <ul class="site-footer__social" aria-label="Social media">
+            <li>
+              <a href="#" target="_blank" rel="noopener noreferrer" aria-label="TECHNOMECH on LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank" rel="noopener noreferrer" aria-label="TECHNOMECH on Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" target="_blank" rel="noopener noreferrer" aria-label="TECHNOMECH on Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 2 – Quick links -->
+        <nav class="site-footer__col" aria-label="Quick links" data-reveal style="--i: 1">
+          <h3 class="site-footer__title">Quick Links</h3>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="#home">Home</a></li>
+            <li>
+              <a class="site-footer__link" href="#services">Services</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="#projects">Projects</a>
+            </li>
+            <li><a class="site-footer__link" href="#gallery">Gallery</a></li>
+            <li><a class="site-footer__link" href="#about">About</a></li>
+            <li><a class="site-footer__link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- COLUMN 3 – Our services (all point to #services until you add detail pages) -->
+        <nav class="site-footer__col" aria-label="Our services" data-reveal style="--i: 2">
+          <h3 class="site-footer__title">Our Services</h3>
+          <ul class="site-footer__list">
+            <li>
+              <a class="site-footer__link" href="#services">Mechanical Services</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="#services">Electrical Services</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="#services">Plumbing Services</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="#services">HVAC Systems</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="#services">Fire Fighting Systems</a>
+            </li>
+            <li>
+              <a class="site-footer__link" href="#services">Maintenance Services</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- COLUMN 4 – Contact (email, mobile, office addresses only) -->
+        <div class="site-footer__col" data-reveal style="--i: 3">
+          <h3 class="site-footer__title">Contact</h3>
+          <address class="site-footer__contact">
+            <div class="site-footer__contact-item">
+              <span class="site-footer__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </span>
+              <span class="site-footer__contact-text">
+                <!-- REPLACE: email (text and mailto) -->
+                <a href="mailto:info@your-domain.com">info@technomechmep.com</a>
+              </span>
+            </div>
+
+            <div class="site-footer__contact-item">
+              <span class="site-footer__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>
+              <span class="site-footer__contact-text">
+                <!-- REPLACE: mobile number (text and tel) -->
+                <a href="tel:+971000000000">+9714 2667570</a>
+              </span>
+            </div>
+
+            <div class="site-footer__contact-item">
+              <span class="site-footer__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <!-- REPLACE: office address 1 -->
+              <span class="site-footer__contact-text">P.O Box 21313, Dubai – UAE</span>
+            </div>
+          </address>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- footer section end -->
+
+  <!-- back to top btn -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+</body>
+
 </html>

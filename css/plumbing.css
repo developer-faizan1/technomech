@@ -1,0 +1,64 @@
+/* ==========================================================================
+   PLUMBING SERVICES PAGE
+   Extras on top of mechanical.css (hero, overview, cards, CTA and the
+   gradient heading text are all shared). Load AFTER mechanical.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HERO TITLE: "Services" uses the same gradient as the buttons
+-------------------------------------------------------------------------- */
+.ms-hero__title span {
+  background: var(--button-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   2. EXTRA ICON ANIMATIONS (use the same --boost hover speed-up)
+-------------------------------------------------------------------------- */
+.ms-ico .i-drip,
+.ms-ico .i-drop,
+.ms-ico .i-spray {
+  transform-box: view-box;
+}
+
+/* Water drop: gentle squash and release */
+.i-drip {
+  transform-origin: 12px 20px;
+  animation: pl-drip calc(2.6s / var(--boost, 1)) ease-in-out infinite;
+}
+
+/* Tap drop: falls and fades, then repeats */
+.i-drop {
+  animation: pl-drop calc(1.8s / var(--boost, 1)) ease-in infinite;
+}
+
+/* Sprinkler spray: short dashes shoot outwards */
+.i-spray {
+  stroke-dasharray: 2.500 2.500;
+  animation:
+    ms-flow calc(0.9s / var(--boost, 1)) linear infinite,
+    pl-spray calc(1.8s / var(--boost, 1)) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes pl-drip {
+  0%, 100% { transform: scale(1, 1); }
+  35% { transform: scale(1.06, 0.94); }
+  65% { transform: scale(0.95, 1.06); }
+}
+
+@keyframes pl-drop {
+  0% { opacity: 0; transform: translateY(-4px); }
+  25% { opacity: 1; }
+  80% { opacity: 1; transform: translateY(3px); }
+  100% { opacity: 0; transform: translateY(4px); }
+}
+
+@keyframes pl-spray {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+

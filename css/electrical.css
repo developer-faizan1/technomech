@@ -1,0 +1,82 @@
+/* ==========================================================================
+   ELECTRICAL SERVICES PAGE
+   Extras on top of mechanical.css (hero, overview, cards, CTA and the
+   gradient heading text are all shared). Load AFTER mechanical.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. EXTRA ICON ANIMATIONS (use the same --boost hover speed-up)
+-------------------------------------------------------------------------- */
+.ms-ico .i-zap,
+.ms-ico .i-flicker,
+.ms-ico .i-slide,
+.ms-ico .i-wiggle {
+  transform-box: view-box;
+}
+
+/* Lightning bolt: quick double flash, then rest */
+.i-zap {
+  animation: el-zap calc(2.4s / var(--boost, 1)) ease-in-out infinite;
+}
+
+/* Flame: flickers from its base */
+.i-flicker {
+  transform-origin: 12px 21px;
+  animation: el-flicker calc(1.3s / var(--boost, 1)) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+/* Slider knobs travel along their line */
+.i-slide {
+  animation: el-slide calc(2.6s / var(--boost, 1)) ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+
+.i-slide--rev {
+  animation-direction: alternate-reverse;
+}
+
+/* Wrench: tightening turn */
+.i-wiggle {
+  transform-origin: 12px 12px;
+  animation: el-wiggle calc(2.4s / var(--boost, 1)) ease-in-out infinite;
+}
+
+@keyframes el-zap {
+  0%, 52%, 100% { opacity: 1; transform: scale(1); }
+  8% { opacity: 0.25; }
+  14% { opacity: 1; transform: scale(1.08); }
+  22% { opacity: 0.35; }
+  30% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes el-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  25% { transform: scale(0.94, 1.06) rotate(-3deg); }
+  50% { transform: scale(1.04, 0.96) rotate(2deg); }
+  75% { transform: scale(0.96, 1.05) rotate(-2deg); }
+}
+
+@keyframes el-slide {
+  from { transform: translateX(calc(var(--x, 5px) * -1)); }
+  to { transform: translateX(var(--x, 5px)); }
+}
+
+@keyframes el-wiggle {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-14deg); }
+  30% { transform: rotate(10deg); }
+  45% { transform: rotate(-6deg); }
+}
+
+/* --------------------------------------------------------------------------
+   2. REDUCED MOTION
+-------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ms .i-zap,
+  .ms .i-flicker,
+  .ms .i-slide,
+  .ms .i-wiggle {
+    animation: none !important;
+  }
+}

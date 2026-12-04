@@ -1,0 +1,956 @@
+/* ==========================================================================
+   MECHANICAL SERVICES PAGE
+   Uses tokens + fonts from global.css only (colors, radius, shadows, fonts).
+   Load AFTER global.css and home-header-footer.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LOCAL TOKENS
+-------------------------------------------------------------------------- */
+.ms {
+  --ms-accent: var(--brand-maroon);
+  --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ms-icon-bg: color-mix(in srgb, var(--ms-accent) 10%, var(--bg-card));
+  --ms-card-border: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  overflow-x: clip;
+}
+
+[data-theme="dark"] .ms {
+  --ms-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
+  --ms-icon-bg: color-mix(in srgb, var(--ms-accent) 16%, var(--bg-card));
+}
+
+/* Hidden SVG icon sprite: must take no space in the layout */
+.mc-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ms section {
+  padding: 0;
+}
+
+.ms img {
+  display: block;
+  max-width: 100%;
+}
+
+.ms img.is-missing {
+  visibility: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   2. SHARED ICONS + ANIMATIONS
+-------------------------------------------------------------------------- */
+.ms-ico {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.ms-icon-box {
+  --boost: 1;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  padding: 12px;
+  color: var(--ms-accent);
+  background: var(--ms-icon-bg);
+  border-radius: var(--radius-md);
+  transition:
+    background-color 0.4s var(--ms-ease),
+    color 0.4s var(--ms-ease),
+    transform 0.5s var(--ms-ease),
+    box-shadow 0.4s var(--ms-ease);
+}
+
+.ms-icon-box--lg {
+  width: 56px;
+  height: 56px;
+  padding: 14px;
+}
+
+.ms-icon-box--xl {
+  width: 78px;
+  height: 78px;
+  padding: 20px;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary) 7%, var(--bg-card));
+}
+
+/* Animation primitives (transform-box: view-box = rotate around viewBox coords).
+   --boost speeds an animation up while its card / tile is hovered. */
+.ms-ico .i-spin,
+.ms-ico .i-sway,
+.ms-ico .i-pulse,
+.ms-ico .i-float,
+.ms-ico .i-rise,
+.ms-ico .i-fall,
+.ms-ico .i-blink {
+  transform-box: view-box;
+}
+
+.i-spin {
+  animation: ms-spin calc(var(--t, 8s) / var(--boost, 1)) linear infinite;
+}
+
+.i-sway {
+  transform-origin: 4px 20px;
+  animation: ms-sway calc(3.2s / var(--boost, 1)) ease-in-out infinite;
+}
+
+.i-pulse {
+  transform-origin: 12px 12px;
+  animation: ms-pulse calc(2.8s / var(--boost, 1)) ease-in-out infinite;
+}
+
+.i-draw {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 14;
+  animation: ms-draw calc(3s / var(--boost, 1)) ease-in-out infinite;
+}
+
+.i-flow {
+  stroke-dasharray: 7 5;
+  animation: ms-flow calc(1.6s / var(--boost, 1)) linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.i-float {
+  animation: ms-float calc(2.4s / var(--boost, 1)) ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+
+.i-rise {
+  animation: ms-rise calc(2.2s / var(--boost, 1)) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.i-fall {
+  animation: ms-fall calc(1.8s / var(--boost, 1)) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.i-blink {
+  animation: ms-blink calc(2.6s / var(--boost, 1)) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes ms-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ms-sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes ms-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes ms-draw {
+  0%, 15% { stroke-dashoffset: 14; }
+  45%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -14; }
+}
+
+@keyframes ms-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes ms-float {
+  from { transform: translateY(1.4px); }
+  to { transform: translateY(-1.4px); }
+}
+
+@keyframes ms-rise {
+  0% { opacity: 0; transform: translateY(3px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-3px); }
+}
+
+@keyframes ms-fall {
+  0% { opacity: 0; transform: translateY(-2px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(3px); }
+}
+
+@keyframes ms-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO
+-------------------------------------------------------------------------- */
+.ms-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(320px, 31vw, 420px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 120% at 0% 0%, color-mix(in srgb, var(--brand-blue) 9%, transparent), transparent 70%),
+    var(--bg-secondary);
+}
+
+.ms-hero__media {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 62%;
+  background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+}
+
+.ms-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+[data-theme="dark"] .ms-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg-primary) 45%, transparent);
+}
+
+.ms-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 36px);
+  padding-block: clamp(28px, 4vw, 48px);
+}
+
+
+
+.ms-hero__content {
+  max-width: 540px;
+}
+
+.ms-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 8px 16px 8px 12px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--ms-card-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+
+.ms-pill .ms-ico {
+  width: 18px;
+  height: 18px;
+  color: var(--ms-accent);
+}
+
+.ms-hero__title {
+  margin-bottom: 16px;
+  font-size: clamp(3.2rem, 2rem + 3vw, 5rem);
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.ms-hero__text {
+  max-width: 48ch;
+  font-size: clamp(1.4rem, 1.2rem + 0.4vw, 1.7rem);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.ms-hero__line {
+  display: block;
+  width: 70px;
+  height: 3px;
+  margin-top: 22px;
+  background: var(--ms-accent);
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   4. OVERVIEW
+-------------------------------------------------------------------------- */
+.ms-overview {
+  padding-block: clamp(32px, 4vw, 56px) !important;
+}
+
+.ms-overview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.ms-overview__title {
+  font-size: clamp(2.4rem, 1.8rem + 1vw, 3rem);
+  color: var(--text-primary);
+}
+
+.ms-overview__line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin: 8px 0 14px;
+  background: var(--ms-accent);
+  border-radius: 2px;
+}
+
+.ms-overview__text p {
+  max-width: 46ch;
+  font-size: 1.5rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.ms-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-left: 1px solid var(--border);
+}
+
+.ms-feature {
+  --boost: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  text-align: center;
+  cursor: default;
+}
+
+.ms-feature + .ms-feature {
+  border-left: 1px solid var(--border);
+}
+
+.ms-feature__label {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.ms-feature:hover {
+  --boost: 3;
+}
+
+.ms-feature:hover .ms-icon-box {
+  color: var(--brand-white);
+  background: var(--ms-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+/* --------------------------------------------------------------------------
+   5. SOLUTIONS
+-------------------------------------------------------------------------- */
+.ms-solutions {
+  padding-block: clamp(16px, 3vw, 32px) clamp(32px, 4vw, 56px) !important;
+}
+
+.ms-heading {
+  margin-bottom: clamp(28px, 4vw, 44px);
+  text-align: center;
+}
+
+.ms-heading__title {
+  margin-bottom: 12px;
+  font-size: clamp(2.6rem, 1.8rem + 2vw, 3.6rem);
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+/* Gradient text: same gradient as the buttons (blue to maroon) */
+.ms-heading__title span,
+.ms-install__title span {
+  background: var(--button-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ms-heading__sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.1rem, 1rem + 0.2vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+}
+
+[data-theme="dark"] .ms-heading__sub {
+  color: var(--text-secondary);
+}
+
+.ms-heading__sub::before,
+.ms-heading__sub::after {
+  content: "";
+  flex: 0 1 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--text-muted));
+}
+
+.ms-heading__sub::after {
+  transform: scaleX(-1);
+}
+
+/* Featured banner */
+.ms-featured {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  min-height: 108px;
+  margin-bottom: 20px;
+  padding: 16px clamp(16px, 2.4vw, 28px);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--ms-card-border);
+  border-left: 4px solid var(--ms-accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.4s var(--ms-ease), transform 0.5s var(--ms-ease);
+}
+
+.ms-featured:hover {
+  --boost: 3;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.ms-featured:hover .ms-icon-box {
+  transform: scale(1.06);
+}
+
+.ms-featured__text {
+  position: relative;
+  z-index: 1;
+  max-width: 440px;
+}
+
+.ms-featured__text h3 {
+  margin-bottom: 6px;
+  font-size: clamp(1.8rem, 1.5rem + 0.6vw, 2.1rem);
+  color: var(--text-primary);
+}
+
+.ms-featured__text p {
+  font-size: 1.4rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.ms-featured__media {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 52%;
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+}
+
+.ms-featured__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ms-ease);
+}
+
+.ms-featured:hover .ms-featured__media img {
+  transform: scale(1.05);
+}
+
+/* Cards */
+.ms-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ms-card {
+  --boost: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 20px 0;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--ms-card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.5s var(--ms-ease),
+    box-shadow 0.4s var(--ms-ease),
+    border-color 0.4s var(--ms-ease);
+}
+
+.ms-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-blue), var(--ms-accent));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s var(--ms-ease);
+}
+
+.ms-card:hover {
+  --boost: 3;
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--ms-accent) 35%, transparent);
+  box-shadow: var(--shadow-lg);
+}
+
+.ms-card:hover::before {
+  transform: scaleX(1);
+}
+
+.ms-card:hover .ms-icon-box,
+.ms-tile:hover .ms-icon-box {
+  color: var(--brand-white);
+  background: var(--ms-accent);
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.ms-card__title {
+  margin: 14px 0 12px;
+  font-size: clamp(1.8rem, 1.6rem + 0.3vw, 2rem);
+  color: var(--text-primary);
+}
+
+.ms-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.ms-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.ms-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  background: var(--ms-accent);
+  border-radius: 1px;
+  transition: transform 0.4s var(--ms-ease);
+}
+
+.ms-card:hover .ms-list li::before {
+  transform: rotate(45deg) scale(1.15);
+}
+
+.ms-card__media {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  height: 170px;
+  margin: auto -20px 0;
+  background:
+    radial-gradient(70% 80% at 50% 100%, color-mix(in srgb, var(--brand-blue) 10%, transparent), transparent 75%);
+}
+
+.ms-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  padding: 0 14px 10px;
+  transition: transform 0.8s var(--ms-ease);
+}
+
+.ms-card:hover .ms-card__media img {
+  transform: scale(1.07) translateY(-4px);
+}
+
+/* --------------------------------------------------------------------------
+   6. INSTALLATION
+-------------------------------------------------------------------------- */
+.ms-install {
+  padding-block: clamp(16px, 3vw, 28px) clamp(24px, 3vw, 40px) !important;
+}
+
+.ms-install__head {
+  margin-bottom: 20px;
+}
+
+.ms-install__title {
+  margin-bottom: 8px;
+  font-size: clamp(2.4rem, 1.7rem + 1.6vw, 3.2rem);
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.ms-install__head p {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.ms-tiles {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ms-tile {
+  --boost: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 18px 8px 14px;
+  min-height: 112px;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--ms-card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.5s var(--ms-ease),
+    box-shadow 0.4s var(--ms-ease),
+    border-color 0.4s var(--ms-ease);
+}
+
+.ms-tile > .ms-ico {
+  width: 30px;
+  height: 30px;
+  color: var(--text-primary);
+  transition: color 0.4s var(--ms-ease), transform 0.5s var(--ms-ease);
+}
+
+.ms-tile span {
+  font-family: "Raleway", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.ms-tile small {
+  display: block;
+  margin-top: 2px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.ms-tile:hover {
+  --boost: 3;
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--ms-accent) 40%, transparent);
+  box-shadow: var(--shadow-md);
+}
+
+.ms-tile:hover > .ms-ico {
+  color: var(--ms-accent);
+  transform: scale(1.15);
+}
+
+/* --------------------------------------------------------------------------
+   7. CTA BANNER
+-------------------------------------------------------------------------- */
+.ms-cta-wrap {
+  padding-block: clamp(16px, 3vw, 28px) clamp(40px, 5vw, 72px) !important;
+}
+
+.ms-cta {
+  --boost: 1;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 28px);
+  min-height: 120px;
+  padding: 22px clamp(20px, 3vw, 40px) 22px clamp(28px, 4vw, 48px);
+  overflow: hidden;
+  color: var(--brand-white);
+  background: linear-gradient(135deg, var(--brand-blue), color-mix(in srgb, var(--brand-blue) 70%, #0a0d18));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* maroon corner accent */
+.ms-cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  background: var(--brand-maroon);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.ms-cta:hover {
+  --boost: 3;
+}
+
+.ms-cta__media {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 62%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+}
+
+.ms-cta__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ms-ease);
+}
+
+.ms-cta:hover .ms-cta__media img {
+  transform: scale(1.05);
+}
+
+.ms-cta__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  padding: 15px;
+  color: var(--brand-white);
+  background: color-mix(in srgb, var(--brand-white) 14%, transparent);
+  border-radius: 50%;
+  animation: ms-ring 3s ease-in-out infinite;
+}
+
+@keyframes ms-ring {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-white) 28%, transparent); }
+  50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--brand-white) 0%, transparent); }
+}
+
+.ms-cta__divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 46px;
+  background: color-mix(in srgb, var(--brand-white) 40%, transparent);
+}
+
+.ms-cta__text {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.8rem, 1.3rem + 1vw, 2.4rem);
+  line-height: 1.3;
+  color: var(--brand-white);
+}
+
+.ms-cta__btn {
+  position: relative;
+  z-index: 1;
+  margin-left: auto;
+  min-height: 50px;
+  padding: 0 26px;
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE
+-------------------------------------------------------------------------- */
+@media only screen and (max-width: 1100px) {
+  .ms-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ms-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ms-overview__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ms-features {
+    border-left: 0;
+  }
+
+  .ms-feature:first-child {
+    border-left: 0;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .ms-hero__media {
+    width: 100%;
+    opacity: 0.35;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 100%);
+  }
+
+  .ms-featured {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 20px;
+  }
+
+  .ms-featured__media {
+    width: 100%;
+    opacity: 0.25;
+  }
+
+  .ms-heading__sub::before,
+  .ms-heading__sub::after {
+    flex-basis: 30px;
+  }
+
+  .ms-cta {
+    flex-wrap: wrap;
+  }
+
+  .ms-cta__divider {
+    display: none;
+  }
+
+  .ms-cta__btn {
+    margin-left: 0;
+  }
+
+  .ms-cta__media {
+    width: 100%;
+    opacity: 0.35;
+  }
+}
+
+@media only screen and (max-width: 599px) {
+  .ms-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ms-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ms-features {
+    gap: 8px 0;
+  }
+
+  .ms-feature {
+    padding-inline: 4px;
+  }
+
+  .ms-feature__label {
+    font-size: 1.25rem;
+  }
+
+  .ms-icon-box--lg {
+    width: 50px;
+    height: 50px;
+    padding: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. REDUCED MOTION
+-------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ms .i-spin,
+  .ms .i-sway,
+  .ms .i-pulse,
+  .ms .i-draw,
+  .ms .i-flow,
+  .ms .i-float,
+  .ms .i-rise,
+  .ms .i-fall,
+  .ms .i-blink,
+  .ms-cta__icon {
+    animation: none !important;
+  }
+
+  .ms .i-draw {
+    stroke-dashoffset: 0;
+  }
+
+  .ms-card,
+  .ms-tile,
+  .ms-featured,
+  .ms-card__media img,
+  .ms-featured__media img,
+  .ms-cta__media img {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. CARDS: photo sits inside the card (rounded, with a margin)
+-------------------------------------------------------------------------- */
+.pl-cards .ms-card {
+  padding-bottom: 20px;
+}
+
+.pl-cards .ms-card__media {
+  height: 150px;
+  margin: auto 0 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+  border-radius: var(--radius-md);
+}
+
+.pl-cards .ms-card__media img {
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.pl-cards .ms-card:hover .ms-card__media img {
+  transform: scale(1.08);
+}
+
+/* --------------------------------------------------------------------------
+   4. REDUCED MOTION
+-------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ms .i-drip,
+  .ms .i-drop,
+  .ms .i-spray {
+    animation: none !important;
+  }
+}

@@ -2,466 +2,997 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home</title>
-  <meta name="color-scheme" content="light dark" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <meta name="color-scheme" content="light dark" />
 
-  <!-- theme script -->
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("technomech-theme");
-        if (t !== "light" && t !== "dark") {
-          t = window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-        }
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) { }
-    })();
-  </script>
-  <!-- custom css -->
-  <link rel="stylesheet" href="./css/global.css" />
-  <link rel="stylesheet" href="./css/home-header-footer.css" />
-  <!-- <link rel="stylesheet" href="./css/about.css"> -->
-  <!-- aos library css  -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-  <!-- aos script -->
-  <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
+    <!-- theme script -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("technomech-theme");
+                if (t !== "light" && t !== "dark") {
+                    t = window.matchMedia("(prefers-color-scheme: dark)").matches
+                        ? "dark"
+                        : "light";
+                }
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { }
+        })();
+    </script>
+    <!-- custom css -->
+    <link rel="stylesheet" href="./css/global.css" />
+    <link rel="stylesheet" href="./css/home-header-footer.css" />
+    <link rel="stylesheet" href="./css/about.css" />
+    <link rel="stylesheet" href="./css/about-sections.css" />
+    <!-- aos library css  -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <!-- aos script -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
 
-  <!-- custom js -->
-  <script src="./js/home-header.gooter.js" defer></script>
-  <script src="./js/about.js" defer></script>
-
+    <!-- custom js -->
+    <script src="./js/home-header.gooter.js" defer></script>
+    <script src="./js/about.js" defer></script>
+    <script src="./js/about-sections.js" defer></script>
 </head>
 
 <body>
-  <!-- header -->
-  <a class="skip-link" href="#home">Skip to main content</a>
-  <header class="site-header" id="siteHeader">
-    <span class="site-header__glow" aria-hidden="true"></span>
+    <!-- header -->
+    <a class="skip-link" href="#home">Skip to main content</a>
+    <header class="site-header" id="siteHeader">
+        <span class="site-header__glow" aria-hidden="true"></span>
 
-    <!-- REPLACE: logo path (keep width/height ratio close to your real logo) -->
-    <a class="site-header__logo" href="#home" aria-label="TECHNOMECH home">
-      <img src="./assets/common/tm-logo.jpeg" alt="TECHNOMECH" width="180" height="48" decoding="async" />
-    </a>
+        <!-- REPLACE: logo path (keep width/height ratio close to your real logo) -->
+        <a class="site-header__logo" href="#home" aria-label="TECHNOMECH home">
+            <img src="./assets/common/tm-logo.jpeg" alt="TECHNOMECH" width="180" height="48" decoding="async" />
+        </a>
 
-    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-      <ul class="site-nav__list">
-        <li style="--i: 0">
-          <a class="site-nav__link" href="./index.html">Home</a>
-        </li>
-        <li class="site-nav__item has-dropdown" style="--i: 1">
-          <a class="site-nav__link" href="#" aria-haspopup="true">
-            Services
-            <svg class="site-nav__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M6 9l6 6 6-6" />
-            </svg>
-          </a>
-          <ul class="site-nav__dropdown">
-            <li>
-              <a class="site-nav__sublink" href="./mechanical.html">Mechanical Services</a>
-            </li>
-            <li>
-              <a class="site-nav__sublink" href="./electrical.html">Electrical Services</a>
-            </li>
-            <li>
-              <a class="site-nav__sublink" href="./plumbing.html">Plumbing Services</a>
-            </li>
-            <li>
-              <a class="site-nav__sublink" href="./engineering.html">Engineering Services</a>
-            </li>
-            <li>
-              <a class="site-nav__sublink" href="./fire-alarms.html">Fire Alarms</a>
-            </li>
-            <li>
-              <a class="site-nav__sublink" href="./data-and-networking.html">Data & Networking</a>
-            </li>
-          </ul>
-        </li>
-        <li style="--i: 2">
-          <a class="site-nav__link" href="./project.html">Projects</a>
-        </li>
-        <li style="--i: 3">
-          <a class="site-nav__link" href="./gallery.html">Gallery</a>
-        </li>
-        <li style="--i: 4">
-          <a class="site-nav__link" href="./about.html">About</a>
-        </li>
-        <li style="--i: 5">
-          <a class="site-nav__link" href="./contact.html">Contact</a>
-        </li>
-      </ul>
-
-      <div class="site-nav__tools" style="--i: 6">
-        <span class="site-nav__label">Appearance</span>
-        <button class="theme-toggle js-theme-toggle" type="button" aria-label="Switch to dark mode">
-          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"
-            focusable="false">
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
-          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"
-            focusable="false">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-        </button>
-      </div>
-    </nav>
-
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
-      aria-controls="siteNav">
-      <span class="nav-toggle__line"></span>
-      <span class="nav-toggle__line"></span>
-      <span class="nav-toggle__line"></span>
-    </button>
-  </header>
-
-  <!-- bg overlay -->
-  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
-  <!-- header end -->
-
-  <!-- banner -->
-  <section class="page-hero contact-hero" >
-    <div class="page-hero-content" data-aos="zoom-in">
-
-      <span class="page-hero-eyebrow" >
-        <span class="eyebrow-line"></span>
-        ABOUT US
-        <span class="eyebrow-line"></span>
-      </span>
-      <h3>
-        Building Excellence
-        <span>Through Innovation</span>
-      </h3>
-      <div class="page-hero-divider"></div>
-      <p>
-        Delivering innovative MEP solutions through quality, expertise and commitment.
-      </p>
-    </div>
-  </section>
-
-   <!-- our expertise -->
-  <section class="tm-sec" id="expertise">
-    <div class="container">
-      <div class="ex__head" data-aos="fade-right">
-        <h2 class="ex__heading">Our Expertise</h2>
-        <span class="ex__rule" aria-hidden="true"></span>
-      </div>
-
-      <div class="ex__grid">
-        <!-- HVAC -->
-        <article class="ex__tile" data-aos="fade-up" data-aos-delay="0">
-          <span class="ex__icon ex__icon--blue" aria-hidden="true">
-            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
-              <path
-                d="M10.83 16.38a6.08 6.08 0 0 1-8.62-7l5.41 1.45a6.08 6.08 0 0 1 7-8.62l-1.45 5.41a6.08 6.08 0 0 1 8.62 7l-5.41-1.45a6.08 6.08 0 0 1-7 8.62z" />
-              <path d="M12 12v.01" />
-            </svg>
-          </span>
-          <h3 class="ex__title">HVAC Systems</h3>
-        </article>
-
-        <!-- Electrical -->
-        <article class="ex__tile" data-aos="fade-up" data-aos-delay="80">
-          <span class="ex__icon" aria-hidden="true">
-            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-            </svg>
-          </span>
-          <h3 class="ex__title">Electrical Systems</h3>
-        </article>
-
-        <!-- Plumbing -->
-        <article class="ex__tile" data-aos="fade-up" data-aos-delay="160">
-          <span class="ex__icon" aria-hidden="true">
-            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
-              <path d="M3 3h8a8 8 0 0 1 8 8v10" />
-              <path d="M3 7h4a4 4 0 0 1 4 4v10" />
-              <path d="M3 3v4" />
-              <path d="M11 21h8" />
-            </svg>
-          </span>
-          <h3 class="ex__title">Plumbing &amp; Drainage</h3>
-        </article>
-
-        <!-- Fire -->
-        <article class="ex__tile" data-aos="fade-up" data-aos-delay="240">
-          <span class="ex__icon" aria-hidden="true">
-            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
-              <path
-                d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
-            </svg>
-          </span>
-          <h3 class="ex__title">Fire Protection Systems</h3>
-        </article>
-
-        <!-- Mechanical -->
-        <article class="ex__tile" data-aos="fade-up" data-aos-delay="320">
-          <span class="ex__icon" aria-hidden="true">
-            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
-              <circle cx="12" cy="12" r="3" />
-              <path
-                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
-          </span>
-          <h3 class="ex__title">Mechanical Systems</h3>
-        </article>
-
-        <!-- Testing -->
-        <article class="ex__tile" data-aos="fade-up" data-aos-delay="400">
-          <span class="ex__icon" aria-hidden="true">
-            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-              <rect x="8" y="2" width="8" height="4" rx="1" />
-              <polyline points="9 14 11 16 15 12" />
-            </svg>
-          </span>
-          <h3 class="ex__title">Testing &amp; Commissioning</h3>
-        </article>
-      </div>
-    </div>
-  </section>
-  <!-- our expertise end -->
-
-  <!-- about -->
-  <section class="about-home" id="about">
-    <div class="about-home__wrap">
-      <!-- NOTE: no data-aos on .about-home__card (a transform on it would break the fixed/parallax image). -->
-      <div class="about-home__card">
-
-        <!-- RIGHT: fixed image. Replace the url() in css/about-section.css (.about-home__media) -->
-        <div class="about-home__media" role="img" aria-label="About Technomech"></div>
-
-        <!-- LEFT: content -->
-        <div class="about-home__panel">
-          <div class="about-home__content" data-aos="fade-right">
-            <span class="about-home__eyebrow">About Us</span>
-
-            <p class="about-home__text">
-              <strong>Technomech Electromechanical works L.L.C</strong> is a dynamic building services engineering
-              contrac-
-              tor, supplying installing, testing, commissioning and maintaining the whole spectrum of electrome
-              chanical solutions. Established in Dubai in 2007, it is renowned for its integrity, teamwork and
-              commitment. The company has grown from its foundation 14 years ago to an execution Of import
-              ant and prestigious projects in Dubai while enhancing our services, broadening Our market reach,
-              and offenng a more comprehensive line-up of services and products to both private and govern
-              ment clients
-            </p>
-            <p class="about-home__text">
-              Technomech delivers quality-driven engineering solutions through customer satisfaction, competitive
-              pricing, and reliable service, while promoting sustainable practices, strategic growth, environmental
-              responsibility, and engineering excellence for clients, employees, and communities.
-            </p>
-
-
-            <ul class="about-home__features">
-              <li class="about-home__feature">
-                <span class="about-home__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="3" />
-                    <path
-                      d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                  </svg>
-                </span>
-                <span class="about-home__label">MEP<br />Solutions</span>
-              </li>
-              <li class="about-home__feature">
-                <span class="about-home__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                    <polyline points="2 12 12 17 22 12" />
-                    <polyline points="2 17 12 22 22 17" />
-                  </svg>
-                </span>
-                <span class="about-home__label">Design &amp;<br />Installation</span>
-              </li>
-              <li class="about-home__feature">
-                <span class="about-home__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path
-                      d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                  </svg>
-                </span>
-                <span class="about-home__label">Testing &amp;<br />Commissioning</span>
-              </li>
-              <li class="about-home__feature">
-                <span class="about-home__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <polyline points="9 12 11 14 15 10" />
-                  </svg>
-                </span>
-                <span class="about-home__label">Operation &amp;<br />Maintenance</span>
-              </li>
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+            <ul class="site-nav__list">
+                <li style="--i: 0">
+                    <a class="site-nav__link" href="./index.html">Home</a>
+                </li>
+                <li class="site-nav__item has-dropdown" style="--i: 1">
+                    <a class="site-nav__link" href="./services.html" aria-haspopup="true">
+                        Services
+                        <svg class="site-nav__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </a>
+                    <ul class="site-nav__dropdown">
+                        <li>
+                            <a class="site-nav__sublink" href="./mechanical.html">Mechanical Services</a>
+                        </li>
+                        <li>
+                            <a class="site-nav__sublink" href="./electrical.html">Electrical Services</a>
+                        </li>
+                        <li>
+                            <a class="site-nav__sublink" href="./plumbing.html">Plumbing Services</a>
+                        </li>
+                        <li>
+                            <a class="site-nav__sublink" href="./engineering.html">Engineering Services</a>
+                        </li>
+                        <li>
+                            <a class="site-nav__sublink" href="./fire-alarms.html">Fire Alarms</a>
+                        </li>
+                        <li>
+                            <a class="site-nav__sublink" href="./data-and-networking.html">Data & Networking</a>
+                        </li>
+                    </ul>
+                </li>
+                <li style="--i: 2">
+                    <a class="site-nav__link" href="./project.html">Projects</a>
+                </li>
+                <li style="--i: 3">
+                    <a class="site-nav__link" href="./gallery.html">Gallery</a>
+                </li>
+                <li style="--i: 4">
+                    <a class="site-nav__link" href="./about.html">About</a>
+                </li>
+                <li style="--i: 5">
+                    <a class="site-nav__link" href="./contact.html">Contact</a>
+                </li>
             </ul>
 
-            <a class="btn" href="./contact.html">
-              Contact Us
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- about end -->
-
-  <!-- footer  -->
-  <footer class="site-footer" id="siteFooter" data-aos="fade-up">
-    <span class="site-footer__glow" aria-hidden="true"></span>
-
-    <div class="container site-footer__inner">
-      <div class="site-footer__grid">
-        <!-- COLUMN 1 – Company introduction -->
-        <div class="site-footer__col site-footer__col--brand" data-reveal style="--i: 0">
-          <a class="site-footer__brand-logo" href="#home" aria-label="TECHNOMECH home">
-            <img src="./assets/common/tm-logo.jpeg" alt="TECHNOMECH" width="180" height="48" loading="lazy"
-              decoding="async" />
-          </a>
-
-          <p class="site-footer__about">
-            TECHNOMECH is an MEP engineering and contracting company
-            delivering mechanical, electrical and plumbing solutions with
-            precision, safety and reliability, from design and installation to
-            commissioning and maintenance.
-          </p>
-
-          <!-- REPLACE: social links (href="#") -->
-          <ul class="site-footer__social" aria-label="Social media">
-            <li>
-              <a href="#" target="_blank" rel="noopener noreferrer" aria-label="TECHNOMECH on LinkedIn">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect x="2" y="9" width="4" height="12" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a href="#" target="_blank" rel="noopener noreferrer" aria-label="TECHNOMECH on Facebook">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a href="#" target="_blank" rel="noopener noreferrer" aria-label="TECHNOMECH on Instagram">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- COLUMN 2 – Quick links -->
-        <nav class="site-footer__col" aria-label="Quick links" data-reveal style="--i: 1">
-          <h3 class="site-footer__title">Quick Links</h3>
-          <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="#home">Home</a></li>
-            <li>
-              <a class="site-footer__link" href="#services">Services</a>
-            </li>
-            <li>
-              <a class="site-footer__link" href="#projects">Projects</a>
-            </li>
-            <li><a class="site-footer__link" href="#gallery">Gallery</a></li>
-            <li><a class="site-footer__link" href="#about">About</a></li>
-            <li><a class="site-footer__link" href="#contact">Contact</a></li>
-          </ul>
+            <div class="site-nav__tools" style="--i: 6">
+                <span class="site-nav__label">Appearance</span>
+                <button class="theme-toggle js-theme-toggle" type="button" aria-label="Switch to dark mode">
+                    <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true"
+                        focusable="false">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"
+                        focusable="false">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
         </nav>
 
-        <!-- COLUMN 3 – Our services (all point to #services until you add detail pages) -->
-        <nav class="site-footer__col" aria-label="Our services" data-reveal style="--i: 2">
-          <h3 class="site-footer__title">Our Services</h3>
-          <ul class="site-footer__list">
-            <li>
-              <a class="site-footer__link" href="#services">Mechanical Services</a>
-            </li>
-            <li>
-              <a class="site-footer__link" href="#services">Electrical Services</a>
-            </li>
-            <li>
-              <a class="site-footer__link" href="#services">Plumbing Services</a>
-            </li>
-            <li>
-              <a class="site-footer__link" href="#services">HVAC Systems</a>
-            </li>
-            <li>
-              <a class="site-footer__link" href="#services">Fire Fighting Systems</a>
-            </li>
-            <li>
-              <a class="site-footer__link" href="#services">Maintenance Services</a>
-            </li>
-          </ul>
-        </nav>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="siteNav">
+            <span class="nav-toggle__line"></span>
+            <span class="nav-toggle__line"></span>
+            <span class="nav-toggle__line"></span>
+        </button>
+    </header>
 
-        <!-- COLUMN 4 – Contact (email, mobile, office addresses only) -->
-        <div class="site-footer__col" data-reveal style="--i: 3">
-          <h3 class="site-footer__title">Contact</h3>
-          <address class="site-footer__contact">
-            <div class="site-footer__contact-item">
-              <span class="site-footer__contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-              </span>
-              <span class="site-footer__contact-text">
-                <!-- REPLACE: email (text and mailto) -->
-                <a href="mailto:info@your-domain.com">info@technomechmep.com</a>
-              </span>
-            </div>
+    <!-- bg overlay -->
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+    <!-- header end -->
 
-            <div class="site-footer__contact-item">
-              <span class="site-footer__contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </span>
-              <span class="site-footer__contact-text">
-                <!-- REPLACE: mobile number (text and tel) -->
-                <a href="tel:+971000000000">+971 4266757</a>
-              </span>
-            </div>
-
-            <div class="site-footer__contact-item">
-              <span class="site-footer__contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </span>
-              <!-- REPLACE: office address 1 -->
-              <span class="site-footer__contact-text">P.O Box 21313, Dubai – UAE</span>
-            </div>
-          </address>
+    <!-- banner -->
+    <section class="page-hero contact-hero">
+        <div class="page-hero-content" data-aos="zoom-in">
+            <span class="page-hero-eyebrow">
+                <span class="eyebrow-line"></span>
+                ABOUT US
+                <span class="eyebrow-line"></span>
+            </span>
+            <h3>
+                Building Excellence
+                <span>Through Innovation</span>
+            </h3>
+            <div class="page-hero-divider"></div>
+            <p>
+                Delivering innovative MEP solutions through quality, expertise and
+                commitment.
+            </p>
         </div>
-      </div>
-    </div>
-  </footer>
-  <!-- footer end -->
+    </section>
+    <!-- banner end -->
 
-  <!-- back to top btn -->
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
-  </button>
+    <!-- about -->
+    <section class="abx" id="about">
+        <div class="container">
+            <div class="abx__top">
+                <div class="abx__visual" data-aos="fade-right">
+                    <figure class="abx__photo">
+                        <img src="./assets/common/96.png" alt="Technomech electromechanical works" loading="lazy"
+                            decoding="async" />
+                    </figure>
+
+                    <!-- rotating company seal -->
+                    <div class="abx__seal" aria-hidden="true">
+                        <svg class="abx__seal-ring" viewBox="0 0 120 120" focusable="false">
+                            <path id="abxSealPath" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" fill="none" />
+                            <text>
+                                <textPath href="#abxSealPath" textLength="278" lengthAdjust="spacing">TECHNOMECH • DUBAI
+                                    • MEP WORKS •</textPath>
+                            </text>
+                        </svg>
+                        <span class="abx__seal-core">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M13 2 3 14h9l-1 8 10-12h-9z" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <!-- experience, set into a cut-out corner of the photo -->
+                    <div class="abx__exp">
+                        <strong><span data-since="2007">19</span>+</strong>
+                        <span>Years of<br />engineering excellence</span>
+                    </div>
+                </div>
+
+                <div class="abx__content" data-aos="fade-left">
+                    <div class="section-heading section-heading--left">
+                        <span class="section-heading__eyebrow"><i></i>About Us</span>
+                        <h2 class="section-heading__title">Engineering trust in <span>Dubai since 2007</span></h2>
+                    </div>
+
+                    <div class="abx__tabs">
+                        <div class="abx__tablist" aria-label="About Technomech">
+                            <button class="abx__tab" type="button" id="abx-tab-who" data-panel="abx-panel-who">Who We
+                                Are</button>
+                            <button class="abx__tab" type="button" id="abx-tab-commitment"
+                                data-panel="abx-panel-commitment">Our Commitment</button>
+                            <button class="abx__tab" type="button" id="abx-tab-sustain"
+                                data-panel="abx-panel-sustain">Sustainability</button>
+                            <button class="abx__tab" type="button" id="abx-tab-people" data-panel="abx-panel-people">Our
+                                People</button>
+                        </div>
+                        <div class="abx__panel" id="abx-panel-who">
+                            <h3 class="abx__panel-title">Who We Are</h3>
+                            <p>Technomech Electromechanical Works L.L.C is a dynamic building services engineering
+                                contractor, <strong>supplying, installing, testing, commissioning and
+                                    maintaining</strong> the whole spectrum of electromechanical solutions.</p>
+                            <p>Established in Dubai in 2007, it is renowned for its <strong>integrity, teamwork and
+                                    commitment</strong>. The company has grown from its foundation to the execution of
+                                <strong>important and prestigious projects</strong> in Dubai, while enhancing our
+                                services, broadening our market reach and offering a more comprehensive line-up of
+                                services and products to both <strong>private and government clients</strong>.
+                            </p>
+                        </div>
+                        <div class="abx__panel" id="abx-panel-commitment">
+                            <h3 class="abx__panel-title">Our Commitment</h3>
+                            <p>Technomech strives to provide its clients with <strong>excellent customer
+                                    satisfaction</strong>, intuitive scheduling, <strong>competitive pricing</strong>
+                                and superior product delivery. Its success is measured by team performance, strategic
+                                growth and excellence, all of which enable the company to continue building an
+                                unparalleled reputation.</p>
+                            <p>We are committed to a portfolio of services and expertise designed to help secure a
+                                competitive advantage for our clients. Our mission is to contribute trouble-free
+                                solutions, with a strict emphasis on <strong>quality, timely delivery and expert
+                                    engineering</strong>, giving our clients more value for money.</p>
+                        </div>
+                        <div class="abx__panel" id="abx-panel-sustain">
+                            <h3 class="abx__panel-title">Sustainability</h3>
+                            <p>Technomech is a <strong>sustainable, financially strong business</strong> that advocates
+                                environmentally and socially considerate decisions for its clients, employees and the
+                                communities in which we operate.</p>
+                            <p>We promote our industry&rsquo;s growth by <strong>sharing knowledge</strong> and
+                                fostering engineering outreach.</p>
+                        </div>
+                        <div class="abx__panel" id="abx-panel-people">
+                            <h3 class="abx__panel-title">Our People</h3>
+                            <p>We give careful attention to our recruitment policy, which enables us to employ
+                                <strong>technically advanced personnel</strong> who subscribe to the company values.
+                            </p>
+                            <p>Contributing to our employees&rsquo; <strong>professional growth</strong> is an essential
+                                element within our community, as is helping them further their career development
+                                through executive training programmes and in-house and external training.</p>
+                        </div>
+                    </div>
+
+                    <ul class="abx__points">
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                            End-to-end MEP solutions
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                            Quality-first workmanship
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                            Timely project delivery
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                            Competitive pricing
+                        </li>
+                    </ul>
+
+                    <a class="btn" href="./contact.html">
+                        Contact Us
+                        <span class="btn__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                <path d="M7 17L17 7M8 7h9v9" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- about end -->
+
+    <!-- our expertise -->
+    <section class="exp" id="expertise">
+        <div class="container">
+            <div class="section-heading" data-aos="fade-up">
+                <span class="section-heading__eyebrow"><i></i>What We Do</span>
+                <h2 class="section-heading__title">Our <span>Expertise</span></h2>
+                <p class="section-heading__lead">
+                    The whole spectrum of electromechanical solutions: supply, installation, testing, commissioning and
+                    maintenance.
+                </p>
+            </div>
+
+            <div class="hub" data-aos="fade-up">
+                <div class="hub__dial">
+                    <span class="hub__ring hub__ring--outer" aria-hidden="true"></span>
+                    <span class="hub__ring hub__ring--arc" aria-hidden="true"></span>
+                    <span class="hub__ring hub__ring--inner" aria-hidden="true"></span>
+                    <div class="hub__core" aria-hidden="true">
+                        <span class="hub__glyph">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                <path
+                                    d="M10.83 16.38a6.08 6.08 0 0 1-8.62-7l5.41 1.45a6.08 6.08 0 0 1 7-8.62l-1.45 5.41a6.08 6.08 0 0 1 8.62 7l-5.41-1.45a6.08 6.08 0 0 1-7 8.62z" />
+                                <path d="M12 12v.01" />
+                            </svg>
+                        </span>
+                        <span class="hub__glyph">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                            </svg>
+                        </span>
+                        <span class="hub__glyph">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                <path d="M3 3h8a8 8 0 0 1 8 8v10" />
+                                <path d="M3 7h4a4 4 0 0 1 4 4v10" />
+                                <path d="M3 3v4" />
+                                <path d="M11 21h8" />
+                            </svg>
+                        </span>
+                        <span class="hub__glyph">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                <path
+                                    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                            </svg>
+                        </span>
+                        <span class="hub__glyph">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                <circle cx="12" cy="12" r="3" />
+                                <path
+                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                            </svg>
+                        </span>
+                        <span class="hub__glyph">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                                <rect x="8" y="2" width="8" height="4" rx="1" />
+                                <polyline points="9 14 11 16 15 12" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="hub__nodes" aria-label="Our services">
+                        <button class="hub__node" type="button" id="hub-tab-01" data-panel="hub-panel-01"
+                            aria-label="HVAC Systems" style="--x: 50.00%; --y: 10.00%">
+                            <span class="hub__dot">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                    <path
+                                        d="M10.83 16.38a6.08 6.08 0 0 1-8.62-7l5.41 1.45a6.08 6.08 0 0 1 7-8.62l-1.45 5.41a6.08 6.08 0 0 1 8.62 7l-5.41-1.45a6.08 6.08 0 0 1-7 8.62z" />
+                                    <path d="M12 12v.01" />
+                                </svg>
+                            </span>
+                            <span class="hub__label">HVAC</span>
+                        </button>
+                        <button class="hub__node" type="button" id="hub-tab-02" data-panel="hub-panel-02"
+                            aria-label="Electrical Systems" style="--x: 84.64%; --y: 30.00%">
+                            <span class="hub__dot">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                </svg>
+                            </span>
+                            <span class="hub__label">Electrical</span>
+                        </button>
+                        <button class="hub__node" type="button" id="hub-tab-03" data-panel="hub-panel-03"
+                            aria-label="Plumbing &amp; Drainage" style="--x: 84.64%; --y: 70.00%">
+                            <span class="hub__dot">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                    <path d="M3 3h8a8 8 0 0 1 8 8v10" />
+                                    <path d="M3 7h4a4 4 0 0 1 4 4v10" />
+                                    <path d="M3 3v4" />
+                                    <path d="M11 21h8" />
+                                </svg>
+                            </span>
+                            <span class="hub__label">Plumbing</span>
+                        </button>
+                        <button class="hub__node" type="button" id="hub-tab-04" data-panel="hub-panel-04"
+                            aria-label="Fire Protection Systems" style="--x: 50.00%; --y: 90.00%">
+                            <span class="hub__dot">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                    <path
+                                        d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                                </svg>
+                            </span>
+                            <span class="hub__label">Fire</span>
+                        </button>
+                        <button class="hub__node" type="button" id="hub-tab-05" data-panel="hub-panel-05"
+                            aria-label="Mechanical Systems" style="--x: 15.36%; --y: 70.00%">
+                            <span class="hub__dot">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                    <circle cx="12" cy="12" r="3" />
+                                    <path
+                                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                                </svg>
+                            </span>
+                            <span class="hub__label">Mechanical</span>
+                        </button>
+                        <button class="hub__node" type="button" id="hub-tab-06" data-panel="hub-panel-06"
+                            aria-label="Testing &amp; Commissioning" style="--x: 15.36%; --y: 30.00%">
+                            <span class="hub__dot">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                                    <path
+                                        d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                                    <rect x="8" y="2" width="8" height="4" rx="1" />
+                                    <polyline points="9 14 11 16 15 12" />
+                                </svg>
+                            </span>
+                            <span class="hub__label">Testing</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hub__detail">
+                    <div class="hub__panels">
+                        <article class="hub__panel" id="hub-panel-01">
+                            <h3 class="hub__title">HVAC Systems</h3>
+                            <p class="hub__text">Heating, ventilation and air conditioning solutions designed to deliver
+                                optimal indoor comfort, energy efficiency and reliable performance, ensuring healthy air
+                                circulation and consistent temperature control while meeting the demanding requirements
+                                of the Dubai climate.</p>
+                            <ul class="hub__tags">
+                                <li>Cooling</li>
+                                <li>Ventilation</li>
+                                <li>Ducting</li>
+                            </ul>
+                        </article>
+                        <article class="hub__panel" id="hub-panel-02">
+                            <h3 class="hub__title">Electrical Systems</h3>
+                            <p class="hub__text">Safe and reliable electrical installations, including power
+                                distribution, lighting systems, distribution boards and final connections, carefully
+                                designed and executed to ensure operational efficiency, consistent performance and
+                                compliance with applicable safety standards.</p>
+                            <ul class="hub__tags">
+                                <li>Power</li>
+                                <li>Lighting</li>
+                                <li>Distribution</li>
+                            </ul>
+                        </article>
+                        <article class="hub__panel" id="hub-panel-03">
+                            <h3 class="hub__title">Plumbing &amp; Drainage</h3>
+                            <p class="hub__text">Water supply and drainage systems professionally designed and installed
+                                to ensure efficient water distribution, proper wastewater management, hygienic
+                                operation, reliable performance and long-lasting durability while meeting project
+                                requirements and applicable industry standards.</p>
+                            <ul class="hub__tags">
+                                <li>Water Supply</li>
+                                <li>Drainage</li>
+                                <li>Pumps</li>
+                            </ul>
+                        </article>
+                        <article class="hub__panel" id="hub-panel-04">
+                            <h3 class="hub__title">Fire Protection Systems</h3>
+                            <p class="hub__text">Firefighting and fire alarm systems designed, installed and tested to
+                                provide early detection, effective emergency response and reliable protection for
+                                people, property and business operations while meeting applicable safety regulations and
+                                standards.</p>
+                            <ul class="hub__tags">
+                                <li>Sprinklers</li>
+                                <li>Alarms</li>
+                                <li>Hydrants</li>
+                            </ul>
+                        </article>
+                        <article class="hub__panel" id="hub-panel-05">
+                            <h3 class="hub__title">Mechanical Systems</h3>
+                            <p class="hub__text">Professional supply, installation and maintenance of essential
+                                mechanical equipment, ensuring reliable operation, optimal performance, energy
+                                efficiency and long-term functionality to support building operations and meet diverse
+                                project requirements and industry standards.</p>
+                            <ul class="hub__tags">
+                                <li>Supply</li>
+                                <li>Installation</li>
+                                <li>Maintenance</li>
+                            </ul>
+                        </article>
+                        <article class="hub__panel" id="hub-panel-06">
+                            <h3 class="hub__title">Testing &amp; Commissioning</h3>
+                            <p class="hub__text">Systematic inspections and comprehensive technical evaluations are
+                                conducted throughout every project stage to identify potential issues, ensure compliance
+                                with quality standards, minimize operational risks, and prevent unexpected errors or
+                                delays before final project handover.</p>
+                            <ul class="hub__tags">
+                                <li>Inspection</li>
+                                <li>Testing</li>
+                                <li>Handover</li>
+                            </ul>
+                        </article>
+                    </div>
+                    <span class="hub__progress" aria-hidden="true"><i></i></span>
+                    <a class="btn" href="./contact.html">Enquire Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- our expertise end -->
+
+    <!-- mission & vision -->
+<section class="tm-sec" id="mission">
+  <div class="container">
+
+
+    <div class="mv__panel" data-aos="fade-up">
+      <!-- Mission -->
+      <article class="mv__item">
+        <span class="mv__ghost" aria-hidden="true">Mission</span>
+        <div class="mv__orbit" aria-hidden="true">
+          <span class="mv__icon">
+            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
+              <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="12" r="6" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+          </span>
+        </div>
+        <span class="mv__tag">01 · Mission</span>
+        <h3 class="mv__title">Our Mission</h3>
+        <p class="mv__text">Deliver reliable, efficient and high-quality engineering solutions.</p>
+        <ul class="mv__chips">
+          <li>Reliable</li>
+          <li>Efficient</li>
+          <li>High-Quality</li>
+        </ul>
+      </article>
+
+      <!-- Divider -->
+      <div class="mv__divider" aria-hidden="true">
+        <span class="mv__emblem">&amp;</span>
+      </div>
+
+      <!-- Vision -->
+      <article class="mv__item">
+        <span class="mv__ghost" aria-hidden="true">Vision</span>
+        <div class="mv__orbit" aria-hidden="true">
+          <span class="mv__icon">
+            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </span>
+        </div>
+        <span class="mv__tag">02 · Vision</span>
+        <h3 class="mv__title">Our Vision</h3>
+        <p class="mv__text">Become a trusted leader in integrated electromechanical services.</p>
+        <ul class="mv__chips">
+          <li>Trusted</li>
+          <li>Leader</li>
+          <li>Integrated</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- mission & vision end -->
+
+
+    <!-- process -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-heading" data-aos="fade-up">
+                <span class="section-heading__eyebrow"><i></i>How We Work</span>
+                <h2 class="section-heading__title">Our <span>Process</span></h2>
+                <p class="section-heading__lead">
+                    A structured workflow from initial consultation to ongoing maintenance, ensuring quality and safety
+                    at every
+                    stage.
+                </p>
+            </div>
+
+            <!-- ROADMAP -->
+            <div class="process__graph" id="processGraph">
+                <span class="process__head" aria-hidden="true"></span>
+
+                <ol class="process__track">
+                    <!-- 01 -->
+                    <li class="process__step" style="--i: 0">
+                        <div class="process__node" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                <line x1="8" y1="9" x2="16" y2="9" />
+                                <line x1="8" y1="13" x2="13" y2="13" />
+                            </svg>
+                            <span class="process__badge">01</span>
+                        </div>
+                        <div class="process__card">
+                            <span class="process__tag">Step 01</span>
+                            <h3 class="process__title">Consultation &amp; Planning</h3>
+                            <p class="process__text">Understanding client requirements, project scope, specifications,
+                                and technical
+                                expectations.</p>
+                            <ul class="process__chips">
+                                <li>Requirements</li>
+                                <li>Project Scope</li>
+                                <li>Specifications</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- 02 -->
+                    <li class="process__step" style="--i: 1">
+                        <div class="process__node" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M12 20h9" />
+                                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />
+                            </svg>
+                            <span class="process__badge">02</span>
+                        </div>
+                        <div class="process__card">
+                            <span class="process__tag">Step 02</span>
+                            <h3 class="process__title">Design &amp; Engineering</h3>
+                            <p class="process__text">Developing coordinated MEP designs, technical drawings,
+                                calculations, and project
+                                specifications.</p>
+                            <ul class="process__chips">
+                                <li>MEP Design</li>
+                                <li>Drawings</li>
+                                <li>Calculations</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- 03 -->
+                    <li class="process__step" style="--i: 2">
+                        <div class="process__node" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                                <line x1="12" y1="22.08" x2="12" y2="12" />
+                            </svg>
+                            <span class="process__badge">03</span>
+                        </div>
+                        <div class="process__card">
+                            <span class="process__tag">Step 03</span>
+                            <h3 class="process__title">Procurement &amp; Preparation</h3>
+                            <p class="process__text">Sourcing quality materials, arranging resources, and preparing
+                                project schedules
+                                and execution plans.</p>
+                            <ul class="process__chips">
+                                <li>Quality Materials</li>
+                                <li>Resources</li>
+                                <li>Schedules</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- 04 -->
+                    <li class="process__step" style="--i: 3">
+                        <div class="process__node" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path
+                                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                            </svg>
+                            <span class="process__badge">04</span>
+                        </div>
+                        <div class="process__card">
+                            <span class="process__tag">Step 04</span>
+                            <h3 class="process__title">Installation &amp; Execution</h3>
+                            <p class="process__text">Executing mechanical, electrical, and plumbing installations in
+                                accordance with
+                                approved drawings and standards.</p>
+                            <ul class="process__chips">
+                                <li>Mechanical</li>
+                                <li>Electrical</li>
+                                <li>Plumbing</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- 05 -->
+                    <li class="process__step" style="--i: 4">
+                        <div class="process__node" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <polyline points="9 12 11 14 15 10" />
+                            </svg>
+                            <span class="process__badge">05</span>
+                        </div>
+                        <div class="process__card">
+                            <span class="process__tag">Step 05</span>
+                            <h3 class="process__title">Testing &amp; Commissioning</h3>
+                            <p class="process__text">Inspecting, testing, and commissioning systems to ensure safety,
+                                performance, and
+                                operational efficiency.</p>
+                            <ul class="process__chips">
+                                <li>Inspection</li>
+                                <li>Testing</li>
+                                <li>Commissioning</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- 06 -->
+                    <li class="process__step" style="--i: 5">
+                        <div class="process__node" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <circle cx="7.5" cy="15.5" r="4.5" />
+                                <path d="M10.7 12.3L21 2" />
+                                <path d="M17 6l3 3" />
+                                <path d="M14 9l2 2" />
+                            </svg>
+                            <span class="process__badge">06</span>
+                        </div>
+                        <div class="process__card">
+                            <span class="process__tag">Step 06</span>
+                            <h3 class="process__title">Handover &amp; Maintenance</h3>
+                            <p class="process__text">Delivering completed systems with documentation, client training,
+                                and ongoing
+                                maintenance support.</p>
+                            <ul class="process__chips">
+                                <li>Documentation</li>
+                                <li>Client Training</li>
+                                <li>Support</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+    <!-- process end -->
+
+    <!-- why choose us -->
+    <section class="tm-sec" id="why-us">
+        <div class="container">
+            <div class="wc__layout">
+                <div class="wc__intro" data-aos="fade-up">
+                    <div class="section-heading section-heading--left">
+                        <span class="section-heading__eyebrow"><i></i>Why Us</span>
+                        <h2 class="section-heading__title">Why Choose <span>Technomech?</span></h2>
+                        <p class="section-heading__lead">
+                            Precision, safety and reliability in everything we build, from the first drawing to
+                            long-term support.
+                        </p>
+                    </div>
+                    <a class="btn" href="./contact.html">
+                        Get in Touch
+                        <span class="btn__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                <path d="M7 17L17 7M8 7h9v9" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="wc__grid">
+                    <div class="wc__item" data-aos="fade-up" data-aos-delay="0">
+                        <span class="wc__icon" aria-hidden="true">
+                            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
+                                <circle cx="12" cy="8" r="7" />
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="wc__idx">01</span>
+                            <h3 class="wc__title">Quality Workmanship</h3>
+                        </div>
+                    </div>
+
+                    <div class="wc__item" data-aos="fade-up" data-aos-delay="100">
+                        <span class="wc__icon" aria-hidden="true">
+                            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="wc__idx">02</span>
+                            <h3 class="wc__title">Experienced Professionals</h3>
+                        </div>
+                    </div>
+
+                    <div class="wc__item" data-aos="fade-up" data-aos-delay="0">
+                        <span class="wc__icon" aria-hidden="true">
+                            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="wc__idx">03</span>
+                            <h3 class="wc__title">On-Time Project Delivery</h3>
+                        </div>
+                    </div>
+
+                    <div class="wc__item" data-aos="fade-up" data-aos-delay="100">
+                        <span class="wc__icon" aria-hidden="true">
+                            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <polyline points="9 12 11 14 15 10" />
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="wc__idx">04</span>
+                            <h3 class="wc__title">Safety-First Approach</h3>
+                        </div>
+                    </div>
+
+                    <div class="wc__item" data-aos="fade-up" data-aos-delay="0">
+                        <span class="wc__icon" aria-hidden="true">
+                            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
+                                <path
+                                    d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+                                <path d="M9 18h6" />
+                                <path d="M10 22h4" />
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="wc__idx">05</span>
+                            <h3 class="wc__title">Innovative Engineering Solutions</h3>
+                        </div>
+                    </div>
+
+                    <div class="wc__item" data-aos="fade-up" data-aos-delay="100">
+                        <span class="wc__icon" aria-hidden="true">
+                            <svg class="tm-icon" viewBox="0 0 24 24" focusable="false">
+                                <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+                                <path d="M21 3v5h-5" />
+                                <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+                                <path d="M8 16H3v5" />
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="wc__idx">06</span>
+                            <h3 class="wc__title">Long-Term Client Support</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- why choose us end -->
+
+    <!-- footer  -->
+    <footer class="site-footer" id="siteFooter" data-aos="fade-up">
+        <span class="site-footer__glow" aria-hidden="true"></span>
+
+        <div class="container site-footer__inner">
+            <div class="site-footer__grid">
+                <!-- COLUMN 1 – Company introduction -->
+                <div class="site-footer__col site-footer__col--brand" data-reveal style="--i: 0">
+                    <a class="site-footer__brand-logo" href="#home" aria-label="TECHNOMECH home">
+                        <img src="./assets/common/tm-logo.jpeg" alt="TECHNOMECH" width="180" height="48" loading="lazy"
+                            decoding="async" />
+                    </a>
+
+                    <p class="site-footer__about">
+                        TECHNOMECH is an MEP engineering and contracting company
+                        delivering mechanical, electrical and plumbing solutions with
+                        precision, safety and reliability, from design and installation to
+                        commissioning and maintenance.
+                    </p>
+
+                    <!-- REPLACE: social links (href="#") -->
+                    <ul class="site-footer__social" aria-label="Social media">
+                        <li>
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="TECHNOMECH on LinkedIn">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect x="2" y="9" width="4" height="12" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="TECHNOMECH on Facebook">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="TECHNOMECH on Instagram">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- COLUMN 2 – Quick links -->
+                <nav class="site-footer__col" aria-label="Quick links" data-reveal style="--i: 1">
+                    <h3 class="site-footer__title">Quick Links</h3>
+                    <ul class="site-footer__list">
+                        <li><a class="site-footer__link" href="#home">Home</a></li>
+                        <li>
+                            <a class="site-footer__link" href="#services">Services</a>
+                        </li>
+                        <li>
+                            <a class="site-footer__link" href="#projects">Projects</a>
+                        </li>
+                        <li><a class="site-footer__link" href="#gallery">Gallery</a></li>
+                        <li><a class="site-footer__link" href="#about">About</a></li>
+                        <li><a class="site-footer__link" href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- COLUMN 3 – Our services (all point to #services until you add detail pages) -->
+                <nav class="site-footer__col" aria-label="Our services" data-reveal style="--i: 2">
+                    <h3 class="site-footer__title">Our Services</h3>
+                    <ul class="site-footer__list">
+                        <li>
+                            <a class="site-footer__link" href="#services">Mechanical Services</a>
+                        </li>
+                        <li>
+                            <a class="site-footer__link" href="#services">Electrical Services</a>
+                        </li>
+                        <li>
+                            <a class="site-footer__link" href="#services">Plumbing Services</a>
+                        </li>
+                        <li>
+                            <a class="site-footer__link" href="#services">HVAC Systems</a>
+                        </li>
+                        <li>
+                            <a class="site-footer__link" href="#services">Fire Fighting Systems</a>
+                        </li>
+                        <li>
+                            <a class="site-footer__link" href="#services">Maintenance Services</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- COLUMN 4 – Contact (email, mobile, office addresses only) -->
+                <div class="site-footer__col" data-reveal style="--i: 3">
+                    <h3 class="site-footer__title">Contact</h3>
+                    <address class="site-footer__contact">
+                        <div class="site-footer__contact-item">
+                            <span class="site-footer__contact-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </span>
+                            <span class="site-footer__contact-text">
+                                <!-- REPLACE: email (text and mailto) -->
+                                <a href="mailto:info@your-domain.com">info@technomechmep.com</a>
+                            </span>
+                        </div>
+
+                        <div class="site-footer__contact-item">
+                            <span class="site-footer__contact-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </span>
+                            <span class="site-footer__contact-text">
+                                <!-- REPLACE: mobile number (text and tel) -->
+                                <a href="tel:+971000000000">+971 4266757</a>
+                            </span>
+                        </div>
+
+                        <div class="site-footer__contact-item">
+                            <span class="site-footer__contact-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                            </span>
+                            <!-- REPLACE: office address 1 -->
+                            <span class="site-footer__contact-text">P.O Box 21313, Dubai – UAE</span>
+                        </div>
+                    </address>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- footer end -->
+
+    <!-- whatsapp btn -->
+    <a class="whatsapp-float"
+        href="https://wa.me/+971525708263?text=Hello%20TECHNOMECH%2C%20I%27d%20like%20to%20enquire%20about%20your%20services."
+        target="_blank" rel="noopener noreferrer" aria-label="Chat with TECHNOMECH on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+
+    <!-- back to top btn -->
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
 </body>
 
 </html>

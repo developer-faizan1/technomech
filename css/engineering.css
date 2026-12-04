@@ -1,0 +1,114 @@
+/* ==========================================================================
+   ENGINEERING SERVICES PAGE
+   Extras on top of mechanical.css (hero, overview, featured banner, CTA and
+   the gradient heading text are all shared). Load AFTER mechanical.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HERO TITLE: "Services" uses the same gradient as the buttons
+-------------------------------------------------------------------------- */
+.en .ms-hero__title span {
+  background: var(--button-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   2. EXTRA ICON ANIMATIONS (use the same --boost hover speed-up)
+-------------------------------------------------------------------------- */
+.ms-ico .i-scan,
+.ms-ico .i-wiggle {
+  transform-box: view-box;
+}
+
+/* Magnifier sweeps over the document */
+.i-scan {
+  animation: en-scan calc(2.8s / var(--boost, 1)) ease-in-out infinite alternate;
+}
+
+/* Wrench: tightening turn */
+.i-wiggle {
+  transform-origin: 12px 12px;
+  animation: en-wiggle calc(2.4s / var(--boost, 1)) ease-in-out infinite;
+}
+
+@keyframes en-scan {
+  from { transform: translate(-2.5px, -2.5px); }
+  to { transform: translate(1.5px, 1.5px); }
+}
+
+@keyframes en-wiggle {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-14deg); }
+  30% { transform: rotate(10deg); }
+  45% { transform: rotate(-6deg); }
+}
+
+/* --------------------------------------------------------------------------
+   3. CARDS: 3 per row, icon beside the title, photo inside the card
+-------------------------------------------------------------------------- */
+.en-cards.ms-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.en-cards .ms-card {
+  padding-bottom: 20px;
+}
+
+.en-card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.en-cards .ms-card__title {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.en-cards .ms-list {
+  margin-bottom: 16px;
+}
+
+.en-cards .ms-card__media {
+  height: 120px;
+  margin: auto 0 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+  border-radius: var(--radius-md);
+}
+
+.en-cards .ms-card__media img {
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.en-cards .ms-card:hover .ms-card__media img {
+  transform: scale(1.08);
+}
+
+@media only screen and (max-width: 991px) {
+  .en-cards.ms-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (max-width: 599px) {
+  .en-cards.ms-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. REDUCED MOTION
+-------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ms .i-scan,
+  .ms .i-wiggle {
+    animation: none !important;
+  }
+}

@@ -1,13 +1,126 @@
-/* ==========================================================================
-   PROCESS SECTION
-   - arms the entrance animation, plays it when the section scrolls into view
-   - cycles the active step (auto-play); hover / tap a step or bar to jump
-   - moves the axis fill + spotlight, updates the chart and the % counter
-   ========================================================================== */
+/* About Us tabs, years counter and service dial */
 (function () {
   "use strict";
 
-  var AUTOPLAY_MS = 3200;
+  /* years in business stays current */
+  document.querySelectorAll("[data-since]").forEach(function (el) {
+    el.textContent = String(new Date().getFullYear() - Number(el.dataset.since));
+  });
+
+  /* expertise: service dial */
+  var WAIT_SECONDS = 4; /* time each service stays before the next one */
+  var hub = document.querySelector(".hub");
+  if (hub) {
+    var nodes = Array.prototype.slice.call(hub.querySelectorAll(".hub__node"));
+    var glyphs = hub.querySelectorAll(".hub__glyph");
+    var bar = hub.querySelector(".hub__progress i");
+    var current = 0;
+    var turn = 0;
+    var timer = 0;
+    var auto = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    hub.querySelector(".hub__nodes").setAttribute("role", "tablist");
+    nodes.forEach(function (node) {
+      var panel = document.getElementById(node.dataset.panel);
+      node.setAttribute("role", "tab");
+      node.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", node.id);
+    });
+
+    var show = function (index) {
+      /* rotate the arc the shortest way round */
+      var step = ((index - current + nodes.length + 3) % nodes.length) - 3;
+      turn += step * 60;
+      current = index;
+      hub.style.setProperty("--turn", turn + "deg");
+
+      nodes.forEach(function (node, i) {
+        var on = i === index;
+        node.setAttribute("aria-selected", String(on));
+        node.tabIndex = on ? 0 : -1;
+        glyphs[i].classList.toggle("is-active", on);
+        document.getElementById(node.dataset.panel).classList.toggle("is-active", on);
+      });
+
+      /* restart the countdown */
+      bar.style.animation = "none";
+      void bar.offsetWidth;
+      bar.style.animation = "";
+      schedule();
+    };
+
+    var schedule = function () {
+      window.clearTimeout(timer);
+      if (!auto) return;
+      timer = window.setTimeout(function () {
+        show((current + 1) % nodes.length);
+      }, WAIT_SECONDS * 1000);
+    };
+
+    nodes.forEach(function (node, i) {
+      node.addEventListener("click", function () {
+        show(i); /* auto change carries on from here */
+      });
+      node.addEventListener("keydown", function (e) {
+        var dir = /ArrowRight|ArrowDown/.test(e.key) ? 1 : /ArrowLeft|ArrowUp/.test(e.key) ? -1 : 0;
+        if (!dir) return;
+        e.preventDefault();
+        var next = (i + dir + nodes.length) % nodes.length;
+        show(next);
+        nodes[next].focus();
+      });
+    });
+
+    hub.classList.add("is-ready");
+    hub.style.setProperty("--wait", WAIT_SECONDS + "s");
+    if (auto) hub.classList.add("is-auto");
+    show(0);
+  }
+
+  var wrap = document.querySelector(".abx__tabs");
+  if (!wrap) return;
+
+  var list = wrap.querySelector(".abx__tablist");
+  var tabs = Array.prototype.slice.call(wrap.querySelectorAll(".abx__tab"));
+
+  list.setAttribute("role", "tablist");
+  tabs.forEach(function (tab) {
+    var panel = document.getElementById(tab.dataset.panel);
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+  });
+
+  function select(index) {
+    tabs.forEach(function (tab, i) {
+      var on = i === index;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      document.getElementById(tab.dataset.panel).classList.toggle("is-active", on);
+    });
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      select(i);
+    });
+    tab.addEventListener("keydown", function (e) {
+      var next;
+      if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+      else return;
+      e.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+
+  wrap.classList.add("is-tabbed");
+  select(0);
+
+   var AUTOPLAY_MS = 3200;
   var PERCENTS = [10, 25, 45, 68, 88, 100]; // must match --h on the bars
 
   function init() {

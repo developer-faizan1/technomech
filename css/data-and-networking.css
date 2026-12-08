@@ -1,0 +1,43 @@
+.dn .ms-hero__title {
+  font-size: clamp(2.8rem, 1.8rem + 2.6vw, 4.6rem);
+  line-height: 1.12;
+}
+
+.ms-ico .i-wave,
+.ms-ico .i-expand {
+  transform-box: view-box;
+}
+
+/* Wi-Fi arcs: light up one after another */
+.i-wave {
+  animation: dn-wave calc(1.8s / var(--boost, 1)) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+/* Scalable infrastructure: arrows push outward and back */
+.i-expand {
+  transform-origin: 12px 12px;
+  animation: dn-expand calc(2.4s / var(--boost, 1)) ease-in-out infinite;
+}
+
+@keyframes dn-wave {
+  0%, 100% { opacity: 0.15; }
+  40% { opacity: 1; }
+  70% { opacity: 0.15; }
+}
+
+@keyframes dn-expand {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms .i-wave,
+  .ms .i-expand {
+    animation: none !important;
+  }
+
+  .ms .i-wave {
+    opacity: 1;
+  }
+}

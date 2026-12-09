@@ -1,0 +1,105 @@
+.bl { --w: min(30vw, 56vh, 480px); --h: calc(var(--w) * .76); --r: calc(var(--w) * 1.52); --step: calc(var(--w) * .1); }
+.sp-stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; perspective: 1800px; background: radial-gradient(circle at 50% 55%, var(--bg-tertiary), var(--bg-primary) 72%); color: var(--text-primary); }
+.sp-head { position: absolute; z-index: 2; top: calc(var(--header-height) + 16px); left: 4%; right: 4%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.sp-head h1 { font-size: clamp(1.8rem, 1.8vw, 2.4rem); }
+.sp-head button { padding: 10px 20px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary); cursor: pointer; font-size: 1.3rem; }
+.sp-tower { position: absolute; left: 50%; top: 52%; transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateY(calc(var(--p, 0) * -40deg)) translateY(calc(var(--p, 0) * var(--step) * -1)); }
+.sp-tower button { position: absolute; width: var(--w); height: var(--h); left: calc(var(--w) / -2); top: calc(var(--h) / -2); padding: 0; border: 0; border-bottom: 4px solid #b8444a; border-radius: 10px; overflow: hidden; cursor: zoom-in; background: #30366a;
+  transform: translateY(calc(var(--i) * var(--step))) rotateY(calc(var(--i) * 40deg)) translateZ(var(--r)); }
+.sp-tower img { display: block; object-fit: cover; }
+.sp-caption { position: absolute; z-index: 2; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; align-items: baseline; gap: 12px; white-space: nowrap; padding: 8px 18px; border: 1px solid var(--border); border-radius: 99px; background: var(--bg-card); box-shadow: var(--shadow-md); pointer-events: none; }
+.sp-caption b { font: 600 1.5rem "Poppins", sans-serif; }
+.sp-caption span { font-size: 1.2rem; color: var(--text-secondary); }
+.bl :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+.is-grid .sp-stage { background: var(--bg-primary); position: static; height: auto; perspective: none; padding: 32px 4% 64px; }
+.is-grid .sp-head { position: static; margin-bottom: 24px; }
+.is-grid .sp-tower { position: static; transform: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.is-grid .sp-tower button { position: static; width: 100%; transform: none; }
+.is-grid .sp-caption { display: none; }
+
+.bl-full[open] { display: flex; flex-direction: column; gap: 12px; }
+.bl-full { width: 100%; height: 100%; max-width: 100%; max-height: 100%; border: 0; padding: 64px 16px 16px; background: #080a12; color: #fff; }
+.bl-full img { flex: 1; min-height: 0; object-fit: contain; }
+.bl-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; text-align: center; font-size: 1.4rem; }
+.bl-bar div { display: grid; max-width: 520px; }
+.bl-full button { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1px solid #fff6; background: none; color: #fff; cursor: pointer; }
+#blClose { position: absolute; top: 10px; right: 12px; }
+body:has(.bl-full[open]) { overflow: hidden; }
+
+@media (max-width: 700px) {
+  .bl { --w: 62vw; }
+}
+
+.bl [hidden] { display: none; }
+.sp-tools, #spFilters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#spFilters { gap: 2px; padding: 3px; border-radius: 99px; background: var(--bg-tertiary); }
+.sp-head #spFilters button { border-color: transparent; background: none; padding: 7px 14px; }
+.sp-head button[aria-pressed="true"], .sp-head #spFilters button[aria-pressed="true"] { background: var(--brand-blue); color: #fff; }
+#spSearch { width: 130px; padding: 9px 16px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary); font-size: 1.3rem; }
+.sp-ghost { position: absolute; top: 52%; left: 0; right: 0; transform: translateY(-50%); text-align: center; white-space: nowrap; font: 600 22vw "Poppins", sans-serif; opacity: .05; pointer-events: none; }
+.sp-tower button { touch-action: pan-y; user-select: none; }
+.sp-caption { overflow: hidden; }
+.sp-caption i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--brand-maroon); transform-origin: left; }
+.sp-empty { position: absolute; top: 50%; left: 5%; right: 5%; text-align: center; font-size: 1.5rem; }
+.is-grid .sp-empty { position: static; }
+#blThumbs { display: flex; justify-content: center; gap: 8px; }
+.bl-full #blThumbs button { width: 70px; height: 50px; border-radius: 6px; padding: 0; overflow: hidden; opacity: .5; }
+.bl-full #blThumbs button[aria-pressed="true"] { opacity: 1; border: 2px solid #fff; }
+#blThumbs img { object-fit: cover; }
+@media (max-width: 700px) { .sp-tower { top: 60%; } .sp-ghost { top: 60%; } }
+
+#spViews { display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: var(--bg-tertiary); }
+.sp-head #spViews button { border-color: transparent; background: none; padding: 7px 14px; }
+.sp-head #spViews button[aria-pressed="true"] { background: var(--brand-blue); color: #fff; }
+.sp-map { display: none; }
+.is-map .sp-stage { position: relative; perspective: none; display: flex; flex-direction: column; gap: 16px; padding: 32px 0 0; }
+.is-map .sp-head { position: static; padding: 0 4%; }
+.is-map .sp-tower { display: none; }
+.is-map .sp-map { display: block; position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: grab; user-select: none; }
+.sp-map button { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--bg-tertiary); touch-action: none; cursor: pointer; }
+.sp-map img { display: block; object-fit: cover; }
+.sp-map span { position: absolute; left: 8px; bottom: 8px; padding: 3px 10px; border-radius: 99px; background: var(--bg-card); color: var(--text-primary); font-size: 1.1rem; }
+.sp-map:active, .sp-map:active button { cursor: grabbing; }
+.sp-hint { position: absolute; z-index: 3; left: 50%; bottom: 96px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 12px 20px; border-radius: 99px; background: var(--brand-blue); color: #fff; font-size: 1.3rem; box-shadow: var(--shadow-lg); pointer-events: none; }
+.sp-hint svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; animation: spHand 1.6s ease-in-out infinite; }
+@keyframes spHand { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px) rotate(8deg); } }
+
+.sp-head { justify-content: center; text-align: center; }
+.sp-tools { justify-content: center; }
+.is-map .sp-head, .is-grid .sp-head { margin-inline: auto; }
+
+/* Grid view: lift doors that open to reveal each building */
+.sp-tag { display: none; }
+.is-grid .sp-tower { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); grid-auto-rows: auto; gap: 22px 18px; max-width: 1360px; margin: 0 auto; }
+.is-grid .sp-tower button { position: relative; left: 0; top: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); height: auto; aspect-ratio: 4 / 5; padding: 0; overflow: hidden; text-align: left;
+  border: 0; border-radius: 12px; box-shadow: var(--shadow-md); opacity: 0; translate: 0 22px;
+  background: linear-gradient(90deg, #2a3163, #3c447f 49.4%, #12163a 49.7% 50.3%, #3c447f 50.6%, #2a3163);
+  transition: opacity .5s ease, translate .6s cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0ms); }
+.is-grid .sp-tower button.is-in { opacity: 1; translate: 0 0; }
+/* The photo opens outward from the centre seam, like doors parting */
+.is-grid .sp-tower button img { grid-row: 2; height: 100%; min-height: 0; clip-path: inset(0 50% 0 50%);
+  transition: clip-path 1.1s cubic-bezier(.65,0,.2,1), transform 1s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--d, 0ms) + .25s), 0s; }
+.is-grid .sp-tower button.is-in img { clip-path: inset(0); }
+.is-grid .sp-tower button:hover img, .is-grid .sp-tower button:focus-visible img { transform: scale(1.05); }
+/* Floor indicator panel */
+.is-grid .sp-tag { grid-row: 1; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 10px 8px; padding: 7px 12px; border-radius: 6px; background: #080a12; border: 1px solid #ffffff22;
+  color: #ffb547; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-shadow: 0 0 8px #ffb54788; opacity: .45; transition: opacity .6s; transition-delay: calc(var(--d, 0ms) + .25s); }
+.is-grid button.is-in .sp-tag { opacity: 1; }
+.is-grid .sp-tag::before { content: "\25B2"; font-size: 1rem; }
+.is-grid .sp-tag b { font-size: 1.5rem; letter-spacing: .12em; }
+.is-grid .sp-tag em { display: none; }
+.is-grid .sp-tag i { display: none; }
+.is-grid .sp-tower button:hover .sp-tag, .is-grid .sp-tower button:focus-visible .sp-tag { box-shadow: 0 0 0 2px #ffb54766; }
+@media (max-width: 600px) {
+  .is-grid .sp-tower { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+  .is-grid .sp-tag em { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-grid .sp-tower button { opacity: 1; translate: none; transition: none; }
+  .is-grid .sp-tower button img { clip-path: none; transition: none; }
+}
+
+/* Photo viewer: arrows only. The text stays for screen readers. */
+.bl-bar > div { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

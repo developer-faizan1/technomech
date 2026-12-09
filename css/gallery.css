@@ -85,7 +85,7 @@ body:has(.bl-full[open]) { overflow: hidden; }
 .is-grid .sp-tower button:hover img, .is-grid .sp-tower button:focus-visible img { transform: scale(1.05); }
 /* Floor indicator panel */
 .is-grid .sp-tag { grid-row: 1; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 10px 8px; padding: 7px 12px; border-radius: 6px; background: #080a12; border: 1px solid #ffffff22;
-  color: #ffb547; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-shadow: 0 0 8px #ffb54788; opacity: .45; transition: opacity .6s; transition-delay: calc(var(--d, 0ms) + .25s); }
+  color: #ffffff; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-shadow: 0 0 8px #ffb54788; opacity: .45; transition: opacity .6s; transition-delay: calc(var(--d, 0ms) + .25s); }
 .is-grid button.is-in .sp-tag { opacity: 1; }
 .is-grid .sp-tag::before { content: "\25B2"; font-size: 1rem; }
 .is-grid .sp-tag b { font-size: 1.5rem; letter-spacing: .12em; }

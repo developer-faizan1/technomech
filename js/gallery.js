@@ -5,156 +5,46 @@
    ========================================================== */
 
 const images = [
- {
-    projectNumber: "129",
-    slug: "P-129 (B+G+32) HOTEL-BUILDING",
-    src: [
-      "../assets/projects/129.jpg",
-      "../assets/projects/129v2.jpg",
-    ],
+  {
+    projectNumber: "83",
+    slug: "P-83 (B+G+32) HOTEL-BUILDING",
+    src: "../assets/gallery/83.png"
   },
   {
-    projectNumber: "85",
-    slug: "P-085 (2B+G+M+12+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: "../assets/projects/85.jpg",
+    projectNumber: "72",
+    slug: "P-72 (2B+G+M+12+R) COMMERCIAL RESIDENTIAL BUILDING",
+    src: "../assets/gallery/72.png",
   },
   {
-    projectNumber: "95",
-    slug: "P-095 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
-    src: ["../assets/projects/95.jpg", "../assets/projects/95v2.jpg"],
-  },
-  {
-    projectNumber: "99",
-    slug: "P-099 (2B+G+30) RESIDENTIAL COMMERCIAL BUILDING",
-    src: "../assets/projects/99.jpg",
-  },
-  {
-    projectNumber: "152",
-    slug: "P-152 (3B+G+13) COMMERCIAL-RESIDENTIAL-BUILDING",
-    src: "assets/projects/152.jpg",
-  },
-  {
-    projectNumber: "117",
-    slug: "P-117 (2B+G+11+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: ["../assets/projects/117v1.jpg","../assets/projects/117v2.jpg"],
-  },
-
-  {
-    projectNumber: "132",
-    slug: "P-132 (B+G+7F+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: ["../assets/projects/132.jpg", "../assets/projects/132v2.jpg"],
-  },
-  {
-    projectNumber: "77",
-    slug: "P-077 (B+G+UG+12) Commercial & Residential Building",
-    src: ["../assets/projects/77.jpg","../assets/projects/77v2.jpg"],
-  },
-  {
-    projectNumber: "133",
-    slug: "P-133 (B+G+7+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: ["../assets/projects/133.jpg","../assets/projects/133v2.jpg"],
-  },
-  {
-    projectNumber: "177",
-    slug: "P-177 PROPOSED (B+G+13+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: ["../assets/projects/177v2.jpg","../assets/projects/177v3.jpg"],
-  },
-  {
-    projectNumber: "134",
-    slug: "P-134 (B+G+7+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: ["../assets/projects/134.jpg","../assets/projects/134v2.jpg"],
+    projectNumber: "78",
+    slug: "P-78 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
+    src: "../assets/gallery/78.jpg",
   },
   {
     projectNumber: "118",
-    slug: "P-118 (B+G+M+3) RESIDENTIAL COMMERCIAL BUILDING",
-    src: "../assets/projects/118.jpg",
+    slug: "P-118 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
+    src: "../assets/gallery/118.jpg",
+  },
+    {
+    projectNumber: "119",
+    slug: "P-119 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
+    src: "../assets/gallery/119.jpg",
   },
   {
-    projectNumber: "135",
-    slug: "P-135 (B+G+12+R) COMMERCIAL RESIDENTIAL BUILDING (2 BLDGS)",
-    src: ["../assets/projects/135.jpg", "../assets/projects/135v2.jpg"],
+    projectNumber: "155",
+    slug: "P-155 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
+    src: "../assets/gallery/155v2.jpg",
   },
   {
-    projectNumber: "159",
-    slug: "P-159 PROPOSED (B+G+8+R) COMMERCIAL AND RESIDENTIAL",
-    src: ["../assets/projects/159.jpg", "../assets/projects/159v2.jpg"],
+    projectNumber: "163",
+    slug: "P-163 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
+    src: "../assets/gallery/163v2.jpg",
   },
   {
-    projectNumber: "162",
-    slug: "P-162 SRG ALT TOWER",
-    src: ["../assets/projects/162.jpg","../assets/projects/162v2.jpg"],
-  },
-  {
-    projectNumber: "172",
-    slug: "P-172 PROPOSED (B+G+P+8+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: ["../assets/projects/172.jpg","../assets/projects/172v2.jpg"],
-  },
-  {
-    projectNumber: "173",
-    slug: "P-173 PROPOSED (B+G+P+8+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: ["../assets/projects/173.jpg","../assets/projects/173v2.jpg"],
-  },
-  {
-    projectNumber: "176",
-    slug: "P-176 PROPOSED (B+G+P+8+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: ["../assets/projects/176v1.jpg","../assets/projects/176v2.jpg"],
-  },
-  {
-    projectNumber: "188",
-    slug: "P-188 PROPOSED (B+G+8+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: ["../assets/projects/188.jpg","../assets/projects/188v2.jpg"],
-  },
-  {
-    projectNumber: "189",
-    slug: "P-189 PROPOSED (B+G+8+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src:[ "../assets/projects/189v2.jpg", "../assets/projects/189v3.jpg"],
-  },
-  {
-    projectNumber: "190",
-    slug: "P-190 PROPOSED (B+G+13+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: ["../assets/projects/190.jpg","../assets/projects/190v2.jpg"],
-  },
-  {
-    projectNumber: "195",
-    slug: "P-195 (G+1) SHOPPING MALL",
-    src: ["../assets/projects/195v1.jpg","../assets/projects/195.jpg"],
-  },
-  {
-    projectNumber: "197",
-    slug: "P-197 PROPOSED (B+G+8+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: "../assets/projects/197.jpg",
-  },
-  {
-    projectNumber: "82",
-    slug: "P-082 (2B+G+14+FLOORS)",
-    src: "../assets/projects/82.jpg",
-  },
-  {
-    projectNumber: "109",
-    slug: "P-109 (3B+G+4+Gym) COMMERCIAL RESIDENTIAL BUILDING",
-    src: "../assets/projects/109.jpg",
-  },
-  {
-    projectNumber: "198",
-    slug: "P-198 PROPOSED (B+G+8+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: "../assets/projects/198.jpg",
-  },
-
-  {
-    projectNumber: "166",
-    slug: "P-166 PROPOSED (B+G+P+8F+R) BUILDING",
-    src: "../assets/projects/166v2.jpg",
-  },
-  {
-    projectNumber: "165",
-    slug: "P-165 PROPOSED (G+M+7F+Gym)",
-    src: "../assets/projects/165.jpg",
-  },
-  {
-    projectNumber: "164",
-    slug: "P-164 PROPOSED (G+4F+R)",
-    src: "../assets/projects/164.jpg",
-  },
+    projectNumber: "177",
+    slug: "P-177 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
+    src: "../assets/gallery/177v3.jpg",
+  }
 
 ];
 
@@ -172,7 +62,6 @@ const images = [
       floors: token ? parseInt(token, 10) : 0,
       num: "P-" + p.projectNumber.padStart(3, "0"),
       name: p.slug.replace(/^P-\d+\s*/, ""),
-      url: "project-details.html?slug=" + encodeURIComponent(p.slug),
     }));
   });
 
@@ -197,7 +86,6 @@ const images = [
     $("blImg").alt = p.num;
     $("blNum").textContent = `${p.num} (${current + 1} of ${list.length})`;
     $("blName").textContent = p.name;
-    $("blLink").href = p.url;
     const same = list.map((i, n) => [photos[i], n]).filter(([q]) => q.id === p.id);
     $("blThumbs").replaceChildren(...(same.length > 1 ? same : []).map(([q, n]) => {
       const b = el("button", { type: "button", onclick: () => show(n) });
@@ -216,7 +104,8 @@ const images = [
     tag.append(el("b", { textContent: p.num }), el("em", { textContent: p.floors ? p.floors + " floors" : "" }), el("i", { textContent: "\u2197" }));
     card.append(tag);
     card.onclick = () => { stopTour(); show(list.indexOf(i)); dialog.showModal(); };
-    card.onfocus = () => { if (!card.matches(":focus-visible")) return;
+    card.onfocus = () => {
+      if (!card.matches(":focus-visible")) return;
       if (isSpiral()) go(list.indexOf(i));
     };
     wall.append(card);

@@ -280,7 +280,7 @@ select {
       rgba(0, 0, 0, 0.55),
       transparent 80%),
     linear-gradient(rgba(0, 0, 0, 0.68), rgba(0, 0, 0, 0.58)),
-    url("../assets/common/banner.png");
+    url("../assets/common/banner.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

@@ -103,3 +103,18 @@ body:has(.bl-full[open]) { overflow: hidden; }
 
 /* Photo viewer: arrows only. The text stays for screen readers. */
 .bl-bar > div { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Photo viewer icons: frosted circles with a brand-colour hover */
+.bl-full #blPrev, .bl-full #blNext, .bl-full #blClose { display: grid; place-items: center; padding: 0; width: 54px; height: 54px; border: 1px solid #ffffff2e; background: linear-gradient(145deg, #ffffff24, #ffffff08); backdrop-filter: blur(8px); box-shadow: 0 8px 24px #0008, inset 0 1px 0 #ffffff26;
+  transition: background-color .25s, border-color .25s, box-shadow .25s, transform .25s; }
+.bl-full #blClose { position: absolute; width: 46px; height: 46px; }
+.bl-full :is(#blPrev, #blNext, #blClose) svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.bl-full :is(#blPrev, #blNext):is(:hover, :focus-visible) { background: var(--brand-blue, #30366a); border-color: #ffffff80; box-shadow: 0 0 0 5px #ffffff14, 0 10px 28px #0009; transform: translateY(-2px); }
+.bl-full #blClose:is(:hover, :focus-visible) { background: var(--brand-maroon, #b8444a); border-color: #ffffff80; box-shadow: 0 0 0 5px #ffffff14, 0 10px 28px #0009; }
+#blPrev:hover svg { transform: translateX(-3px); }
+#blNext:hover svg { transform: translateX(3px); }
+#blClose:hover svg { transform: rotate(90deg); }
+.bl-full :is(#blPrev, #blNext, #blClose):active { transform: scale(.93); }
+.bl-bar { gap: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .bl-full :is(#blPrev, #blNext, #blClose), .bl-full :is(#blPrev, #blNext, #blClose) svg { transition: none; }
+}

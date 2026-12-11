@@ -6,45 +6,60 @@
 
 const images = [
   {
-    projectNumber: "83",
-    slug: "P-83 (B+G+32) HOTEL-BUILDING",
-    src: "../assets/gallery/83.png"
+    projectNumber: "j-083",
+    slug: "j-083-hotel-and-hotel-apartments",
+    src: "../assets/projects/83.png"
   },
   {
-    projectNumber: "72",
-    slug: "P-72 (2B+G+M+12+R) COMMERCIAL RESIDENTIAL BUILDING",
-    src: "../assets/gallery/72.png",
+    projectNumber: "j-072",
+    "slug": "j-072-hotel-building",
+    src: "../assets/projects/72.png",
   },
   {
-    projectNumber: "78",
-    slug: "P-78 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
-    src: "../assets/gallery/78.jpg",
+    projectNumber: "j-091",
+    slug: "j-091-commercial-and-residential-building",
+    src: "assets/projects/91.jpg",
   },
   {
-    projectNumber: "118",
-    slug: "P-118 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
-    src: "../assets/gallery/118.jpg",
-  },
-    {
-    projectNumber: "119",
-    slug: "P-119 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
-    src: "../assets/gallery/119.jpg",
+    projectNumber: "j-082",
+    slug: "j-082-adc-abdul-salam-al-rafi-dialysis-center",
+    src: "../assets/projects/82.jpg",
   },
   {
-    projectNumber: "155",
-    slug: "P-155 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
-    src: "../assets/gallery/155v2.jpg",
+    projectNumber: "j-108",
+    slug: "j-108-commercial-and-residential-building",
+    src: "../assets/projects/108.jpg",
   },
   {
-    projectNumber: "163",
-    slug: "P-163 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
-    src: "../assets/gallery/163v2.jpg",
+    projectNumber: "j-106",
+    slug: "p-106-residential-building-satwa-redevelopment-phase-2",
+    src: "../assets/projects/106.jpg",
   },
   {
-    projectNumber: "177",
-    slug: "P-177 (2B+G+15) RESIDENTIAL COMMERCIAL BUILDING",
-    src: "../assets/gallery/177v3.jpg",
-  }
+    projectNumber: "j-107",
+    slug: "j-107-residential-building",
+    src: "../assets/projects/107.jpg",
+  },
+  {
+    projectNumber: "j-084",
+    slug: "j-084-four-star-hotel-building",
+    src: "../assets/projects/84.jpg",
+  },
+  {
+    projectNumber: "j-077",
+    slug: "j-077-sho-apartments",
+    src: "../assets/projects/77.jpg",
+  },
+  {
+    projectNumber: "j-080",
+    slug: "j-080-commercial-and-residential-building",
+    src: "../assets/projects/80.jpg",
+  },
+  {
+    projectNumber: "j-050",
+    slug: "j-050-residential-and-commercial-building",
+    src: "../assets/projects/59.jpg",
+  },
 
 ];
 
@@ -60,7 +75,7 @@ const images = [
       src: s.replace(/^(\.\.\/)?/, "./"),
       id: p.projectNumber,
       floors: token ? parseInt(token, 10) : 0,
-      num: "P-" + p.projectNumber.padStart(3, "0"),
+     num: p.projectNumber.toUpperCase().replace(/^J-0+/, "J-"),  
       name: p.slug.replace(/^P-\d+\s*/, ""),
     }));
   });

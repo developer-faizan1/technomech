@@ -1,0 +1,373 @@
+[
+  {
+    "id": 83,
+    "projectNumber": "j-083",
+    "slug": "j-083-hotel-and-hotel-apartments",
+    "title": "Hotel & Hotel Apartments",
+    "image": "assets/projects/83.png",
+    "images": [
+      "assets/projects/83.jpg"
+    ],
+    "projectValue": null,
+    "client": "M/S SRG Properties LLC",
+    "consultant": "M/S Erga Progress Engineering Consultants",
+    "projectLocation": "Business Bay, Dubai",
+    "startDate": "February 2019",
+    "completionDate": null,
+    "status": "Under Construction",
+    "projectType": "Hotel & Hotel Apartments",
+    "projectDescription": "Hotel and Hotel Apartments",
+    "projectComprisesOf": [
+      "Basement Level",
+      "Ground Floor",
+      "28 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Business Bay, Dubai",
+    "plot": null,
+    "area": "Business Bay",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 72,
+    "projectNumber": "j-072",
+    "slug": "j-072-hotel-building",
+    "title": "Hotel Building",
+    "image": "assets/projects/72.jpg",
+    "images": [
+      "assets/projects/72.png"
+    ],
+    "projectValue": null,
+    "client": "M/S Al Sahil Al Akhder Commercial Brokers L.L.C",
+    "consultant": "M/S Al Amani Engineering Consultants",
+    "projectLocation": "Business Bay, Dubai",
+    "startDate": "November 2017",
+    "completionDate": "December 2020",
+    "status": "Completed",
+    "projectType": "Hotel Building",
+    "projectDescription": "Hotel Building",
+    "projectComprisesOf": [
+      "Basement Level",
+      "Ground Floor",
+      "Podium Floor",
+      "16 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Business Bay, Dubai",
+    "plot": null,
+    "area": "Business Bay",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 91,
+    "projectNumber": "j-091",
+    "slug": "j-091-commercial-and-residential-building",
+    "title": "Commercial & Residential Building",
+    "image": "assets/projects/91.jpg",
+    "images": [
+      "assets/projects/91.jpg"
+    ],
+    "projectValue": null,
+    "client": "Mr. Ali Ahmed Mohd Al Habbai",
+    "consultant": "M/S Al Ajmi Engineering Consultants",
+    "projectLocation": "Arjan, Dubai",
+    "startDate": "April 2019",
+    "completionDate": null,
+    "status": "Under Construction",
+    "projectType": "Commercial & Residential",
+    "projectDescription": "Commercial and Residential Building",
+    "projectComprisesOf": [
+      "Ground Floor",
+      "Podium Floor",
+      "13 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Arjan, Dubai",
+    "plot": null,
+    "area": "Arjan",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 82,
+    "projectNumber": "j-082",
+    "slug": "j-082-adc-abdul-salam-al-rafi-dialysis-center",
+    "title": "ADC Abdul Salam Al Rafi Dialysis Center",
+    "image": "assets/projects/82.jpg",
+    "images": [
+      "assets/projects/82.jpg"
+    ],
+    "projectValue": null,
+    "client": "M/S Dubai Health Authority - Kidney Dialysis Center",
+    "consultant": "M/S ERGA Progress Engineering Consultants",
+    "projectLocation": "Al Barsha South First, Dubai",
+    "startDate": "June 2018",
+    "completionDate": "December 2019",
+    "status": "Completed",
+    "projectType": "Healthcare",
+    "projectDescription": "ADC Abdul Salam Al Rafi Dialysis Center",
+    "projectComprisesOf": [
+      "ADC Abdul Salam Al Rafi Dialysis Center"
+    ],
+    "fullAddress": "Al Barsha South First, Dubai",
+    "plot": null,
+    "area": "Al Barsha South First",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 108,
+    "projectNumber": "j-108",
+    "slug": "j-108-commercial-and-residential-building",
+    "title": "Commercial & Residential Building",
+    "image": "assets/projects/108.jpg",
+    "images": [
+      "assets/projects/108.jpg"
+    ],
+    "projectValue": null,
+    "client": "Mr. Ali Ahmed Mohammed Al Habbai",
+    "consultant": "M/S Style Consultant Engineers",
+    "projectLocation": "Al Barsha South Third, Dubai",
+    "startDate": "2022",
+    "completionDate": "September 2023",
+    "status": "Completed",
+    "projectType": "Commercial & Residential",
+    "projectDescription": "Commercial and residential building comprising ground floor, podium floors, 7 floors and roof level.",
+    "projectComprisesOf": [
+      "Ground Floor",
+      "Podium Floors",
+      "7 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Al Barsha South Third, Dubai",
+    "plot": null,
+    "area": "Al Barsha South Third",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 106,
+    "projectNumber": "j-106",
+    "slug": "j-106-residential-building-satwa-redevelopment-phase-2",
+    "title": "Residential Building",
+    "image": "assets/projects/106.jpg",
+    "images": [
+      "assets/projects/106.jpg"
+    ],
+    "projectValue": null,
+    "client": "Mr. Ali Ahmed Mohammed Al Habbai",
+    "consultant": "M/S Style Consultant Engineers",
+    "projectLocation": "Satwa Redevelopment - Phase 2, Dubai",
+    "startDate": "2022",
+    "completionDate": "September 2023",
+    "status": "Completed",
+    "projectType": "Residential",
+    "projectDescription": "Residential building comprising ground floor, podium floors, 8 floors and roof level.",
+    "projectComprisesOf": [
+      "Ground Floor",
+      "Podium Floors",
+      "8 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Satwa Redevelopment - Phase 2, Dubai",
+    "plot": null,
+    "area": "Satwa",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 107,
+    "projectNumber": "j-107",
+    "slug": "j-107-residential-building",
+    "title": "Residential Building",
+    "image": "assets/projects/107.jpg",
+    "images": [
+      "assets/projects/107.jpg"
+    ],
+    "projectValue": null,
+    "client": "Mr. Ali Ahmed Mohammed Al Habbai",
+    "consultant": "M/S Style Consultant Engineers",
+    "projectLocation": "Satwa Redevelopment - Phase 2, Dubai",
+    "startDate": "2022",
+    "completionDate": "September 2023",
+    "status": "Completed",
+    "projectType": "Residential",
+    "projectDescription": "Residential Building",
+    "projectComprisesOf": [
+      "Ground Floor",
+      "Podium Floor",
+      "8 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Satwa Redevelopment - Phase 2, Dubai",
+    "plot": null,
+    "area": "Satwa",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 84,
+    "projectNumber": "j-084",
+    "slug": "j-084-four-star-hotel-building",
+    "title": "Four Star Hotel Building",
+    "image": "assets/projects/84.jpg",
+    "images": [
+      "assets/projects/84.jpg"
+    ],
+    "projectValue": null,
+    "client": "H.H Shaikh Mohd Bin Sultan Al Dhahiri",
+    "consultant": "M/S Al Ajmi Engineering Consultants",
+    "projectLocation": "Al Satwa, Dubai",
+    "startDate": "October 2018",
+    "completionDate": "August 2020",
+    "status": "Completed",
+    "projectType": "Hospitality",
+    "projectDescription": "Four star hotel building comprising 2 basement levels, ground floor, 8 floors and roof level.",
+    "projectComprisesOf": [
+      "2 Basement Levels",
+      "Ground Floor",
+      "8 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Al Satwa, Dubai",
+    "plot": null,
+    "area": "Al Satwa",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 77,
+    "projectNumber": "j-077",
+    "slug": "j-077-sho-apartments",
+    "title": "SHO Apartments",
+    "image": "assets/projects/77.jpg",
+    "images": [
+      "assets/projects/77.jpg"
+    ],
+    "projectValue": null,
+    "client": "M/S NYC Holding Ltd",
+    "consultant": "M/S Naga Architects, Engineers, Designers and Planners",
+    "projectLocation": "Palm Jumeirah, Dubai",
+    "startDate": "March 2017",
+    "completionDate": "March 2019",
+    "status": "Completed",
+    "projectType": "Residential",
+    "projectDescription": "SHO Apartments comprising 2 basement levels, ground floor, 9 floors and roof level.",
+    "projectComprisesOf": [
+      "2 Basement Levels",
+      "Ground Floor",
+      "9 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Palm Jumeirah, Dubai",
+    "plot": null,
+    "area": "Palm Jumeirah",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 80,
+    "projectNumber": "j-080",
+    "slug": "j-080-commercial-and-residential-building",
+    "title": "Commercial & Residential Building",
+    "image": "assets/projects/80.jpg",
+    "images": [
+      "assets/projects/80.jpg"
+    ],
+    "projectValue": null,
+    "client": "Mr. Hussain Ali Fardhan Al Fardhan",
+    "consultant": "M/S Chawla Architectural and Consulting Engineers",
+    "projectLocation": "Al Souq Al Kabeer, Dubai",
+    "startDate": "July 2018",
+    "completionDate": "March 2020",
+    "status": "Completed",
+    "projectType": "Commercial & Residential",
+    "projectDescription": "Commercial and residential building comprising ground floor, mezzanine level, 7 floors and gym level.",
+    "projectComprisesOf": [
+      "Ground Floor",
+      "Mezzanine Level",
+      "7 Floors",
+      "Gym Level"
+    ],
+    "fullAddress": "Al Souq Al Kabeer, Dubai",
+    "plot": null,
+    "area": "Al Souq Al Kabeer",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 59,
+    "projectNumber": "j-059",
+    "slug": "j-059-commercial-and-residential-building",
+    "title": "Commercial & Residential Building",
+    "image": "assets/projects/59.jpg",
+    "images": [
+      "assets/projects/59.jpg"
+    ],
+    "projectValue": null,
+    "client": "M/S New Dubai Properties",
+    "consultant": "M/S Rimal Engineering Consultant",
+    "projectLocation": "Al Barsha South, Arjan, Dubai",
+    "startDate": "8th May 2014",
+    "completionDate": "14th February 2016",
+    "status": "Completed",
+    "projectType": "Commercial & Residential",
+    "projectDescription": "Commercial and residential building comprising 1 basement level, ground floor, 7 floors and roof floor.",
+    "projectComprisesOf": [
+      "1 Basement Level",
+      "Ground Floor",
+      "7 Floors",
+      "Roof Floor"
+    ],
+    "fullAddress": "Al Barsha South, Arjan, Dubai",
+    "plot": null,
+    "area": "Al Barsha South, Arjan",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 50,
+    "projectNumber": "j-050",
+    "slug": "j-050-residential-and-commercial-building",
+    "title": "Residential & Commercial Building",
+    "image": "assets/projects/50.jpg",
+    "images": [
+      "assets/projects/50.jpg"
+    ],
+    "projectValue": null,
+    "client": "Mr. Ali Ahmed Mohammed Al Habbai",
+    "consultant": "M/S Style Consultant Engineers",
+    "projectLocation": "Al Karama, Dubai",
+    "startDate": "1st November 2013",
+    "completionDate": "2nd July 2014",
+    "status": "Completed",
+    "projectType": "Residential & Commercial",
+    "projectDescription": "Residential and commercial building comprising 1 building level, ground floor, mezzanine floor (which includes offices), 3 typical floors and gym floor.",
+    "projectComprisesOf": [
+      "1 Building Level",
+      "Ground Floor",
+      "Mezzanine Floor (Including Offices)",
+      "3 Typical Floors",
+      "Gym Floor"
+    ],
+    "fullAddress": "Al Karama, Dubai",
+    "plot": null,
+    "area": "Al Karama",
+    "state": "Dubai",
+    "latitude": null,
+    "longitude": null
+  }
+]

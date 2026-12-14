@@ -8,27 +8,10 @@
    background, so they are lightened with brand white (no new hues).
 -------------------------------------------------------------------------- */
 .sv {
-  --sv-blue: var(--brand-blue);
-  --sv-maroon: var(--brand-maroon);
+  /* these two adapt to light and dark mode in global.css */
+  --sv-blue: var(--primary);
+  --sv-maroon: var(--accent);
   --sv-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --sv-ambient: 8%;
-}
-
-[data-theme="dark"] .sv {
-  /* Fallback for older browsers (mix with white) */
-  --sv-blue: color-mix(in srgb, var(--brand-blue) 55%, var(--brand-white));
-  --sv-maroon: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
-  --sv-ambient: 14%;
-}
-
-/* Modern browsers: the SAME brand hues, just brighter and still saturated,
-   instead of washing them out with white. Contrast on the dark cards:
-   maroon about 5:1, blue about 7:1. */
-@supports (color: oklch(from red l c h)) {
-  [data-theme="dark"] .sv {
-    --sv-blue: oklch(from var(--brand-blue) 0.74 0.1 h);
-    --sv-maroon: oklch(from var(--brand-maroon) 0.67 0.15 h);
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -75,7 +58,7 @@
   height: min(52vw, 720px);
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--sv-maroon) 10%, transparent),
+    color-mix(in srgb, var(--sv-maroon) 6%, transparent),
     transparent 68%
   );
 }
@@ -175,11 +158,11 @@
 }
 
 .sv__curve-soft {
-  fill: color-mix(in srgb, var(--sv-maroon) 7%, transparent);
+  fill: color-mix(in srgb, var(--sv-blue) 7%, transparent);
 }
 
 .sv__curve-line--soft {
-  stroke: var(--sv-maroon);
+  stroke: var(--sv-blue);
   stroke-width: 1;
   opacity: 0.3;
 }
@@ -329,7 +312,8 @@
 
 /* --------------------------------------------------------------------------
    6. CARD
-   --sv-c is the card's accent: alternates blue / maroon.
+   --sv-c is the card's accent: brand blue on every card. Red only appears
+   in the hover gradients.
 -------------------------------------------------------------------------- */
 .sv-card {
   --sv-c: var(--sv-blue);
@@ -364,7 +348,7 @@
 }
 
 .sv-card--maroon {
-  --sv-c: var(--sv-maroon);
+  --sv-c: var(--sv-blue);
 }
 
 /* Cursor spotlight inside the card (JS sets --mx / --my) */
@@ -391,7 +375,7 @@
   right: 0;
   z-index: 1;
   height: 3px;
-  background: var(--sv-c);
+  background: var(--btn-primary-bg);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.6s var(--sv-ease);
@@ -440,7 +424,8 @@
     transform 0.6s var(--sv-ease),
     box-shadow 0.5s ease,
     background-color 0.4s ease,
-    border-color 0.4s ease;
+    border-color 0.4s ease,
+    color 0.4s ease;
 }
 
 .sv-card__icon svg {
@@ -468,8 +453,9 @@
 .sv-card:hover .sv-card__icon,
 .sv-card:focus-within .sv-card__icon {
   transform: translateY(-2px) rotate(-4deg);
-  background: color-mix(in srgb, var(--sv-c) 16%, var(--bg-card));
-  border-color: color-mix(in srgb, var(--sv-c) 45%, transparent);
+  color: var(--btn-primary-text);
+  background: var(--btn-primary-bg);
+  border-color: transparent;
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--sv-c) 10%, transparent);
 }
 
@@ -553,6 +539,7 @@
   transition:
     background-color 0.4s ease,
     border-color 0.4s ease,
+    color 0.4s ease,
     transform 0.5s var(--sv-ease);
 }
 
@@ -569,8 +556,9 @@
 
 .sv-card:hover .sv-card__arrow,
 .sv-card:focus-within .sv-card__arrow {
-  background: color-mix(in srgb, var(--sv-c) 18%, transparent);
-  border-color: color-mix(in srgb, var(--sv-c) 45%, transparent);
+  color: var(--btn-primary-text);
+  background: var(--btn-primary-bg);
+  border-color: transparent;
 }
 
 .sv-card:hover .sv-card__arrow svg,
@@ -1062,4 +1050,49 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   10. CORPORATE FINISH (matches global.css)
+-------------------------------------------------------------------------- */
+.sv__ambient,
+.sv-card::before {
+  display: none;
+}
 
+/* quieter background: static, faint shapes */
+.sv__curve,
+.sv__wavegrp,
+.sv__wave-flow,
+.sv__flow {
+  animation: none;
+}
+
+.sv__curve {
+  opacity: 0.6;
+}
+
+.sv__wave-flow,
+.sv__flow {
+  display: none;
+}
+
+/* no tilt or lift */
+.sv-card,
+.sv-card:hover,
+.sv-card:focus-within {
+  transform: none;
+  will-change: auto;
+}
+
+.sv-card::after {
+  background: var(--accent);
+}
+
+.sv-card:hover .sv-card__icon,
+.sv-card:focus-within .sv-card__icon {
+  transform: none;
+  box-shadow: none;
+}
+
+.sv-card__arrow {
+  border-radius: var(--radius-md);
+}

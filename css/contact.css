@@ -4,18 +4,13 @@
 ========================================================================== */
 
 .contact {
-    --ct-accent: var(--brand-maroon);
+    --ct-accent: var(--primary);
     --ct-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --ct-grad: linear-gradient(135deg, var(--brand-blue), var(--brand-maroon));
+    --ct-grad: var(--btn-primary-bg);
     position: relative;
     isolation: isolate;
     overflow: hidden;
     background: var(--bg-primary);
-}
-
-[data-theme="dark"] .contact {
-    --ct-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
-    --ct-grad: linear-gradient(135deg, #4a53a8, var(--ct-accent));
 }
 
 /* soft brand blobs + dotted grid behind everything */
@@ -83,7 +78,7 @@
     height: 48px;
     color: var(--brand-white);
     background: var(--ct-grad);
-    border-radius: 14px;
+    border-radius: var(--radius-md);
     box-shadow: 0 8px 18px color-mix(in srgb, var(--brand-blue) 28%, transparent);
     transition: transform 0.6s var(--ct-ease), border-radius 0.6s var(--ct-ease);
 }
@@ -191,7 +186,7 @@
     padding: clamp(24px, 4vw, 56px);
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: clamp(20px, 2.4vw, 32px);
+    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
 }
 
@@ -215,7 +210,7 @@
     margin-bottom: 22px;
     color: var(--brand-white);
     background: var(--ct-grad);
-    border-radius: 16px;
+    border-radius: var(--radius-md);
     box-shadow: 0 10px 24px color-mix(in srgb, var(--brand-blue) 28%, transparent);
     animation: ct-bob 3.4s ease-in-out infinite;
 }
@@ -265,7 +260,7 @@
     color: var(--text-primary);
     background: var(--bg-secondary);
     border: 1px solid transparent;
-    border-radius: 14px;
+    border-radius: var(--radius-md);
     outline: none;
     transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
 }
@@ -400,12 +395,12 @@
     font-size: 1.5rem;
     font-weight: 500;
     color: var(--brand-white);
-    background: var(--ct-grad);
-    background-size: 140% 100%;
+    background: var(--button-gradient);
+    background-size: 200% 100%;
     background-position: 0 0;
     border: 0;
-    border-radius: var(--radius-pill);
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--brand-maroon) 32%, transparent);
+    border-radius: var(--radius-md);
+    box-shadow: var(--button-shadow);
     cursor: pointer;
     transition: background-position 0.6s var(--ct-ease), transform 0.4s var(--ct-ease), box-shadow var(--transition);
 }
@@ -426,7 +421,7 @@
 .send-btn:focus-visible {
     background-position: 100% 0;
     transform: translateY(-3px);
-    box-shadow: 0 16px 34px color-mix(in srgb, var(--brand-maroon) 42%, transparent);
+    box-shadow: var(--button-shadow-hover);
 }
 
 .send-btn:hover::before {
@@ -781,4 +776,43 @@
     .field.has-error .field__icon {
         animation: none;
     }
+}
+
+/* ==========================================================================
+   CORPORATE FINISH (matches global.css)
+========================================================================== */
+.contact-card::before {
+    background: var(--brand-maroon);
+}
+
+.contact-card:hover {
+    transform: none;
+}
+
+.contact-card:hover .contact-card__icon {
+    transform: none;
+    border-radius: var(--radius-md);
+}
+
+.contact-card__icon,
+.contact-form__badge {
+    box-shadow: none;
+}
+
+.send-btn {
+    background: var(--btn-primary-bg);
+}
+
+.send-btn::before {
+    display: none;
+}
+
+.send-btn:hover:not(.is-sent),
+.send-btn:focus-visible:not(.is-sent) {
+    background: var(--btn-primary-hover);
+    transform: none;
+}
+
+.send-btn.is-sent {
+    background: #1f8a5b;
 }

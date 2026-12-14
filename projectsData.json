@@ -4,9 +4,9 @@
     "projectNumber": "j-083",
     "slug": "j-083-hotel-and-hotel-apartments",
     "title": "Hotel & Hotel Apartments",
-    "image": "assets/projects/83.png",
+    "image": "assets/projects/83.webp",
     "images": [
-      "assets/projects/83.jpg"
+      "assets/projects/83.webp"
     ],
     "projectValue": null,
     "client": "M/S SRG Properties LLC",
@@ -35,9 +35,9 @@
     "projectNumber": "j-072",
     "slug": "j-072-hotel-building",
     "title": "Hotel Building",
-    "image": "assets/projects/72.jpg",
+    "image": "assets/projects/72.webp",
     "images": [
-      "assets/projects/72.png"
+      "assets/projects/72.webp"
     ],
     "projectValue": null,
     "client": "M/S Al Sahil Al Akhder Commercial Brokers L.L.C",
@@ -248,8 +248,8 @@
   {
     "id": 77,
     "projectNumber": "j-077",
-    "slug": "j-077-sho-apartments",
-    "title": "SHO Apartments",
+    "slug": "j-077-soho-apartments",
+    "title": "SOHO Apartments",
     "image": "assets/projects/77.jpg",
     "images": [
       "assets/projects/77.jpg"

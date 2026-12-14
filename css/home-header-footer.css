@@ -14,8 +14,8 @@
 /* Header / mobile menu tokens (light) */
 .site-header,
 .nav-overlay {
-  --hf-accent: var(--brand-maroon);
-  --hf-gradient: linear-gradient(90deg, var(--brand-blue), var(--brand-maroon));
+  --hf-accent: var(--primary);
+  --hf-gradient: linear-gradient(90deg, var(--brand-maroon), var(--brand-maroon));
   /* Cursor light (all subtle on purpose):
      --hf-comet   = thin streak of light that travels along the bar's edge
      --hf-ambient = strength of the very soft tint under the cursor */
@@ -32,26 +32,25 @@
   );
 }
 
-/* Header / mobile menu tokens (dark): maroon is lightened with brand white so
-   it stays readable on dark backgrounds (plain maroon is only ~2.3:1 there). */
+/* Header / mobile menu tokens (dark): blue is lightened with brand white so
+   it stays readable on dark backgrounds (plain brand blue is too dim there). */
 [data-theme="dark"] .site-header,
 [data-theme="dark"] .nav-overlay {
-  --hf-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
-  --hf-gradient: linear-gradient(90deg, var(--brand-white), var(--hf-accent));
+  --hf-accent: var(--primary);
   --hf-ambient: 45%;
   --hf-comet: linear-gradient(
     90deg,
     transparent,
     var(--brand-white) 30%,
-    var(--hf-accent) 70%,
+    var(--brand-maroon) 70%,
     transparent
   );
 }
 
 /* Footer tokens (the footer background is dark in both themes) */
 .site-footer {
-  --hf-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
-  --hf-gradient: linear-gradient(90deg, var(--hf-accent), var(--brand-white));
+  --hf-accent: color-mix(in srgb, var(--brand-blue) 25%, var(--brand-white));
+  --hf-gradient: linear-gradient(90deg, var(--brand-maroon), var(--brand-white));
   --ft-muted: color-mix(in srgb, var(--footer-text) 72%, transparent);
   --ft-line: color-mix(in srgb, var(--footer-text) 15%, transparent);
   --hf-glow-a: color-mix(in srgb, var(--brand-blue) 55%, var(--brand-white));
@@ -560,7 +559,7 @@ html.has-mobile-nav body {
    4b. BACK TO TOP (progress ring fills while you scroll)
 -------------------------------------------------------------------------- */
 .back-to-top {
-  --bt-accent: var(--brand-maroon);
+  --bt-accent: var(--primary);
   position: fixed;
   right: clamp(16px, 3vw, 32px);
   bottom: clamp(16px, 3vw, 32px);
@@ -580,10 +579,6 @@ html.has-mobile-nav body {
   visibility: hidden;
   transform: translateY(16px) scale(0.9);
   transition: opacity 0.35s ease, transform 0.5s var(--hf-ease), visibility 0s linear 0.35s;
-}
-
-[data-theme="dark"] .back-to-top {
-  --bt-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
 }
 
 .back-to-top::before {
@@ -634,7 +629,7 @@ html.has-mobile-nav body {
   color: var(--footer-text);
   background-color: var(--footer-bg);
   background-image:
-    radial-gradient(55% 70% at 100% 100%, color-mix(in srgb, var(--brand-maroon) 26%, transparent), transparent 70%),
+    radial-gradient(55% 70% at 100% 100%, color-mix(in srgb, var(--brand-maroon) 16%, transparent), transparent 70%),
     radial-gradient(45% 60% at 0% 0%, color-mix(in srgb, var(--brand-white) 6%, transparent), transparent 70%);
   transition:
     background-color var(--transition),
@@ -749,8 +744,8 @@ html.has-mobile-nav body {
 }
 
 .site-footer__social a:hover {
-  background: var(--brand-maroon);
-  border-color: transparent;
+  background: var(--btn-primary-bg);
+  border-color: color-mix(in srgb, var(--brand-white) 35%, transparent);
   box-shadow: var(--shadow-md);
   transform: translateY(-3px);
 }
@@ -839,8 +834,8 @@ html.has-mobile-nav body {
 }
 
 .site-footer__contact-item:hover .site-footer__contact-icon {
-  background: var(--brand-maroon);
-  border-color: transparent;
+  background: var(--btn-primary-bg);
+  border-color: color-mix(in srgb, var(--brand-white) 35%, transparent);
   box-shadow: var(--shadow-md);
   transform: translateY(-3px);
   transition: 0.5s;
@@ -953,7 +948,7 @@ html.theme-switching *::after {
     overscroll-behavior: contain;
     background-color: var(--bg-primary);
     background-image:
-      radial-gradient(90% 38% at 100% 0%, color-mix(in srgb, var(--brand-maroon) 12%, transparent), transparent 70%),
+      radial-gradient(90% 38% at 100% 0%, color-mix(in srgb, var(--brand-blue) 12%, transparent), transparent 70%),
       linear-gradient(180deg, var(--bg-primary), var(--bg-secondary));
     border-top: 1px solid var(--border);
     border-left: 1px solid var(--border);
@@ -1177,7 +1172,7 @@ body.has-hero {
   padding: calc(var(--header-height) + 24px) 0 64px;
   overflow: hidden;
   color: var(--brand-white);
-  background-color: #0a0d18; /* shown while the video loads */
+  background-color: #0e113c; /* shown while the video loads */
 }
 
 .hero__video {
@@ -1208,7 +1203,7 @@ body.has-hero {
   z-index: -1;
   background:
     linear-gradient(180deg, rgba(10, 13, 24, 0.65) 0%, rgba(10, 13, 24, 0.25) 35%, rgba(10, 13, 24, 0.7) 100%),
-    linear-gradient(135deg, color-mix(in srgb, var(--brand-blue) 55%, transparent), color-mix(in srgb, var(--brand-maroon) 30%, transparent));
+    linear-gradient(135deg, rgba(14, 17, 60, 0.6), rgba(45, 51, 149, 0.35));
 }
 
 /* heading kept for SEO/screen readers only, not visible */
@@ -1235,7 +1230,7 @@ body.has-hero {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--brand-maroon) 45%, var(--brand-white));
+  color: color-mix(in srgb, var(--brand-blue) 25%, var(--brand-white));
 }
 
 .hero__title {
@@ -1263,17 +1258,20 @@ body.has-hero {
   font-size: 1.5rem;
   font-weight: 500;
   color: var(--btn-secondary-text);
-  background: var(--btn-secondary-bg);
+  background: var(--button-gradient);
+  background-size: 200% 100%;
+  background-position: 0 0;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   transition:
+    background-position 0.6s var(--hf-ease),
     background-color var(--transition),
     transform var(--transition);
 }
 
 .hero__btn:hover,
 .hero__btn:focus-visible {
-  background: var(--btn-secondary-hover);
+  background-position: 100% 0;
   transform: translateY(-2px);
 }
 
@@ -1374,3 +1372,55 @@ body:not(.has-hero) .site-header.is-scrolled {
 body:not(.has-hero) .site-header.is-scrolled {
   box-shadow: var(--shadow-md); /* slightly stronger shadow after scrolling */
 }
+
+/* ==========================================================================
+   CORPORATE FINISH (matches global.css)
+========================================================================== */
+/* cursor light effects off */
+.site-header__glow,
+.site-footer__glow {
+  display: none;
+}
+
+.site-footer {
+  background-image: none;
+}
+
+.site-footer::before {
+  height: 3px;
+  background: var(--brand-maroon);
+}
+
+/* no lifting on hover */
+.site-nav__link:hover,
+.site-nav__link:focus-visible,
+.theme-toggle:hover,
+.site-footer__brand-logo:hover,
+.site-footer__social a:hover,
+.site-footer__contact-item:hover .site-footer__contact-icon {
+  transform: none;
+}
+
+/* hero buttons: red main action, outlined second action */
+.hero .hero__btn {
+  color: #fff;
+  background: var(--brand-red-strong);
+  border-radius: var(--radius-md);
+}
+
+.hero .hero__btn:hover,
+.hero .hero__btn:focus-visible {
+  background: #b3080e;
+  transform: none;
+}
+
+.hero .hero__btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.hero .hero__btn--ghost:hover,
+.hero .hero__btn--ghost:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+}
+

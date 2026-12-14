@@ -25,9 +25,8 @@
     <!-- custom css -->
     <link rel="stylesheet" href="./css/global.css" />
     <link rel="stylesheet" href="./css/home-header-footer.css" />
-    <link rel="stylesheet" href="./css/services.css" />
-    <link rel="stylesheet" href="./css/services.css" />
     <link rel="stylesheet" href="./css/home.css" />
+
     <!-- aos library css  -->
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
@@ -36,18 +35,15 @@
 
     <!-- custom js -->
     <script src="./js/home-header.gooter.js" defer></script>
-    <script src="./js/hero.js" defer></script>
-
+    <script src="./js/home.js" defer></script>
 </head>
 
 <body class="has-hero">
     <!-- header -->
     <header class="site-header" id="siteHeader">
         <span class="site-header__glow" aria-hidden="true"></span>
-
-        <!-- REPLACE: logo path (keep width/height ratio close to your real logo) -->
-        <a class="site-header__logo" href="#home" aria-label="TECHNOMECH home">
-            <img src="./assets/common/tm-logo.jpeg" alt="TECHNOMECH" width="180" height="48" decoding="async" />
+        <a class="site-header__logo" href="./index.html" aria-label="TECHNOMECH home">
+            <img src="./assets/common/logo.png" alt="TECHNOMECH" width="180" height="48" decoding="async" />
         </a>
 
         <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
@@ -63,7 +59,6 @@
                         </svg>
                     </a>
                     <ul class="site-nav__dropdown">
-
                         <li>
                             <a class="site-nav__sublink" href="./mechanical.html">Mechanical Services</a>
                         </li>
@@ -149,19 +144,239 @@
             </h1>
         </section>
         <!-- hero section end -->
+
+        <!-- counter -->
+        <div class="tm-stats">
+            <ul class="container" data-anim="stats">
+                <li>
+                    <svg class="ic ic-helmet" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 18h18" />
+                        <g class="a">
+                            <path d="M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3" />
+                        </g>
+                    </svg>
+                    <div>
+                        <strong data-count="110">110+</strong><span>Completed projects</span>
+                    </div>
+                </li>
+                <li>
+                    <svg class="ic ic-calendar" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4" />
+                        <path class="d" d="M8 14h.01" />
+                        <path class="d" d="M12 14h.01" />
+                        <path class="d" d="M16 14h.01" />
+                        <path class="d" d="M8 17.5h.01" />
+                        <path class="d" d="M12 17.5h.01" />
+                        <path class="d" d="M16 17.5h.01" />
+                    </svg>
+                    <div>
+                        <strong data-count="19">19+</strong><span>Years of experience</span>
+                    </div>
+                </li>
+                <li>
+                    <svg class="ic ic-people" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 20a6 6 0 0 1 12 0" />
+                        <path class="a" d="M16 5a3 3 0 0 1 0 6M17 14a6 6 0 0 1 4 6" />
+                    </svg>
+                    <div>
+                        <strong data-count="50">50+</strong><span>Trusted clients</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- about -->
+        <section class="tm-about">
+            <div class="container tm-split">
+                <div class="tm-about__media" data-anim="mask">
+                    <div class="tm-frame">
+                        <img src="./assets/projects/108.jpg" alt="Cranes over a construction site" loading="lazy"
+                            onerror="this.remove()" />
+                    </div>
+                    <div class="tm-frame">
+                        <img src="./assets/common/about-home.webp" alt="Engineers reviewing drawings on site"
+                            loading="lazy" onerror="this.remove()" />
+                    </div>
+                </div>
+                <div>
+                    <div class="section-heading section-heading--left">
+                        <span class="section-heading__eyebrow"><i></i>About TECHNOMECH</span>
+                        <h2 class="section-heading__title">
+                            MEP engineering and contracting in the Dubai
+                        </h2>
+                        <p class="section-heading__lead">
+                            We deliver mechanical, electrical and plumbing solutions with
+                            precision, safety and reliability, from design and installation
+                            to commissioning and maintenance.
+                        </p>
+                    </div>
+                    <div class="tm-goals">
+                        <div>
+                            <h3>Our mission</h3>
+                            <p>Deliver quality MEP solutions, safely and on time.</p>
+                        </div>
+                        <div>
+                            <h3>Our vision</h3>
+                            <p>To be a trusted leader in the construction industry.</p>
+                        </div>
+                    </div>
+                    <a class="btn" href="./about.html">Read more <span class="btn__icon" aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- our services -->
+        <section class="tm-band">
+            <div class="container tm-services" data-anim="services">
+                <div class="section-heading section-heading--left">
+                    <span class="section-heading__eyebrow"><i></i>Our services</span>
+                    <h2 class="section-heading__title">Complete MEP solutions</h2>
+                </div>
+                <ul>
+                    <li>
+                        <a href="./mechanical.html"><svg class="ic ic-gear" viewBox="0 0 24 24" aria-hidden="true">
+                                <g class="a">
+                                    <circle cx="12" cy="12" r="6" />
+                                    <circle cx="12" cy="12" r="2" />
+                                    <path
+                                        d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2" />
+                                </g>
+                            </svg><span>Mechanical</span></a>
+                    </li>
+                    <li>
+                        <a href="./electrical.html"><svg class="ic ic-bolt" viewBox="0 0 24 24" aria-hidden="true">
+                                <path class="a" d="M13 2 4 14h7l-1 8 9-12h-7z" />
+                            </svg><span>Electrical</span></a>
+                    </li>
+                    <li>
+                        <a href="./plumbing.html"><svg class="ic ic-tap" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 7h9a5 5 0 0 1 5 5v2h-4v-2H4zM9 7V3M6 3h6" />
+                                <path class="a" d="M16 17c1 1.5 1.5 2 1.5 2.8a1.5 1.5 0 0 1-3 0c0-.8.5-1.3 1.5-2.8z" />
+                            </svg><span>Plumbing</span></a>
+                    </li>
+                    <li>
+                        <a href="./engineering.html"><svg class="ic ic-layers" viewBox="0 0 24 24" aria-hidden="true">
+                                <path class="a" d="m12 3 9 5-9 5-9-5z" />
+                                <path d="M3 12l9 5 9-5" />
+                                <path class="b" d="M3 16l9 5 9-5" />
+                            </svg><span>Engineering</span></a>
+                    </li>
+                    <li>
+                        <a href="./fire-alarms.html"><svg class="ic ic-flame" viewBox="0 0 24 24" aria-hidden="true">
+                                <path class="a"
+                                    d="M12 3c1 5 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 2-2 2-5 1-8z" />
+                                <path class="b" d="M12 14c2 2 2.5 5 0 5s-2-3 0-5z" />
+                            </svg><span>Fire alarms</span></a>
+                    </li>
+                    <li>
+                        <a href="./evl-system-service.html"><svg class="ic ic-network" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path d="M12 7v4M11 13l-4 4M13 13l4 4" />
+                                <circle class="d" cx="12" cy="5" r="2" />
+                                <circle class="d" cx="12" cy="12" r="2" />
+                                <circle class="d" cx="6" cy="18" r="2" />
+                                <circle class="d" cx="18" cy="18" r="2" />
+                            </svg><span>ELV systems</span></a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- featured projects -->
+        <section>
+            <div class="container">
+                <div class="tm-row">
+                    <div class="section-heading section-heading--left">
+                        <span class="section-heading__eyebrow"><i></i>Featured projects</span>
+                        <h2 class="section-heading__title">Our recent projects</h2>
+                    </div>
+                    <a class="btn" href="./project.html">View all projects
+                        <span class="btn__icon" aria-hidden="true">→</span></a>
+                </div>
+                <ul class="tm-projects" data-anim="projects">
+                    <li>
+                        <a class="tm-project" href="./project.html"><img src="./assets/projects/83.webp"
+                                alt="J-190 Commercial building" loading="lazy"
+                                onerror="this.remove()" /><span><b>J-083</b></span></a>
+                    </li>
+                    <li>
+                        <a class="tm-project" href="./project.html"><img src="./assets/projects/72.webp"
+                                alt="J-189 Regional office" loading="lazy"
+                                onerror="this.remove()" /><span><b>J-072</b></span></a>
+                    </li>
+                    <li>
+                        <a class="tm-project" href="./project.html"><img src="./assets/projects/91.jpg"
+                                alt="J-091 Medical facility" loading="lazy"
+                                onerror="this.remove()" /><span><b>J-091</b></span></a>
+                    </li>
+                    <li>
+                        <a class="tm-project" href="./project.html"><img src="./assets/projects/106.jpg"
+                                alt="J-187 Industrial facility" loading="lazy"
+                                onerror="this.remove()" /><span><b>J-106</b></span></a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- cta -->
+        <section class="tm-cta">
+            <div class="container tm-row" data-anim="cta">
+                <div>
+                    <h2>Let’s build something great together</h2>
+                    <p>Have a project in mind? Talk to our team.</p>
+                </div>
+                <a class="btn tm-cta__btn" href="./contact.html">Contact us <span class="btn__icon"
+                        aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <!-- work in action -->
+        <section class="tm-band">
+            <div class="container tm-gallery">
+                <div class="tm-gallery__grid" data-anim="gallery">
+                    <div class="tm-frame">
+                        <img src="./assets/common/w-action2.webp" alt="Building under construction" loading="lazy"
+                            onerror="this.remove()" />
+                    </div>
+                    <div class="tm-frame">
+                        <img src="./assets/common/w-action1.webp" alt="Pump room pipework" loading="lazy"
+                            onerror="this.remove()" />
+                    </div>
+                    <div class="tm-frame">
+                        <img src="./assets/common/w-action3.webp" alt="Rooftop cooling units" loading="lazy"
+                            onerror="this.remove()" />
+                    </div>
+                    <div class="tm-frame">
+                        <img src="./assets/common/w-action4.webp" alt="Fire protection piping" loading="lazy"
+                            onerror="this.remove()" />
+                    </div>
+                </div>
+                <div>
+                    <div class="section-heading section-heading--left">
+                        <span class="section-heading__eyebrow"><i></i>Project gallery</span>
+                        <h2 class="section-heading__title">Our work in action</h2>
+                        <p class="section-heading__lead">
+                            A closer look at our MEP and engineering work across the UAE.
+                        </p>
+                    </div>
+                    <a class="btn" href="./gallery.html">Explore gallery
+                        <span class="btn__icon" aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
     </main>
     <!-- hero section end -->
 
     <!-- footer  -->
-    <footer class="site-footer" id="siteFooter" data-aos="fade-up">
+    <footer class="site-footer" id="siteFooter" data-anim="footer">
         <span class="site-footer__glow" aria-hidden="true"></span>
 
         <div class="container site-footer__inner">
             <div class="site-footer__grid">
                 <!-- COLUMN 1 – Company introduction -->
                 <div class="site-footer__col site-footer__col--brand" data-reveal style="--i: 0">
-                    <a class="site-footer__brand-logo" href="#home" aria-label="TECHNOMECH home">
-                        <img src="./assets/common/tm-logo.jpeg" alt="TECHNOMECH" width="180" height="48" loading="lazy"
+                    <a class="site-footer__brand-logo" href="./index.html" aria-label="TECHNOMECH home">
+                        <img src="./assets/common/logo.png" alt="TECHNOMECH" width="180" height="48" loading="lazy"
                             decoding="async" />
                     </a>
 
@@ -213,9 +428,15 @@
                         <li>
                             <a class="site-footer__link" href="./project.html">Projects</a>
                         </li>
-                        <li><a class="site-footer__link" href="./gallery.html">Gallery</a></li>
-                        <li><a class="site-footer__link" href="./about.html">About</a></li>
-                        <li><a class="site-footer__link" href="./contact.html">Contact</a></li>
+                        <li>
+                            <a class="site-footer__link" href="./gallery.html">Gallery</a>
+                        </li>
+                        <li>
+                            <a class="site-footer__link" href="./about.html">About</a>
+                        </li>
+                        <li>
+                            <a class="site-footer__link" href="./contact.html">Contact</a>
+                        </li>
                     </ul>
                 </nav>
 
@@ -256,7 +477,7 @@
                                 </svg>
                             </span>
                             <span class="site-footer__contact-text">
-                                 <a href="mailto:info@technomechmep.com">info@technomechmep.com</a>
+                                <a href="mailto:info@technomechmep.com">info@technomechmep.com</a>
                             </span>
                         </div>
 
@@ -268,7 +489,7 @@
                                 </svg>
                             </span>
                             <span class="site-footer__contact-text">
-                                 <a href="tel:+97142667578">+971 42667578</a>
+                                <a href="tel:+97142667578">+971 42667578</a>
                             </span>
                         </div>
 

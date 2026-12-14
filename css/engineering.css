@@ -5,14 +5,10 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. HERO TITLE: "Services" uses the same gradient as the buttons
+   1. HERO TITLE: "Services" uses the theme blue (lighter in dark mode)
 -------------------------------------------------------------------------- */
 .en .ms-hero__title span {
-  background: var(--button-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--primary);
 }
 
 /* --------------------------------------------------------------------------

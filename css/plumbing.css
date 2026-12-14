@@ -1,64 +1,53 @@
 /* ==========================================================================
-   PLUMBING SERVICES PAGE
-   Extras on top of mechanical.css (hero, overview, cards, CTA and the
-   gradient heading text are all shared). Load AFTER mechanical.css.
+   ENGINEERING SERVICES PAGE
+   Extras on top of mechanical.css (hero, overview, featured banner, CTA and
+   the gradient heading text are all shared). Load AFTER mechanical.css.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. HERO TITLE: "Services" uses the same gradient as the buttons
+   1. HERO TITLE: "Services" uses the theme blue (lighter in dark mode)
 -------------------------------------------------------------------------- */
-.ms-hero__title span {
-  background: var(--button-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+.en .ms-hero__title span {
+  color: var(--primary);
 }
 
 /* --------------------------------------------------------------------------
    2. EXTRA ICON ANIMATIONS (use the same --boost hover speed-up)
 -------------------------------------------------------------------------- */
-.ms-ico .i-drip,
-.ms-ico .i-drop,
-.ms-ico .i-spray {
+.ms-ico .i-scan,
+.ms-ico .i-wiggle {
   transform-box: view-box;
 }
 
-/* Water drop: gentle squash and release */
-.i-drip {
-  transform-origin: 12px 20px;
-  animation: pl-drip calc(2.6s / var(--boost, 1)) ease-in-out infinite;
+/* Magnifier sweeps over the document */
+.i-scan {
+  animation: en-scan calc(2.8s / var(--boost, 1)) ease-in-out infinite alternate;
 }
 
-/* Tap drop: falls and fades, then repeats */
-.i-drop {
-  animation: pl-drop calc(1.8s / var(--boost, 1)) ease-in infinite;
+/* Wrench: tightening turn */
+.i-wiggle {
+  transform-origin: 12px 12px;
+  animation: en-wiggle calc(2.4s / var(--boost, 1)) ease-in-out infinite;
 }
 
-/* Sprinkler spray: short dashes shoot outwards */
-.i-spray {
-  stroke-dasharray: 2.500 2.500;
-  animation:
-    ms-flow calc(0.9s / var(--boost, 1)) linear infinite,
-    pl-spray calc(1.8s / var(--boost, 1)) ease-in-out infinite;
-  animation-delay: var(--d, 0s);
+@keyframes en-scan {
+  from { transform: translate(-2.5px, -2.5px); }
+  to { transform: translate(1.5px, 1.5px); }
 }
 
-@keyframes pl-drip {
-  0%, 100% { transform: scale(1, 1); }
-  35% { transform: scale(1.06, 0.94); }
-  65% { transform: scale(0.95, 1.06); }
+@keyframes en-wiggle {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-14deg); }
+  30% { transform: rotate(10deg); }
+  45% { transform: rotate(-6deg); }
 }
 
-@keyframes pl-drop {
-  0% { opacity: 0; transform: translateY(-4px); }
-  25% { opacity: 1; }
-  80% { opacity: 1; transform: translateY(3px); }
-  100% { opacity: 0; transform: translateY(4px); }
+/* --------------------------------------------------------------------------
+   4. REDUCED MOTION
+-------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ms .i-scan,
+  .ms .i-wiggle {
+    animation: none !important;
+  }
 }
-
-@keyframes pl-spray {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
-}
-

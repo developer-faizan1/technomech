@@ -8,7 +8,7 @@
    1. LOCAL TOKENS
 -------------------------------------------------------------------------- */
 .ms {
-  --ms-accent: var(--brand-maroon);
+  --ms-accent: var(--primary);
   --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ms-icon-bg: color-mix(in srgb, var(--ms-accent) 10%, var(--bg-card));
   --ms-card-border: color-mix(in srgb, var(--text-primary) 9%, transparent);
@@ -16,7 +16,6 @@
 }
 
 [data-theme="dark"] .ms {
-  --ms-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
   --ms-icon-bg: color-mix(in srgb, var(--ms-accent) 16%, var(--bg-card));
 }
 
@@ -287,7 +286,7 @@
   width: 70px;
   height: 3px;
   margin-top: 22px;
-  background: var(--ms-accent);
+  background: var(--gradient-primary);
   border-radius: 3px;
 }
 
@@ -315,7 +314,7 @@
   width: 24px;
   height: 2px;
   margin: 8px 0 14px;
-  background: var(--ms-accent);
+  background: var(--gradient-primary);
   border-radius: 2px;
 }
 
@@ -360,8 +359,8 @@
 }
 
 .ms-feature:hover .ms-icon-box {
-  color: var(--brand-white);
-  background: var(--ms-accent);
+  color: var(--btn-primary-text);
+  background: var(--btn-primary-bg);
   box-shadow: var(--shadow-md);
   transform: translateY(-4px);
 }
@@ -385,14 +384,9 @@
   color: var(--text-primary);
 }
 
-/* Gradient text: same gradient as the buttons (blue to maroon) */
 .ms-heading__title span,
 .ms-install__title span {
-  background: var(--button-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--primary);
 }
 
 .ms-heading__sub {
@@ -405,10 +399,6 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--brand-blue);
-}
-
-[data-theme="dark"] .ms-heading__sub {
   color: var(--text-secondary);
 }
 
@@ -458,7 +448,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--brand-blue), var(--ms-accent));
+  background: var(--gradient-primary);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.6s var(--ms-ease);
@@ -477,8 +467,8 @@
 
 .ms-card:hover .ms-icon-box,
 .ms-tile:hover .ms-icon-box {
-  color: var(--brand-white);
-  background: var(--ms-accent);
+  color: var(--btn-primary-text);
+  background: var(--btn-primary-bg);
   transform: rotate(-6deg) scale(1.08);
 }
 
@@ -648,7 +638,7 @@
   box-shadow: var(--shadow-md);
 }
 
-/* maroon corner accent */
+/* gradient corner accent */
 .ms-cta::after {
   content: "";
   position: absolute;
@@ -657,7 +647,7 @@
   z-index: 1;
   width: 46px;
   height: 46px;
-  background: var(--brand-maroon);
+  background: var(--gradient-primary);
   clip-path: polygon(0 0, 100% 100%, 0 100%);
   pointer-events: none;
 }
@@ -875,4 +865,54 @@
   .ms .i-spray {
     animation: none !important;
   }
+}
+
+/* --------------------------------------------------------------------------
+   10. CORPORATE FINISH (matches global.css)
+-------------------------------------------------------------------------- */
+.ms-pill {
+  border-radius: var(--radius-sm);
+}
+
+/* short red rules, as on other pages */
+.ms-hero__line,
+.ms-overview__line,
+.ms-card::before,
+.ms-cta::after {
+  background: var(--brand-maroon);
+}
+
+/* no lift or rotation on hover */
+.ms-card:hover,
+.ms-tile:hover,
+.ms-feature:hover .ms-icon-box,
+.ms-card:hover .ms-icon-box,
+.ms-tile:hover .ms-icon-box,
+.ms-tile:hover > .ms-ico,
+.ms-card:hover .ms-list li::before {
+  transform: none;
+}
+
+.ms-card:hover .ms-card__media img,
+.pl-cards .ms-card:hover .ms-card__media img {
+  transform: scale(1.03);
+}
+
+.ms-cta__icon {
+  border-radius: var(--radius-md);
+}
+
+/* white button so it stands out on the blue banner */
+.ms-cta .ms-cta__btn {
+  color: var(--brand-blue);
+  background: #fff;
+  border-color: transparent;
+}
+
+.ms-cta .ms-cta__btn:is(:hover, :focus-visible) {
+  background: #eef0f5;
+}
+
+.ms-cta .ms-cta__btn:focus-visible {
+  outline-color: #fff;
 }

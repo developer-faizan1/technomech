@@ -2,12 +2,8 @@
    PROJECTS PAGE  (colours and fonts come from global.css)
 ========================================= */
 .projects-section {
-  --pj-accent: var(--brand-maroon);
+  --pj-accent: var(--primary);
   --pj-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-theme="dark"] .projects-section {
-  --pj-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
 }
 
 /* ---------- Toolbar ---------- */
@@ -35,16 +31,16 @@
   flex: 1 1 320px;
   padding: 4px;
   background: var(--bg-tertiary);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
 }
 
 .pj-tabs__glider {
   position: absolute;
   inset: 4px auto 4px 4px;
   width: calc((100% - 8px) / 3);
-  background: var(--button-gradient);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-md);
+  background: var(--btn-primary-bg);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
   transform: translateX(calc(var(--tab, 0) * 100%));
   transition: transform 0.55s var(--pj-ease);
 }
@@ -58,13 +54,13 @@
   color: var(--text-primary);
   background: none;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: color var(--transition);
 }
 
 .pj-tab.is-active {
-  color: var(--brand-white);
+  color: var(--btn-primary-text);
 }
 
 .pj-select {
@@ -77,7 +73,7 @@
   padding: 0 14px;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   transition: border-color var(--transition);
 }
 
@@ -131,7 +127,7 @@
   color: var(--text-primary);
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: border-color var(--transition);
 }
@@ -309,7 +305,7 @@
 
 .pj-number {
   right: 12px;
-  color: #30366a;
+  color: var(--brand-blue);
   background: rgba(253, 254, 255, 0.92);
 }
 
@@ -342,7 +338,7 @@
 }
 
 .pj-location svg {
-  color: var(--pj-accent);
+  color: var(--text-secondary);
 }
 
 .pj-foot {
@@ -387,7 +383,7 @@
 .pj-card:hover .pj-arrow,
 .pj-card:focus-visible .pj-arrow {
   color: var(--brand-white);
-  background: var(--button-gradient);
+  background: var(--btn-primary-bg);
   border-color: transparent;
   transform: rotate(-45deg);
 }
@@ -420,7 +416,7 @@
   color: var(--text-primary);
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition:
     border-color var(--transition),
@@ -432,8 +428,8 @@
 }
 
 .pj-page.is-active {
-  color: var(--brand-white);
-  background: var(--button-gradient);
+  color: var(--btn-primary-text);
+  background: var(--btn-primary-bg);
   border-color: transparent;
 }
 
@@ -495,5 +491,67 @@
 
   .pj-card {
     transform: none;
+  }
+}
+/* =========================================
+   CORPORATE FINISH  (matches global.css)
+========================================= */
+/* No tilt, lift or cursor glow: hover changes border and shadow */
+.pj-card {
+  transform: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.pj-card:hover,
+.pj-card:focus-visible {
+  border-color: var(--pj-accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.pj-card::before {
+  content: none;
+}
+
+.pj-card:hover img,
+.pj-card:focus-visible img {
+  transform: scale(1.03);
+}
+
+/* Square-cornered labels */
+.pj-status,
+.pj-number {
+  border-radius: var(--radius-sm);
+}
+
+.pj-status--running::before {
+  animation: none;
+}
+
+.pj-arrow {
+  border-radius: var(--radius-md);
+}
+
+.pj-card:hover .pj-arrow,
+.pj-card:focus-visible .pj-arrow {
+  transform: none;
+}
+
+.pj-reset:hover svg {
+  transform: none;
+}
+
+/* Shorter, subtler scroll entrance */
+.pj-item {
+  transform: translateY(20px);
+}
+
+.pj-item.is-visible {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-item {
+    transform: none;
+    transition: none;
   }
 }

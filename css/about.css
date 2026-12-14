@@ -5,8 +5,8 @@
 .exp,
 .abx {
   --x-a: var(--brand-blue);
-  --x-accent: var(--brand-maroon);
-  --x-gradient: linear-gradient(135deg, var(--brand-blue), var(--brand-maroon));
+  --x-accent: var(--primary);
+  --x-gradient: var(--btn-primary-bg);
   --x-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   overflow: hidden;
@@ -14,9 +14,7 @@
 
 [data-theme="dark"] .exp,
 [data-theme="dark"] .abx {
-  --x-a: #4a53a8;
-  --x-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
-  --x-gradient: linear-gradient(135deg, #4a53a8, var(--brand-maroon));
+  --x-accent: var(--primary);
 }
 
 /* ---------- OUR EXPERTISE (service dial) ---------- */
@@ -55,7 +53,7 @@
 /* glowing arc that turns to face the selected service */
 .hub__ring--arc {
   inset: 10%;
-  background: conic-gradient(from -45deg, transparent, var(--brand-blue), var(--x-accent), transparent 90deg, transparent);
+  background: conic-gradient(from -45deg, transparent, var(--primary), var(--primary), transparent 90deg, transparent);
   -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   transform: rotate(var(--turn, 0deg));
@@ -233,7 +231,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   font-weight: 500;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
 }
 
 /* autoplay timer */
@@ -645,7 +643,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
 ========================================================================== */
 
 .about-home {
-  --ab-accent: var(--brand-maroon);
+  --ab-accent: var(--primary);
   --ab-title: var(--brand-blue);
   --ab-radius: var(--radius-lg);
   --cut-top: 30%;
@@ -654,7 +652,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
 }
 
 [data-theme="dark"] .about-home {
-  --ab-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
+  --ab-accent: var(--primary);
   --ab-title: var(--brand-white);
 }
 
@@ -737,7 +735,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   width: 44px;
   height: 3px;
   border-radius: 3px;
-  background: var(--ab-accent);
+  background: var(--btn-primary-bg);
 }
 
 .about-home__text {
@@ -795,7 +793,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
 
 .about-home__feature:hover .about-home__icon {
   color: var(--brand-white);
-  background: var(--brand-maroon);
+  background: var(--btn-primary-bg);
   transform: translateY(-3px);
 }
 
@@ -875,8 +873,8 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
 .process {
   --pr-a: var(--brand-blue);
   --pr-b: var(--brand-maroon);
-  --pr-accent: var(--brand-maroon);
-  --pr-gradient: linear-gradient(135deg, var(--pr-a), var(--pr-b));
+  --pr-accent: var(--primary);
+  --pr-gradient: var(--btn-primary-bg);
   --pr-node: 72px;
   --pr-stem: 30px;
   position: relative;
@@ -886,9 +884,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
 }
 
 [data-theme="dark"] .process {
-  --pr-a: #4a53a8;
-  --pr-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
-  --pr-b: var(--pr-accent);
+  --pr-accent: var(--primary);
 }
 
 /* blueprint grid + brand glows */
@@ -937,7 +933,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   height: 520px;
   border-radius: 50%;
   background: radial-gradient(circle,
-      color-mix(in srgb, var(--pr-b) 22%, transparent),
+      color-mix(in srgb, var(--pr-a) 18%, transparent),
       transparent 65%);
   filter: blur(12px);
   pointer-events: none;
@@ -989,7 +985,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
 }
 
 .process__track::after {
-  background: linear-gradient(90deg, var(--pr-a), var(--pr-b));
+  background: var(--accent);
   box-shadow: 0 0 18px color-mix(in srgb, var(--pr-b) 55%, transparent);
   transform-origin: left center;
   transform: scaleX(var(--p));
@@ -1006,7 +1002,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   height: 150px;
   margin: -75px 0 0 -75px;
   background: radial-gradient(circle,
-      color-mix(in srgb, var(--pr-b) 42%, transparent),
+      color-mix(in srgb, var(--pr-a) 30%, transparent),
       transparent 68%);
   border-radius: 50%;
   pointer-events: none;
@@ -1097,7 +1093,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   color: var(--brand-white);
   background: var(--pr-a);
   border: 2px solid var(--bg-secondary);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
 }
 
 /* done = already passed */
@@ -1112,7 +1108,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   border-color: transparent;
   box-shadow:
     0 0 0 8px var(--bg-secondary),
-    0 0 40px color-mix(in srgb, var(--pr-b) 60%, transparent);
+    0 0 40px color-mix(in srgb, var(--pr-a) 45%, transparent);
   transform: scale(1.12);
 }
 
@@ -1182,7 +1178,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   left: 24px;
   right: 24px;
   height: 3px;
-  background: linear-gradient(90deg, var(--pr-a), var(--pr-b));
+  background: var(--accent);
   border-radius: 0 0 3px 3px;
   transform: scaleX(0);
   transform-origin: left center;
@@ -1268,7 +1264,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   color: var(--text-primary);
   background: var(--bg-secondary);
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   transition:
     background 0.4s ease,
     border-color 0.4s ease,
@@ -1398,7 +1394,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   .process__step.is-active .process__node {
     box-shadow:
       0 0 0 6px var(--bg-secondary),
-      0 0 32px color-mix(in srgb, var(--pr-b) 60%, transparent);
+      0 0 32px color-mix(in srgb, var(--pr-a) 45%, transparent);
   }
 
   .process__node svg {
@@ -1493,8 +1489,8 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
 .tm-sec {
   --tm-a: var(--brand-blue);
   --tm-b: var(--brand-maroon);
-  --tm-accent: var(--brand-maroon);
-  --tm-gradient: linear-gradient(135deg, var(--tm-a), var(--tm-b));
+  --tm-accent: var(--primary);
+  --tm-gradient: var(--btn-primary-bg);
   --tm-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   isolation: isolate;
@@ -1502,9 +1498,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
 }
 
 [data-theme="dark"] .tm-sec {
-  --tm-a: #4a53a8;
-  --tm-accent: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
-  --tm-b: var(--tm-accent);
+  --tm-accent: var(--primary);
 }
 
 .tm-sec--alt {
@@ -1626,7 +1620,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
    2. MISSION & VISION  (dark split showcase panel)
    ========================================================================== */
 .mv__panel {
-  --mv-hi: color-mix(in srgb, var(--brand-maroon) 52%, var(--brand-white));
+  --mv-hi: color-mix(in srgb, var(--brand-blue) 45%, var(--brand-white));
   position: relative;
   isolation: isolate;
   display: grid;
@@ -1636,16 +1630,9 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   padding: clamp(24px, 3vw, 44px) clamp(20px, 3vw, 44px);
   overflow: hidden;
   color: var(--brand-white);
-  background:
-    radial-gradient(60% 80% at 0% 0%,
-      color-mix(in srgb, #4a53a8 55%, transparent),
-      transparent 70%),
-    radial-gradient(60% 80% at 100% 100%,
-      color-mix(in srgb, var(--brand-maroon) 60%, transparent),
-      transparent 70%),
-    #0f1330;
+  background: linear-gradient(135deg, #1b1f63, #0e113c);
   border: 1px solid color-mix(in srgb, var(--brand-white) 12%, transparent);
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
 }
 
@@ -1747,11 +1734,11 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   width: 56px;
   height: 56px;
   color: var(--brand-white);
-  background: linear-gradient(135deg, #4a53a8, var(--brand-maroon));
+  background: var(--btn-primary-bg);
   border-radius: 50%;
   box-shadow:
     0 0 0 5px color-mix(in srgb, var(--brand-white) 8%, transparent),
-    0 10px 24px color-mix(in srgb, var(--brand-maroon) 45%, transparent);
+    0 10px 24px color-mix(in srgb, var(--brand-maroon) 28%, transparent);
   transition: transform 0.6s var(--tm-ease);
 }
 
@@ -1819,7 +1806,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   color: var(--brand-white);
   background: color-mix(in srgb, var(--brand-white) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--brand-white) 22%, transparent);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   transition:
     background-color var(--transition),
     border-color var(--transition),
@@ -1902,11 +1889,11 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   font-size: 1.9rem;
   font-weight: 600;
   color: var(--brand-white);
-  background: #0f1330;
+  background: #12153d;
   border: 1.5px solid color-mix(in srgb, var(--brand-white) 40%, transparent);
   border-radius: 50%;
   box-shadow:
-    0 0 0 6px #0f1330,
+    0 0 0 6px #12153d,
     0 0 24px color-mix(in srgb, var(--brand-maroon) 50%, transparent);
 }
 
@@ -1990,7 +1977,7 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   color: var(--brand-white);
   background: var(--tm-gradient);
   border-radius: 50%;
-  box-shadow: 0 10px 22px color-mix(in srgb, var(--brand-maroon) 26%, transparent);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--brand-blue) 26%, transparent);
   transition: transform 0.6s var(--tm-ease);
 }
 
@@ -2119,4 +2106,61 @@ font-size: clamp(2.3rem, 1.4rem + 1.6vw, 3.6rem);
   .wc__icon {
     transition: none !important;
   }
+}
+
+/* ==========================================================================
+   CORPORATE FINISH (matches global.css)
+========================================================================== */
+.abx__exp strong {
+  background: none;
+  -webkit-text-fill-color: var(--primary);
+  color: var(--primary);
+}
+
+/* short red accent lines */
+.hub__progress i,
+.abx__tab::after,
+.ex__rule,
+.ex__tile::after,
+.wc__item::before {
+  background: var(--accent);
+}
+
+/* no continuous decorative motion */
+.hub__ring--outer,
+.abx__seal-ring,
+.process::after,
+.process__step.is-active .process__node::before,
+.process__step.is-active .process__node::after,
+.mv__orbit::before,
+.mv__orbit::after,
+.mv__divider::after {
+  animation: none;
+}
+
+.mv__orbit::after,
+.mv__divider::after {
+  display: none;
+}
+
+.mv__emblem {
+  box-shadow: 0 0 0 6px #12153d;
+}
+
+.mv__icon,
+.wc__icon,
+.process__step.is-active .process__node {
+  box-shadow: var(--shadow-md);
+}
+
+/* no lifting, sliding or rotating on hover */
+.about-home__feature:hover .about-home__icon,
+.ex__tile:hover,
+.ex__tile:hover .ex__icon,
+.wc__item:hover,
+.wc__item:hover .wc__icon,
+.mv__item:hover .mv__icon,
+.mv__item:hover .mv__chips li:nth-child(odd),
+.process__graph.is-in .process__step.is-active .process__card {
+  transform: none;
 }

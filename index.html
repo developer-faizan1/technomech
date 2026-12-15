@@ -24,8 +24,10 @@
 
     <!-- custom css -->
     <link rel="stylesheet" href="./css/global.css" />
-    <link rel="stylesheet" href="./css/home-header-footer.css" />
+    <link rel="stylesheet" href="./css/home-header-footer.css" />            
     <link rel="stylesheet" href="./css/home.css" />
+    <link rel="stylesheet" href="./css/hero.css" />
+    <link rel="stylesheet" href="./css/hero-fx.css" />
 
     <!-- aos library css  -->
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
@@ -36,6 +38,8 @@
     <!-- custom js -->
     <script src="./js/home-header.gooter.js" defer></script>
     <script src="./js/home.js" defer></script>
+    <script src="./js/hero.js" defer></script>
+    <script src="./js/hero-fx.js" defer></script>
 </head>
 
 <body class="has-hero">
@@ -128,20 +132,51 @@
     <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
     <!-- header section end -->
 
+    <div class="fx-intro-screen" aria-hidden="true" hidden><strong>TECHNOMECH</strong><i></i><b>0%</b></div>
+
     <!-- hero section -->
     <main>
         <!-- hero section -->
-        <section class="hero" id="home">
+        <section class="hero cine" id="home">
             <div class="hero__video" aria-hidden="true">
                 <iframe
-                    src="https://player.vimeo.com/video/1254460843?autoplay=1&muted=0&loop=1&autopause=0&background=1"
+                    src="https://player.vimeo.com/video/1254460843?autoplay=1&muted=1&loop=1&autopause=0&background=1"
                     title="TECHNOMECH background video" allow="autoplay; fullscreen; picture-in-picture" loading="eager"
                     tabindex="-1"></iframe>
             </div>
 
-            <h1 class="visually-hidden">
-                TECHNOMECH – MEP Engineering &amp; Contracting
-            </h1>
+            <div class="cine__grade" aria-hidden="true"></div>
+            <div class="cine__giant" aria-hidden="true"><span>TECHNOMECH</span></div>
+            <div class="fx-xray" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><path class="fx-duct" d="M-20 210H420V360H980V190H1620" /><path class="fx-duct" d="M980 360V640H1620" /><path class="fx-duct" d="M420 360V700H-20" /><path class="fx-duct-core" d="M-20 210H420V360H980V190H1620" /><path class="fx-duct-core" d="M980 360V640H1620" /><path class="fx-duct-core" d="M420 360V700H-20" /><path class="fx-cold fx-flow" d="M-20 270H360V440H1120V290H1620" /><path class="fx-cold fx-flow" d="M760 440V920" /><path class="fx-fire fx-flow" d="M-20 520H600V300H1240V520H1620" /><path class="fx-fire fx-flow" d="M1240 520V920" /><path class="fx-power fx-flow" d="M200 -20V150H700V560H1400V-20" /><path class="fx-power fx-flow" d="M700 560V920" /><path class="fx-power fx-flow" d="M-20 610H300V800H1620" /></svg></div>
+            <span class="fx-flare" aria-hidden="true"></span>
+            <div class="cine__grain" aria-hidden="true"></div>
+            <div class="cine__bar cine__bar--top" aria-hidden="true"></div>
+            <div class="cine__bar cine__bar--bottom" aria-hidden="true"></div>
+
+            <div class="container cine__content">
+                <p class="cine__eyebrow">Dubai · Since 2007</p>
+                <h1 class="cine__title">
+                    <span class="cine__line"><span style="--d: 1.25s">Engineering the life</span></span>
+                    <span class="cine__line"><span style="--d: 1.4s">inside every building</span></span>
+                </h1>
+                <p class="cine__rotator">Experts in <span class="cine__word">Mechanical</span></p>
+                <p class="cine__text">
+                    MEP engineering and contracting across the Dubai, from design and installation
+                    to commissioning and maintenance.
+                </p>
+                <div class="cine__actions">
+                    <a class="btn btn--red" href="./contact.html">Start your project
+                        <span class="btn__icon" aria-hidden="true"><span>↗</span></span></a>
+                    <a class="btn btn--outline" href="./project.html">View our projects</a>
+                </div>
+            </div>
+
+            <div class="cine__ticker" aria-hidden="true">
+                <div class="cine__track">
+                    <ul><li>Mechanical</li><li>Electrical</li><li>Plumbing</li><li>Engineering</li><li>Fire alarms</li><li>ELV systems</li></ul>
+                    <ul><li>Mechanical</li><li>Electrical</li><li>Plumbing</li><li>Engineering</li><li>Fire alarms</li><li>ELV systems</li></ul>
+                </div>
+            </div>
         </section>
         <!-- hero section end -->
 

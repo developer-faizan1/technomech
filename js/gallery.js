@@ -5,7 +5,32 @@
    ========================================================== */
 
 const images = [
+   {
+    projectNumber: "j-129",
+    slug: "j-129-residential-building-arjan-barsha-south-third",
+    src: "../assets/projects/j-129v1.jpg"
+  },
   {
+    projectNumber: "j-124",
+    slug:  "j-124-residential-building",
+    src: "../assets/projects/j-124.jpg"
+  },
+  {
+    projectNumber: "j-114",
+    slug: "j-114-grove-mall",
+    src: "../assets/projects/j-114v1.jpg"
+  },
+  {
+    projectNumber: "j-100",
+    slug: "j-100-residential-building-business-bay",
+    src: "../assets/projects/j-100v1.jpg"
+  },
+  {
+    projectNumber: "j-099",
+    slug:  "j-99-mosque-of-reflection",
+    src: "../assets/projects/j-99v1.jpg"
+  },
+   {
     projectNumber: "j-083",
     slug: "j-083-hotel-and-hotel-apartments",
     src: "../assets/projects/83.webp"

@@ -32,18 +32,5 @@
     io.observe(group);
   });
 
-  // About parallax
-  var media = document.querySelector(".tm-about__media"), queued = false;
-  function parallax() {
-    queued = false;
-    var r = media.getBoundingClientRect();
-    var p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-    media.style.setProperty("--shift", Math.max(-1, Math.min(1, p)) * 36 + "px");
-  }
-  if (media) {
-    addEventListener("scroll", function () {
-      if (!queued) { queued = true; requestAnimationFrame(parallax); }
-    }, { passive: true });
-    parallax();
-  }
+ 
 })();

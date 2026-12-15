@@ -1,5 +1,134 @@
 [
   {
+    "id": 129,
+    "projectNumber": "j-129",
+    "slug": "j-129-residential-building-arjan-barsha-south-third",
+    "title": "Residential Building",
+    "image": "assets/projects/j-129v1.jpg",
+    "images": [
+      "assets/projects/j-129v1.jpg",
+      "assets/projects/j-129v2.jpg"
+    ],
+    "client": "M/s. Mohamed Rafi Mohd. Saeed L.L.C.",
+    "consultant": "M/s. Erga Progress Eng. Consultant",
+    "projectLocation": "Arjan-Barsha South Third, Dubai",
+    "startDate": "06 November 2024",
+    "completionDate": "30 September 2026",
+    "status": "Completed",
+    "projectType": "Residential Building",
+    "projectDescription": "Residential Building",
+    "projectComprisesOf": [
+      "Ground Floor",
+      "7 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Arjan-Barsha South Third, Dubai",
+    "area": "Arjan-Barsha South Third",
+    "state": "Dubai"
+  },
+  {
+    "id": 124,
+    "projectNumber": "j-124",
+    "slug": "j-124-residential-building",
+    "title": "Residential Building",
+    "image": "assets/projects/j-124.jpg",
+    "images": [
+      "assets/projects/j-124.jpg"
+    ],
+    "client": "M/S Ali Ahmed Mohammad Al Habbai",
+    "consultant": "M/s. Style Engineering Consultant",
+    "projectLocation": "Al Satwa, Dubai",
+    "startDate": "15 December 2023",
+    "completionDate": null,
+    "status": "Under Construction",
+    "projectType": "Residential Building",
+    "projectDescription": "Residential Building",
+    "projectComprisesOf": [
+      "Ground Floor",
+      "Podium",
+      "8 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Al Satwa, Dubai",
+    "area": "Al Satwa",
+    "state": "Dubai"
+  },
+  {
+    "id": 114,
+    "projectNumber": "J-114",
+    "slug": "j-114-grove-mall",
+    "title": "Grove Mall",
+    "image": "assets/projects/j-114v1.jpg",
+    "images": [
+      "assets/projects/j-114v1.jpg","assets/projects/j-114v2.jpg"
+    ],
+    "client": "M/s. SRG Holding LLC",
+    "consultant": "M/s. Loci Architecture Design",
+    "projectLocation": "Al Barsha 2nd, Dubai",
+    "startDate": "01 August 2023",
+    "completionDate": null,
+    "status": "Under Construction",
+    "projectType": "Shopping Mall",
+    "projectDescription": "Grove Mall",
+    "projectComprisesOf": [
+      "Grove Mall"
+    ],
+    "fullAddress": "Al Barsha 2nd, Dubai",
+    "area": "Al Barsha 2nd",
+    "state": "Dubai"
+  },
+  {
+    "id": 100,
+    "projectNumber": "j-100",
+    "slug": "j-100-residential-building-business-bay",
+    "title": "Residential Building",
+    "image": "assets/projects/j-100v1.jpg",
+    "images": [
+       "assets/projects/j-100v1.jpg", "assets/projects/j-100v2.jpg"
+    ],
+    "client": "Mr. Ahmad Ali Abdulla Al Ansari",
+    "consultant": "M/s. Central One Dubai Properties L.L.C.",
+    "projectLocation": "Business Bay, Dubai",
+    "startDate": "05 December 2021",
+    "completionDate": null,
+    "status": "Under Construction",
+    "projectType": "Residential Building",
+    "projectDescription": "Residential Building",
+    "projectComprisesOf": [
+      "Basement Floor",
+      "Ground Floor",
+      "17 Floors",
+      "Roof Level"
+    ],
+    "fullAddress": "Business Bay, Dubai",
+    "area": "Business Bay",
+    "state": "Dubai"
+  },
+  {
+    "id": 99,
+    "projectNumber": "j-99",
+    "slug": "j-99-mosque-of-reflection",
+    "title": "Mosque of Reflection",
+    "image":  "assets/projects/j-99v1.jpg",
+    "images": [
+      "assets/projects/j-99v1.jpg", "assets/projects/j-99v2.jpg"
+    ],
+    "client": "M/s. SRG Properties LLC",
+    "consultant": "M/s. Erga Consultant",
+    "projectLocation": "City Walk, Dubai",
+    "startDate": "02 May 2020",
+    "completionDate": "09 September 2021",
+    "status": "Completed",
+    "projectType": "Mosque",
+    "projectDescription": "Proposed Mosque of Reflection",
+    "projectComprisesOf": [
+      "Proposed Mosque of Reflection"
+    ],
+    "fullAddress": "City Walk, Dubai",
+    "area": "City Walk",
+    "state": "Dubai"
+  },
+  {
     "id": 83,
     "projectNumber": "j-083",
     "slug": "j-083-hotel-and-hotel-apartments",
@@ -8,7 +137,6 @@
     "images": [
       "assets/projects/83.webp"
     ],
-    "projectValue": null,
     "client": "M/S SRG Properties LLC",
     "consultant": "M/S Erga Progress Engineering Consultants",
     "projectLocation": "Business Bay, Dubai",
@@ -24,11 +152,8 @@
       "Roof Level"
     ],
     "fullAddress": "Business Bay, Dubai",
-    "plot": null,
     "area": "Business Bay",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 72,
@@ -39,7 +164,6 @@
     "images": [
       "assets/projects/72.webp"
     ],
-    "projectValue": null,
     "client": "M/S Al Sahil Al Akhder Commercial Brokers L.L.C",
     "consultant": "M/S Al Amani Engineering Consultants",
     "projectLocation": "Business Bay, Dubai",
@@ -56,11 +180,8 @@
       "Roof Level"
     ],
     "fullAddress": "Business Bay, Dubai",
-    "plot": null,
     "area": "Business Bay",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 91,
@@ -71,7 +192,6 @@
     "images": [
       "assets/projects/91.jpg"
     ],
-    "projectValue": null,
     "client": "Mr. Ali Ahmed Mohd Al Habbai",
     "consultant": "M/S Al Ajmi Engineering Consultants",
     "projectLocation": "Arjan, Dubai",
@@ -87,11 +207,8 @@
       "Roof Level"
     ],
     "fullAddress": "Arjan, Dubai",
-    "plot": null,
     "area": "Arjan",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 82,
@@ -102,7 +219,6 @@
     "images": [
       "assets/projects/82.jpg"
     ],
-    "projectValue": null,
     "client": "M/S Dubai Health Authority - Kidney Dialysis Center",
     "consultant": "M/S ERGA Progress Engineering Consultants",
     "projectLocation": "Al Barsha South First, Dubai",
@@ -115,11 +231,8 @@
       "ADC Abdul Salam Al Rafi Dialysis Center"
     ],
     "fullAddress": "Al Barsha South First, Dubai",
-    "plot": null,
     "area": "Al Barsha South First",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 108,
@@ -130,7 +243,6 @@
     "images": [
       "assets/projects/108.jpg"
     ],
-    "projectValue": null,
     "client": "Mr. Ali Ahmed Mohammed Al Habbai",
     "consultant": "M/S Style Consultant Engineers",
     "projectLocation": "Al Barsha South Third, Dubai",
@@ -146,11 +258,8 @@
       "Roof Level"
     ],
     "fullAddress": "Al Barsha South Third, Dubai",
-    "plot": null,
     "area": "Al Barsha South Third",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 106,
@@ -161,7 +270,6 @@
     "images": [
       "assets/projects/106.jpg"
     ],
-    "projectValue": null,
     "client": "Mr. Ali Ahmed Mohammed Al Habbai",
     "consultant": "M/S Style Consultant Engineers",
     "projectLocation": "Satwa Redevelopment - Phase 2, Dubai",
@@ -177,11 +285,8 @@
       "Roof Level"
     ],
     "fullAddress": "Satwa Redevelopment - Phase 2, Dubai",
-    "plot": null,
     "area": "Satwa",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 107,
@@ -192,7 +297,6 @@
     "images": [
       "assets/projects/107.jpg"
     ],
-    "projectValue": null,
     "client": "Mr. Ali Ahmed Mohammed Al Habbai",
     "consultant": "M/S Style Consultant Engineers",
     "projectLocation": "Satwa Redevelopment - Phase 2, Dubai",
@@ -208,11 +312,8 @@
       "Roof Level"
     ],
     "fullAddress": "Satwa Redevelopment - Phase 2, Dubai",
-    "plot": null,
     "area": "Satwa",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 84,
@@ -223,14 +324,13 @@
     "images": [
       "assets/projects/84.jpg"
     ],
-    "projectValue": null,
     "client": "H.H Shaikh Mohd Bin Sultan Al Dhahiri",
     "consultant": "M/S Al Ajmi Engineering Consultants",
     "projectLocation": "Al Satwa, Dubai",
     "startDate": "October 2018",
     "completionDate": "August 2020",
     "status": "Completed",
-    "projectType": "Hospitality",
+    "projectType": "Hotel",
     "projectDescription": "Four star hotel building comprising 2 basement levels, ground floor, 8 floors and roof level.",
     "projectComprisesOf": [
       "2 Basement Levels",
@@ -239,11 +339,8 @@
       "Roof Level"
     ],
     "fullAddress": "Al Satwa, Dubai",
-    "plot": null,
     "area": "Al Satwa",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 77,
@@ -254,7 +351,6 @@
     "images": [
       "assets/projects/77.jpg"
     ],
-    "projectValue": null,
     "client": "M/S NYC Holding Ltd",
     "consultant": "M/S Naga Architects, Engineers, Designers and Planners",
     "projectLocation": "Palm Jumeirah, Dubai",
@@ -270,11 +366,8 @@
       "Roof Level"
     ],
     "fullAddress": "Palm Jumeirah, Dubai",
-    "plot": null,
     "area": "Palm Jumeirah",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 80,
@@ -285,7 +378,6 @@
     "images": [
       "assets/projects/80.jpg"
     ],
-    "projectValue": null,
     "client": "Mr. Hussain Ali Fardhan Al Fardhan",
     "consultant": "M/S Chawla Architectural and Consulting Engineers",
     "projectLocation": "Al Souq Al Kabeer, Dubai",
@@ -301,11 +393,8 @@
       "Gym Level"
     ],
     "fullAddress": "Al Souq Al Kabeer, Dubai",
-    "plot": null,
     "area": "Al Souq Al Kabeer",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 59,
@@ -316,7 +405,6 @@
     "images": [
       "assets/projects/59.jpg"
     ],
-    "projectValue": null,
     "client": "M/S New Dubai Properties",
     "consultant": "M/S Rimal Engineering Consultant",
     "projectLocation": "Al Barsha South, Arjan, Dubai",
@@ -332,11 +420,8 @@
       "Roof Floor"
     ],
     "fullAddress": "Al Barsha South, Arjan, Dubai",
-    "plot": null,
     "area": "Al Barsha South, Arjan",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   },
   {
     "id": 50,
@@ -347,7 +432,6 @@
     "images": [
       "assets/projects/50.jpg"
     ],
-    "projectValue": null,
     "client": "Mr. Ali Ahmed Mohammed Al Habbai",
     "consultant": "M/S Style Consultant Engineers",
     "projectLocation": "Al Karama, Dubai",
@@ -364,10 +448,7 @@
       "Gym Floor"
     ],
     "fullAddress": "Al Karama, Dubai",
-    "plot": null,
     "area": "Al Karama",
-    "state": "Dubai",
-    "latitude": null,
-    "longitude": null
+    "state": "Dubai"
   }
 ]

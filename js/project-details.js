@@ -154,6 +154,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     pool: '<path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 1 4 0M8 8h8M8 12h8M3 19c1.5-1.5 3-1.5 4.500 0s3 1.500 4.500 0 3-1.500 4.500 0 3 1.500 4.500 0"/>',
     gym: '<path d="M3 10v4m3-7v10m12-10v10m3-7v4M6 12h12"/>',
     building: '<path d="M3 21h18M6 21V3h12v18M10 7h1m3 0h0m-4 4h1m3 0h0m-4 4h1m3 0h0"/>',
+    shop: '<path d="m4 4-1 5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0l-1-5ZM5 12v8h14v-8M10 20v-5h4v5"/>',
+    dome: '<path d="M4 20v-4a8 8 0 0 1 16 0v4M2 20h20M12 8V3M12 12v8"/>',
+    minaret: '<path d="M10 21V8l2-5 2 5v13M8 21h8M10 12h4M10 16h4"/>',
+    cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>',
+    ward: '<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>',
+    court: '<circle cx="12" cy="9" r="6"/><path d="M12 15v6M8 21h8"/>',
+    heli: '<circle cx="12" cy="12" r="9"/><path d="M9 8v8M15 8v8M9 12h6"/>',
   };
 
   /* first keyword found in the name picks the icon */
@@ -299,6 +306,366 @@ document.addEventListener("DOMContentLoaded", async () => {
     },
   };
 
+  /* =====================================================================
+     OTHER BUILDING TYPES: mall, mosque, hospital, centre
+
+     A tower is a stack of floors. These buildings are a group of volumes
+     (halls, wings, domes, minarets) standing on one plot, so each type has
+     its own SCENE: a list of parts drawn back to front. Every part has a
+     keyword pattern; the items of "projectComprisesOf" are matched to the
+     parts by that pattern, and the part lights up when its label is hovered.
+     Parts nobody asked for are still drawn (as scenery), so the building
+     always looks complete.
+     ===================================================================== */
+
+  /* which scene to use: set "buildingType" in the JSON, or let the title decide */
+  const KIND_RULES = [
+    ["mosque", /mosque|masjid|jamia|jami\b/i],
+    ["hospital", /hospital|clinic|medical|health/i],
+    ["mall", /\bmall\b|shopping|retail|souq|souk/i],
+    ["center", /cent(er|re)\b|complex|campus/i],
+  ];
+
+  function kindOf(p) {
+    const set = text(p.buildingType).toLowerCase().replace("centre", "center");
+    if (set) return SCENES[set] ? set : "tower"; // "tower" forces the normal stacked building
+    const label = [p.title, p.projectType, p.category, p.type].map(text).join(" ");
+    return KIND_RULES.find(([, re]) => re.test(label))?.[0] ?? "tower";
+  }
+
+  const PLOT = { w: 176, d: 96, x: 112, y: 228 }; // width, depth and front corner of the plot
+
+  /* isometric toolkit: world point (p, q, z) -> screen. p runs up-right, q up-left */
+  function toolkit() {
+    let g; // the group the current part draws into
+    const P = (p, q, z = 0) => [PLOT.x + p - q, PLOT.y - (p + q) / 2 - z];
+    const lerp = (a, b, u, v = 0) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + v];
+
+    const k = {
+      use: (node) => (g = node),
+      P,
+
+      flat: (cls, p, q, a, b, z = 0) =>
+        poly(g, cls, [P(p, q, z), P(p + b, q, z), P(p + b, q + a, z), P(p, q + a, z)]),
+
+      /* a box whose front-bottom corner is (p, q): a deep along q, b wide along p, h tall */
+      box(p, q, a, b, h, z = 0) {
+        const F = P(p, q, z + h), R = P(p + b, q, z + h), L = P(p, q + a, z + h), T = P(p + b, q + a, z + h);
+        poly(g, "left", [L, F, P(p, q, z), P(p, q + a, z)]);
+        poly(g, "right", [F, R, P(p + b, q, z), P(p, q, z)]);
+        poly(g, "top", [F, R, T, L]);
+        const bx = {
+          F, R, L, T, a, b, h,
+          left: (u, v) => lerp(L, F, u, v),
+          right: (u, v) => lerp(F, R, u, v),
+          top: (s, t) => [F[0] + (R[0] - F[0]) * s + (L[0] - F[0]) * t, F[1] + (R[1] - F[1]) * s + (L[1] - F[1]) * t],
+        };
+        bx.anchor = [bx.right(0.82, h / 2)[0] + 4, bx.right(0.82, h / 2)[1]];
+        return bx;
+      },
+
+      tint: (bx, cls) => poly(g, cls, [bx.F, bx.R, bx.T, bx.L]),
+
+      /* a horizontal band along a wall, e.g. a cornice */
+      strip: (bx, side, v0, v1, cls = "band") =>
+        pane(g, cls, bx[side], 0, 1, v0, v1),
+
+      /* rows of windows on one or both walls of a box */
+      glaze(bx, { rows = 1, pitch = 11, v0 = 3, v1 = bx.h - 3, sides = ["left", "right"], seed = 0 } = {}) {
+        const rh = (v1 - v0) / rows;
+        sides.forEach((side, s) => {
+          const bays = Math.max(1, Math.round((side === "left" ? bx.a : bx.b) / pitch));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < bays; c++) {
+              const lit = (seed * 7 + c * 5 + r * 3 + s) % 11 === 0;
+              pane(g, lit ? "glass lit" : `glass glass--${side}`, bx[side], (c + 0.12) / bays, (c + 0.88) / bays, v0 + r * rh + 1, v0 + (r + 1) * rh - 1);
+            }
+          }
+        });
+      },
+
+      /* pointed arched windows (mosque) */
+      arches(bx, side, n, v0 = 7) {
+        const at = bx[side];
+        for (let c = 0; c < n; c++) {
+          const u0 = (c + 0.22) / n, u1 = (c + 0.78) / n, um = (u0 + u1) / 2;
+          poly(g, "arch", [at(u0, bx.h - 2), at(u1, bx.h - 2), at(u1, v0 + 7), at(um, v0), at(u0, v0 + 7)]);
+        }
+      },
+
+      /* a white plate with a red cross (hospital) */
+      cross(bx, side, u, v, s = 7) {
+        const du = s / (side === "left" ? bx.a : bx.b);
+        const at = bx[side];
+        pane(g, "sign", at, u - du, u + du, v - s, v + s);
+        pane(g, "plus", at, u - du * 0.8, u + du * 0.8, v - s * 0.28, v + s * 0.28);
+        pane(g, "plus", at, u - du * 0.28, u + du * 0.28, v - s * 0.8, v + s * 0.8);
+      },
+
+      pyramid(bx, rise) {
+        const apex = bx.top(0.5, 0.5);
+        apex[1] -= rise;
+        poly(g, "glass glass--left", [bx.L, bx.F, apex]);
+        poly(g, "glass glass--right", [bx.F, bx.R, apex]);
+        line(g, "mullion", bx.F, apex);
+      },
+
+      dome(c, r, rise) {
+        const [x, y] = c;
+        const body = `M${x - r} ${y}A${r} ${rise} 0 0 1 ${x + r} ${y}A${r} ${r / 2} 0 0 1 ${x - r} ${y}Z`;
+        const shade = `M${x} ${y - rise}A${r} ${rise} 0 0 1 ${x + r} ${y}A${r} ${r / 2} 0 0 1 ${x} ${y + r / 2}Z`;
+        shape("path", { class: "dome", d: body }, g);
+        shape("path", { class: "dome dome--shade", d: shade }, g);
+        line(g, "finial", [x, y - rise], [x, y - rise - 8]);
+        shape("circle", { class: "finial-ball", cx: x, cy: y - rise - 10, r: 2 }, g);
+      },
+
+      minaret(p, q, h) {
+        const s = 8;
+        const slabs = [h * 0.58, h * 0.86];
+        let z = 0;
+        for (const at of slabs) {
+          k.box(p, q, s, s, at - z, z); // shaft section
+          k.box(p - 2, q - 2, s + 4, s + 4, 3, at); // balcony
+          z = at + 3;
+        }
+        const top = k.box(p, q, s, s, h - z, z);
+        const apex = top.top(0.5, 0.5);
+        apex[1] -= 15;
+        poly(g, "dome", [top.L, top.F, apex]);
+        poly(g, "dome dome--shade", [top.F, top.R, apex]);
+        shape("circle", { class: "finial-ball", cx: apex[0], cy: apex[1] - 2, r: 1.8 }, g);
+        return [top.R[0] + 4, top.R[1] + h * 0.45];
+      },
+
+      /* a flat car park with bay lines */
+      lot(p, q, a, b) {
+        k.flat("lot", p, q, a, b, 0.4);
+        for (let n = 1; n < 9; n++) line(g, "bay", P(p + (b * n) / 9, q + 2, 0.4), P(p + (b * n) / 9, q + a - 2, 0.4));
+        return [P(p + b, q, 0)[0] + 4, P(p + b, q + a / 2, 0)[1] - 2];
+      },
+
+      slits(bx) {
+        for (const side of ["left", "right"]) {
+          for (const v of [bx.h * 0.28, bx.h * 0.64]) pane(g, "slit", bx[side], 0.03, 0.97, v, v + 3.5);
+        }
+      },
+
+      tree: (p, q) => tree(g, ...P(p, q)),
+    };
+    return k;
+  }
+
+  const part = (type, re, draw, key) => ({ type, re, draw, key });
+  const scenery = (draw) => part("building", null, draw);
+
+  /* a part's draw() returns the point its leader line points to */
+  const SCENES = {
+    mall: {
+      slots: [[124, 6, 16, 44, 14], [74, 2, 12, 38, 12]],
+      parts: (k) => [
+        part("parking", /basement|park|garage/i, () => {
+          const b = k.box(26, 30, 66, 128, 18);
+          k.slits(b);
+          return b.anchor;
+        }),
+        part("floors", /ground|floor|level|retail|shop|store|mall|gallery|mezzanine|podium|unit/i, (g, info) => {
+          const b = k.box(30, 34, 58, 120, 46, 18);
+          k.glaze(b, { rows: Math.min(info.n || 3, 5), pitch: 12, v0: 4, v1: 43, seed: 2 });
+          return b.anchor;
+        }),
+        part("roof", /roof|plant|terrace|mep|hvac/i, (g) => {
+          const b = k.box(106, 46, 16, 26, 9, 64);
+          for (const f of [8, 18]) shape("ellipse", { class: "fan", cx: b.top(0.5, 0.5)[0] + f - 13, cy: b.top(0.5, 0.5)[1], rx: 4.5, ry: 2.2 }, g());
+          return b.anchor;
+        }),
+        part("podium", /atrium|skylight|dome|glass|void|court/i, () => {
+          const b = k.box(58, 52, 26, 42, 3, 64);
+          k.pyramid(b, 17);
+          return [b.R[0] + 4, b.R[1] - 4];
+        }),
+        part("ground", /entrance|lobby|portal|entry|canopy|plaza|arrival/i, () => {
+          const b = k.box(70, 18, 16, 34, 46);
+          k.glaze(b, { rows: 2, pitch: 10, v0: 5, v1: 43, sides: ["right"] });
+          k.tint(b, "canopy");
+          return b.anchor;
+        }),
+        part("shop", /anchor|food|cinema|entertain|hyper|restaurant|leisure|dining|cafe|theat|kids|play/i, () => {
+          const b = k.box(2, 44, 52, 24, 32);
+          k.glaze(b, { rows: 2, pitch: 11, v0: 4, v1: 29, sides: ["right"], seed: 5 });
+          k.glaze(b, { rows: 2, pitch: 12, v0: 4, v1: 29, sides: ["left"], seed: 5 });
+          return b.anchor;
+        }),
+        scenery(() => [[12, 12], [12, 26], [40, 8], [56, 8], [150, 6]].forEach(([p, q]) => k.tree(p, q))),
+      ],
+    },
+
+    mosque: {
+      slots: [[4, 4, 12, 44, 14]],
+      parts: (k) => [
+        part("minaret", /minaret|tower/i, () => k.minaret(22, 80, 86), "minaret"),
+        part("shop", /shop|souq|retail|market|library|office|admin|school|madrasa|madrassa|imam|residen/i, () => {
+          const b = k.box(104, 2, 14, 38, 16);
+          k.glaze(b, { rows: 1, pitch: 11, v0: 4, v1: 13, sides: ["right"] });
+          return b.anchor;
+        }),
+        part("court", /ablution|wudu|wash|toilet|facilit|service/i, () => {
+          const b = k.box(142, 22, 22, 28, 14);
+          k.arches(b, "right", 3, 4);
+          return b.anchor;
+        }),
+        part("parking", /basement|park|garage/i, () => k.lot(2, 28, 58, 28)),
+        part("podium", /prayer|hall|musalla|worship|main|ground|floor|mezzanine|women|ladies|men\b/i, () => {
+          const b = k.box(36, 24, 58, 100, 36);
+          k.arches(b, "right", 6, 8);
+          k.arches(b, "left", 3, 8);
+          k.strip(b, "left", 0, 4);
+          k.strip(b, "right", 0, 4);
+          return b.anchor;
+        }),
+        part("dome", /dome|qubba|qibla|crescent/i, () => {
+          const b = { c: k.P(86, 53, 36) };
+          k.dome(b.c, 24, 26);
+          for (const [p, q] of [[52, 36], [120, 36]]) k.dome(k.P(p, q, 36), 9, 10);
+          return [b.c[0] + 28, b.c[1] - 6];
+        }),
+        part("minaret", null, () => k.minaret(150, 6, 86), "minaret"),
+        scenery(() => {
+          k.flat("water", 56, 8, 10, 40, 0.4);
+          [[56, 3], [92, 3], [124, 12]].forEach(([p, q]) => k.tree(p, q));
+        }),
+      ],
+    },
+
+    hospital: {
+      slots: [[1, 26, 36, 8, 12], [150, 2, 14, 24, 12]],
+      parts: (k) => [
+        part("cross", /\bicu\b|operat|theat|surgery|surgical|radiolog|\blab|diagnos|imaging|critical|maternity|dialysis|pharmac/i, () => {
+          const b = k.box(96, 72, 24, 76, 40);
+          k.glaze(b, { rows: 2, pitch: 12, v0: 5, v1: 36, sides: ["right"], seed: 4 });
+          return b.anchor;
+        }),
+        part("podium", /outpatient|opd|clinic|consult|reception|ground|podium|admin|department/i, () => {
+          const b = k.box(10, 22, 46, 140, 26);
+          k.glaze(b, { rows: 2, pitch: 12, v0: 4, v1: 23, seed: 3 });
+          return b.anchor;
+        }),
+        part("ward", /ward|inpatient|bed|floor|level|tower|room|patient/i, (g, info) => {
+          const b = k.box(40, 32, 34, 60, 74, 26);
+          k.glaze(b, { rows: Math.min(info.n || 6, 10), pitch: 9, v0: 3, v1: 71, seed: 1 });
+          k.cross(b, "right", 0.5, 12, 8);
+          return b.anchor;
+        }),
+        part("heli", /heli|roof|terrace|plant/i, (g) => {
+          const [x, y] = k.P(70, 49, 100);
+          shape("ellipse", { class: "helipad", cx: x, cy: y, rx: 15, ry: 7.5 }, g());
+          for (const [x0, x1, y0, y1] of [[-4, -4, -3, 3], [4, 4, -3, 3], [-4, 4, 0, 0]]) line(g(), "helipad-h", [x + x0, y + y0], [x + x1, y + y1]);
+          return [x + 19, y];
+        }),
+        part("cross", /emergency|\ber\b|a&e|trauma|ambulance|casualty|urgent/i, () => {
+          const b = k.box(86, 8, 14, 60, 16);
+          k.glaze(b, { rows: 1, pitch: 12, v0: 4, v1: 14, sides: ["right"] });
+          k.cross(b, "right", 0.5, 9, 5);
+          const c = k.box(82, -4, 12, 68, 2, 14);
+          k.tint(c, "canopy");
+          return c.anchor;
+        }, "er"),
+        part("parking", /basement|park|garage/i, () => k.lot(8, 2, 16, 72)),
+        scenery(() => [[150, 6], [2, 10], [2, 20]].forEach(([p, q]) => k.tree(p, q))),
+      ],
+    },
+
+    center: {
+      slots: [[124, 2, 12, 46, 14], [2, 40, 40, 9, 12]],
+      parts: (k) => [
+        part("floors", /floor|level|office|tower|block|main|ground|podium|unit/i, (g, info) => {
+          const b = k.box(20, 36, 56, 100, 50);
+          k.glaze(b, { rows: Math.min(info.n || 4, 8), pitch: 11, v0: 4, v1: 47, seed: 1 });
+          return b.anchor;
+        }),
+        part("roof", /roof|plant|terrace|mep|hvac/i, () => {
+          const b = k.box(104, 52, 16, 24, 9, 50);
+          return b.anchor;
+        }),
+        part("podium", /atrium|skylight|glass|void|lobby|entrance|reception/i, () => {
+          const b = k.box(46, 54, 24, 44, 3, 50);
+          k.pyramid(b, 16);
+          return [b.R[0] + 4, b.R[1] - 4];
+        }),
+        part("shop", /hall|auditorium|conference|exhibition|ballroom|event|mall|retail|shop|food|cafe|restaurant|theat|gym|pool|sport|class|school|lab/i, () => {
+          const b = k.box(108, 8, 26, 64, 28);
+          k.glaze(b, { rows: 1, pitch: 12, v0: 5, v1: 25, seed: 6 });
+          return b.anchor;
+        }),
+        part("parking", /basement|park|garage/i, () => k.lot(4, 4, 28, 80)),
+        part("court", /garden|court|landscape|plaza|green|play/i, () => {
+          k.flat("lawn", 86, 4, 30, 20, 0.4);
+          return [k.P(106, 19)[0] + 4, k.P(106, 19)[1]];
+        }),
+        scenery(() => [[92, 12], [98, 26], [2, 34], [2, 56]].forEach(([p, q]) => k.tree(p, q))),
+      ],
+    },
+  };
+
+  /* Draw a scene and point every list item at the part it belongs to.
+     Writes level.anchorX / anchorY / start / type; returns the drawing height. */
+  function drawCompound(svg, levels, kind) {
+    const group = shape("g", { class: "pj-scene" }, svg);
+    shape("ellipse", { class: "shadow", cx: PLOT.x + 40, cy: PLOT.y - 62, rx: 136, ry: 36 }, group);
+    poly(group, "plot", [[PLOT.x, PLOT.y], [PLOT.x + PLOT.w, PLOT.y - PLOT.w / 2], [PLOT.x + PLOT.w - PLOT.d, PLOT.y - (PLOT.w + PLOT.d) / 2], [PLOT.x - PLOT.d, PLOT.y - PLOT.d / 2]]);
+
+    const k = toolkit();
+    let current = group;
+    const scene = SCENES[kind];
+    const parts = scene.parts(k);
+
+    // match every list item to the first part whose pattern fits
+    const owners = new Map();
+    const loose = [];
+    levels.forEach((level, i) => {
+      const hit = parts.find((p) => p.re?.test(level.name));
+      if (!hit) return loose.push(i);
+      const id = hit.key ?? hit;
+      owners.set(id, [...(owners.get(id) ?? []), i]);
+      level.type = hit.type;
+    });
+
+    const numberIn = (ids) => Number(ids.map((i) => levels[i].name.match(/\d+/)?.[0]).find(Boolean)) || 0;
+    let at = 0;
+    const draw = (cls, ids, fn, info = {}) => {
+      const holder = shape("g", { class: `pj-level ${cls}` }, group);
+      if (ids?.length) holder.setAttribute("data-i", ids.join(" "));
+      const storey = shape("g", { class: "pj-storey" }, holder);
+      storey.style.setProperty("--at", `${at.toFixed(2)}s`);
+      k.use(storey);
+      const anchor = fn(() => storey, info);
+      (ids ?? []).forEach((i, n) => {
+        levels[i].start = at;
+        if (anchor) [levels[i].anchorX, levels[i].anchorY] = [Math.min(anchor[0], 296), anchor[1] + n * 12];
+      });
+      at += 0.3;
+    };
+
+    // part functions get the current group through g() so they can add loose shapes
+    parts.forEach((p) => {
+      const ids = owners.get(p.key ?? p);
+      draw(`pj-level--${p.type}`, ids, (g, info) => p.draw(g, info), { n: ids ? numberIn(ids) : 0 });
+    });
+
+    // items that match nothing become a small annex on a free spot of the plot
+    loose.forEach((i, n) => {
+      const [p, q, a, b, h] = scene.slots[n % scene.slots.length];
+      levels[i].type = "building";
+      draw("pj-level--building", [i], () => {
+        const bx = k.box(p, q, a, b, h, Math.floor(n / scene.slots.length) * h);
+        k.glaze(bx, { rows: 1, pitch: 10, v0: 3, v1: h - 3, seed: 8 });
+        return bx.anchor;
+      });
+    });
+
+    return PLOT.y + 24;
+  }
+
   function measure(name) {
     const type = ICON_RULES.find(([pattern]) => pattern.test(name))?.[1] ?? "building";
     // "16 Floors" is drawn as 16 storeys
@@ -308,10 +675,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     return { name, type, count, storey, w: SIZES[type] ?? 100, h: heights[type] ?? 28 };
   }
 
-  function drawModel(levels) {
-    const svg = $("pjModel");
-    svg.replaceChildren();
+  function addDefs(svg) {
+    const defs = shape("defs", {}, svg);
+    for (const side of ["left", "right"]) {
+      const gradient = shape("linearGradient", { id: `pjGlass-${side}`, x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+      shape("stop", { offset: 0, class: `stop-a-${side}` }, gradient);
+      shape("stop", { offset: 1, class: `stop-b-${side}` }, gradient);
+    }
+  }
 
+  /* the stacked tower: basement, ground, podium, floors, roof */
+  function drawTower(svg, levels) {
     // stack the levels, roof first (top of the drawing)
     let cursor = 0;
     for (const level of [...levels].reverse()) {
@@ -320,14 +694,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     const top = Math.min(...levels.map((l) => l.y - l.w / 2 - (l.type === "roof" ? 4 : 0)));
     levels.forEach((l) => (l.y += 10 - top));
-    let height = Math.max(...levels.map((l) => l.y + l.h + l.w / 2)) + 26;
-
-    const defs = shape("defs", {}, svg);
-    for (const side of ["left", "right"]) {
-      const gradient = shape("linearGradient", { id: `pjGlass-${side}`, x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
-      shape("stop", { offset: 0, class: `stop-a-${side}` }, gradient);
-      shape("stop", { offset: 1, class: `stop-b-${side}` }, gradient);
-    }
+    const height = Math.max(...levels.map((l) => l.y + l.h + l.w / 2)) + 26;
 
     // soft shadow and site boundary
     const lowest = levels[0];
@@ -356,13 +723,36 @@ document.addEventListener("DOMContentLoaded", async () => {
         at += 0.35;
       }
     });
+    return { height };
+  }
 
-    // label positions: level with the floor, pushed apart where they would touch
-    const order = levels.map((_, i) => i).reverse(); // top to bottom
+  function drawModel(levels, kind = "tower") {
+    const svg = $("pjModel");
+    svg.replaceChildren();
+    addDefs(svg);
+
+    let { height, group } =
+      kind === "tower"
+        ? drawTower(svg, levels)
+        : { height: drawCompound(svg, levels, kind), group: svg.querySelector(".pj-scene") };
+
+    // a low building is shorter than its list of labels: centre it between them
+    if (group) {
+      const need = levels.length * LABEL_SPACE + 28;
+      if (need > height) {
+        const dy = (need - height) / 2;
+        group.setAttribute("transform", `translate(0 ${dy.toFixed(1)})`);
+        levels.forEach((l) => (l.anchorY += dy));
+        height = need;
+      }
+    }
+
+    // label positions: level with the part, pushed apart where they would touch
+    const order = levels.map((_, i) => i).sort((a, b) => (levels[a].anchorY ?? levels[a].y + levels[a].h / 2) - (levels[b].anchorY ?? levels[b].y + levels[b].h / 2));
     let previous = -Infinity;
     for (const i of order) {
       const level = levels[i];
-      level.anchorY = level.y + level.h / 2;
+      level.anchorY ??= level.y + level.h / 2;
       level.labelY = Math.max(level.anchorY, previous + LABEL_SPACE, 24);
       previous = level.labelY;
     }
@@ -370,7 +760,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     svg.setAttribute("viewBox", `0 0 ${VIEW_W} ${height}`);
 
     levels.forEach((level, i) => {
-      const x = CX + level.w + 5;
+      const x = level.anchorX ?? CX + level.w + 5;
       const bend = 312;
       const lead = shape("g", { class: "pj-lead", "data-i": i }, svg);
       lead.style.setProperty("--at", `${(level.start + 0.4).toFixed(2)}s`);
@@ -394,7 +784,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function activate(i) {
     active = i;
     document.querySelectorAll("#pjBuild [data-i]").forEach((node) =>
-      node.classList.toggle("is-active", Number(node.getAttribute("data-i")) === i),
+      node.classList.toggle("is-active", node.getAttribute("data-i").split(" ").map(Number).includes(i)),
     );
   }
 
@@ -412,7 +802,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const target = e.target.closest("[data-i]");
     if (!target) return;
     hovering = true;
-    activate(Number(target.getAttribute("data-i")));
+    activate(Number(target.getAttribute("data-i").split(" ")[0]));
   };
   for (const type of ["pointerover", "focusin", "click"]) buildArea.addEventListener(type, pick);
   buildArea.addEventListener("pointerleave", () => (hovering = false));
@@ -433,12 +823,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     hovering = false;
     if (!items.length) return;
 
-    const levels = items.map(measure); // listed from the bottom level up
-    const plain = levels.every((l) => l.type === "building");
+    const kind = kindOf(p); // tower | mall | mosque | hospital | center
+    buildArea.dataset.kind = kind;
+    const levels = kind === "tower" ? items.map(measure) : items.map((name) => ({ name, type: "building" }));
+    const plain = kind === "tower" && levels.every((l) => l.type === "building");
     buildArea.classList.toggle("pj-build--plain", plain);
     section.style.setProperty("--count", levels.length);
     $("pjScopeName").textContent = [titleOf(p), text(p.fullAddress)].filter(Boolean).join(", ");
-    drawModel(levels);
+    drawModel(levels, kind);
 
     const labels = levels.map((level, i) => {
       const row = document.createElement("li");
@@ -448,7 +840,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       button.className = "pj-label";
       button.dataset.i = i;
       button.style.setProperty("--at", `${(level.start + 0.6).toFixed(2)}s`);
-      button.innerHTML = `<span class="pj-label__icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[level.type]}</svg></span>`;
+      button.innerHTML = `<span class="pj-label__icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[level.type] ?? ICONS.building}</svg></span>`;
       const name = document.createElement("span");
       name.textContent = level.name;
       const number = document.createElement("small");
@@ -457,14 +849,16 @@ document.addEventListener("DOMContentLoaded", async () => {
       row.append(button);
       return row;
     });
-    $("pjLevels").replaceChildren(...labels.reverse()); // top level first, like the drawing
+    // top label first, like the drawing
+    labels.sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top));
+    $("pjLevels").replaceChildren(...labels);
 
     scopeObserver = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
         if (!visible || section.classList.contains("is-playing")) return;
         section.classList.add("is-playing");
-        playTimer = setTimeout(() => startTour(levels.length), (levels.at(-1).start + 2) * 1000);
+        playTimer = setTimeout(() => startTour(levels.length), (Math.max(...levels.map((l) => l.start)) + 2) * 1000);
       },
       { threshold: 0.25 },
     );

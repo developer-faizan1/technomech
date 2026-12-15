@@ -1,0 +1,327 @@
+/* ==========================================================================
+   TECHNOMECH - CINEMATIC HERO
+   Load AFTER global.css, home-header-footer.css and home.css
+   Layers: video > grade > giant text > film grain > front text > ticker
+   ========================================================================== */
+
+.hero.cine {
+  --cine-night: #070920;
+  --mx: 0;
+  --my: 0;
+  --scroll: 0;
+  align-items: flex-end;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: max(100vh, 640px);
+  min-height: max(100svh, 640px);
+  padding: calc(var(--header-height) + 24px) 0 0;
+  background: var(--cine-night);
+}
+
+/* 1. VIDEO (slow camera push-in) */
+.cine .hero__video {
+  z-index: 0;
+  container-type: size;
+  animation: cine-push 9s var(--ease-premium) both;
+}
+
+.cine .hero__video iframe {
+  width: max(100vw, 177.78vh);
+  height: max(56.25vw, 100vh);
+  width: max(100cqw, 177.78cqh);
+  height: max(56.25cqw, 100cqh);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 2. COLOUR GRADE: brand blue shadows, a touch of red light, vignette */
+.cine__grade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 9, 32, 0.75) 0%, rgba(7, 9, 32, 0.15) 32%, rgba(7, 9, 32, 0.45) 62%, var(--cine-night) 100%),
+    linear-gradient(90deg, rgba(7, 9, 32, 0.8) 0%, transparent 65%),
+    radial-gradient(50% 55% at 92% 75%, rgba(252, 17, 24, 0.22), transparent 70%),
+    radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(7, 9, 32, 0.85) 100%),
+    rgba(45, 51, 149, 0.28);
+}
+
+/* 3. GIANT TEXT BEHIND */
+.cine__giant {
+  position: absolute;
+  top: calc(var(--header-height) + 1vh + 6.5vw);
+  left: 50%;
+  z-index: 2;
+  font-family: "Poppins", sans-serif;
+  font-size: min(13vw, 24vh);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  transform: translate3d(
+    calc(-50% + var(--mx) * -30px),
+    calc(-50% + var(--my) * -18px + var(--scroll) * 180px),
+    0
+  );
+}
+
+.cine__giant span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(253, 254, 255, 0.28);
+  background: linear-gradient(100deg, transparent 40%, rgba(253, 254, 255, 0.55) 50%, transparent 60%)
+    100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation:
+    cine-giant-in 2.4s var(--ease-premium) 0.3s both,
+    cine-shine 7s ease-in-out 2.5s infinite;
+}
+
+/* 4. FILM GRAIN */
+.cine__grain {
+  position: absolute;
+  inset: -50%;
+  z-index: 3;
+  opacity: 0.09;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: cine-grain 0.8s steps(4) infinite;
+}
+
+/* Letterbox bars that open like a film intro */
+.cine__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  height: 50%;
+  background: #03040f;
+  pointer-events: none;
+}
+
+.cine__bar--top {
+  top: 0;
+  transform: translateY(-101%);
+  animation: cine-bar-top 1.5s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both;
+}
+
+.cine__bar--bottom {
+  bottom: 0;
+  transform: translateY(101%);
+  animation: cine-bar-bottom 1.5s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both;
+}
+
+/* 5. FRONT TEXT */
+.cine__content {
+  position: relative;
+  z-index: 4;
+  padding-bottom: clamp(32px, 6vh, 72px);
+  opacity: calc(1 - var(--scroll) * 1.3);
+  transform: translate3d(calc(var(--mx) * 10px), calc(var(--my) * 6px - var(--scroll) * 60px), 0);
+}
+
+.cine__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(253, 254, 255, 0.85);
+  animation: cine-fade 1s var(--ease-premium) 1.1s both;
+}
+
+.cine__eyebrow::before {
+  content: "";
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-blue-light), var(--brand-red));
+}
+
+.cine__title {
+  max-width: 17ch;
+  margin-bottom: 20px;
+  font-size: clamp(3.4rem, min(1.6rem + 4.2vw, 8.4vh), 6.8rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--brand-white);
+}
+
+/* each line slides up from behind a mask */
+.cine__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.cine__line > span {
+  display: block;
+  animation: cine-rise 1.2s var(--ease-premium) both;
+  animation-delay: var(--d);
+}
+
+.cine__rotator {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin-bottom: 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.7rem, 1.3rem + 0.8vw, 2.4rem);
+  font-weight: 500;
+  color: var(--brand-white);
+  animation: cine-fade 1s var(--ease-premium) 1.7s both;
+}
+
+.cine__word {
+  display: inline-block;
+  font-weight: 700;
+  color: #a59cff;
+  transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+}
+
+.cine__word.is-out {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(-12px);
+}
+
+.cine__text {
+  max-width: 54ch;
+  margin-bottom: 30px;
+  font-size: clamp(1.5rem, 1.3rem + 0.4vw, 1.8rem);
+  line-height: 1.7;
+  color: rgba(253, 254, 255, 0.8);
+  animation: cine-fade 1s var(--ease-premium) 1.85s both;
+}
+
+.cine__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  animation: cine-fade 1s var(--ease-premium) 2s both;
+}
+
+.cine .btn--outline {
+  color: var(--brand-white);
+  border-color: rgba(253, 254, 255, 0.45);
+  background: rgba(253, 254, 255, 0.06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.cine .btn--outline:hover,
+.cine .btn--outline:focus-visible {
+  border-color: var(--brand-white);
+  background: rgba(253, 254, 255, 0.14);
+}
+
+
+
+.cine__track ul {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100vw;
+  justify-content: space-around;
+}
+
+.cine__track li {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 18px 20px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(253, 254, 255, 0.7);
+}
+
+.cine__track li::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--brand-red);
+  transform: rotate(45deg);
+}
+
+/* ANIMATIONS */
+@keyframes cine-push { from { transform: scale(1.18); } to { transform: scale(1); } }
+@keyframes cine-bar-top { from { transform: translateY(0); } to { transform: translateY(-101%); } }
+@keyframes cine-bar-bottom { from { transform: translateY(0); } to { transform: translateY(101%); } }
+@keyframes cine-giant-in {
+  from { opacity: 0; letter-spacing: 0.18em; filter: blur(14px); }
+  to { opacity: 1; letter-spacing: 0; filter: blur(0); }
+}
+@keyframes cine-shine {
+  0% { background-position: 100% 0; }
+  55%, 100% { background-position: 0 0; }
+}
+@keyframes cine-rise { from { transform: translateY(110%) rotate(3deg); } to { transform: none; } }
+@keyframes cine-fade { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes cine-marquee { to { transform: translateX(-50%); } }
+@keyframes cine-grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-4%, 3%); }
+  50% { transform: translate(3%, -5%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* pause everything when the hero is off screen (saves battery) */
+.cine.is-paused *,
+.cine.is-paused *::before {
+  animation-play-state: paused !important;
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .cine__giant {
+    top: 19%;
+    font-size: 13.5vw;
+  }
+
+  .cine__eyebrow {
+    font-size: 1.1rem;
+    letter-spacing: 0.16em;
+  }
+
+  .cine__eyebrow::before {
+    width: 26px;
+  }
+
+  .cine__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine__grain,
+  .cine__bar {
+    display: none;
+  }
+
+  .cine *,
+  .cine *::before {
+    animation: none !important;
+  }
+
+  .cine__content {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cine__giant {
+    transform: translate(-50%, -50%);
+  }
+}

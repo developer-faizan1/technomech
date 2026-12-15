@@ -1,0 +1,428 @@
+/* TECHNOMECH - HERO FX (load AFTER hero.css) */
+
+/* 1. OPENING TITLE SEQUENCE */
+.fx-intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-header, 1000) + 20);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: #03040f;
+  color: #fdfeff;
+  font-family: "Poppins", sans-serif;
+  transition: clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+  clip-path: inset(0 0 0 0);
+}
+.fx-intro-screen[hidden] { display: none; }
+.fx-intro-screen.is-done { clip-path: inset(0 0 100% 0); }
+.fx-intro-screen strong {
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  animation: fx-track 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fx-intro-screen i {
+  width: min(280px, 60vw);
+  height: 2px;
+  background: rgba(253, 254, 255, 0.15);
+}
+.fx-intro-screen i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #5a4bda, #fc1118);
+  transform: scaleX(var(--load, 0));
+  transform-origin: left;
+}
+.fx-intro-screen b {
+  font-size: 1.3rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+}
+/* hold the hero animations until the intro has finished */
+html.fx-loading .cine *,
+html.fx-loading .cine *::before { animation-play-state: paused !important; }
+
+/* 2. GIANT LETTERS FLIP IN ONE BY ONE */
+.cine .cine__giant { perspective: 900px; }
+.cine .cine__giant > span {
+  display: flex;
+  background: none;
+  -webkit-text-stroke: 0;
+  animation: none;
+}
+.cine__giant em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(253, 254, 255, 0.34);
+  transform-origin: 50% 100%;
+  animation:
+    fx-flip 1.3s cubic-bezier(0.22, 1, 0.36, 1) calc(0.6s + var(--n) * 0.08s) both,
+    fx-glow 6s ease-in-out calc(3s + var(--n) * 0.14s) infinite;
+}
+
+/* 3. X-RAY BLUEPRINT LENS */
+.fx-xray {
+  --lx: 70%;
+  --ly: 45%;
+  --lr: 0px;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-color: rgba(18, 24, 92, 0.82);
+  background-image:
+    linear-gradient(rgba(165, 156, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(165, 156, 255, 0.18) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 70%, transparent 100%);
+  mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 70%, transparent 100%);
+}
+.fx-xray svg { width: 100%; height: 100%; }
+.fx-xray path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.fx-duct { stroke: rgba(253, 254, 255, 0.55); stroke-width: 26; }
+.fx-duct-core { stroke: #171d63; stroke-width: 23; }
+.fx-cold { stroke: #8fd0ff; stroke-width: 4; }
+.fx-fire { stroke: #ff4a50; stroke-width: 4; }
+.fx-power { stroke: #ffd166; stroke-width: 2; }
+.fx-flow { stroke-dasharray: 14 18; animation: fx-flow 1.4s linear infinite; }
+
+/* 4. LIGHT SWEEP (anamorphic flare) */
+.fx-flare {
+  position: absolute;
+  top: 34%;
+  left: -50%;
+  z-index: 3;
+  width: 50%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #b9c4ff, transparent);
+  box-shadow: 0 0 28px 8px rgba(90, 75, 218, 0.55);
+  opacity: 0;
+  animation: fx-flare 9s cubic-bezier(0.6, 0, 0.4, 1) 2s infinite;
+}
+
+/* 5. SCROLL: the screen closes into a framed shot */
+.hero.cine {
+  clip-path: inset(0 calc(var(--scroll) * 6%) calc(var(--scroll) * 8%) round calc(var(--scroll) * 48px));
+}
+
+@keyframes fx-track { from { opacity: 0; letter-spacing: 0.9em; filter: blur(10px); } }
+@keyframes fx-flip { from { opacity: 0; transform: translateY(60%) rotateX(-90deg); filter: blur(12px); } }
+@keyframes fx-glow {
+  0%, 24%, 100% { color: transparent; text-shadow: none; }
+  10% { color: rgba(253, 254, 255, 0.35); text-shadow: 0 0 40px rgba(90, 75, 218, 0.9); }
+}
+@keyframes fx-flow { to { stroke-dashoffset: -64; } }
+@keyframes fx-flare {
+  0% { left: -50%; opacity: 0; }
+  8% { opacity: 0.9; }
+  28%, 100% { left: 110%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-xray, .fx-flare, .fx-intro-screen { display: none; }
+  .hero.cine { clip-path: none; }
+}
+
+/* TECHNOMECH - HERO FX 2 (load AFTER hero-fx.css)
+   Adds on top of the x-ray lens: HUD scanner ring, junction nodes,
+   click shockwave, live system telemetry. Lens itself is untouched. */
+
+/* 1. HUD SCANNER RING that rides the x-ray lens */
+.fx-hud {
+  --hx: 0px;
+  --hy: 0px;
+  --hr: 0px;
+  --ha: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: var(--ha);
+  transform: translate3d(var(--hx), var(--hy), 0);
+  will-change: transform, opacity;
+}
+.fx-hud__ring {
+  position: absolute;
+  width: calc(var(--hr) * 2);
+  height: calc(var(--hr) * 2);
+  left: calc(var(--hr) * -1);
+  top: calc(var(--hr) * -1);
+  border-radius: 50%;
+  border: 1px solid rgba(165, 156, 255, 0.55);
+  box-shadow:
+    0 0 40px rgba(90, 75, 218, 0.35),
+    inset 0 0 60px rgba(90, 75, 218, 0.18);
+}
+/* rotating tick marks */
+.fx-hud__ticks {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(253, 254, 255, 0.7) 0 0.6deg, transparent 0.6deg 6deg);
+  -webkit-mask: radial-gradient(circle, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  mask: radial-gradient(circle, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  animation: fx2-spin 24s linear infinite;
+}
+/* red arc that orbits the lens */
+.fx-hud__arc {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #fc1118;
+  border-right-color: rgba(252, 17, 24, 0.25);
+  filter: drop-shadow(0 0 8px rgba(252, 17, 24, 0.8));
+  animation: fx2-spin 3.2s linear infinite reverse;
+}
+/* radar sweep inside the lens */
+.fx-hud__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(165, 156, 255, 0.28), transparent 70deg, transparent);
+  animation: fx2-spin 4.5s linear infinite;
+}
+/* crosshair */
+.fx-hud__cross::before,
+.fx-hud__cross::after {
+  content: "";
+  position: absolute;
+  background: rgba(253, 254, 255, 0.55);
+}
+.fx-hud__cross::before { width: 26px; height: 1px; left: -13px; top: 0; }
+.fx-hud__cross::after { width: 1px; height: 26px; left: 0; top: -13px; }
+.fx-hud__cross {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.fx-hud__cross i {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #fc1118;
+  animation: fx2-ping 1.8s ease-out infinite;
+}
+/* readout tag */
+.fx-hud__tag {
+  position: absolute;
+  left: calc(var(--hr) * 0.72);
+  top: calc(var(--hr) * -0.9);
+  display: grid;
+  gap: 3px;
+  padding: 8px 12px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(253, 254, 255, 0.92);
+  background: rgba(7, 9, 32, 0.72);
+  border-left: 2px solid #fc1118;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.fx-hud__tag b { font-weight: 600; color: #a59cff; }
+.fx-hud__tag span { font-variant-numeric: tabular-nums; opacity: 0.75; }
+.fx-hud__tag::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  bottom: 0;
+  width: calc(var(--hr) * 0.2);
+  height: 1px;
+  background: rgba(253, 254, 255, 0.4);
+  transform-origin: right;
+  transform: rotate(-35deg);
+}
+
+/* 2. JUNCTION NODES (live inside the x-ray svg, so only the lens reveals them) */
+.fx-node-dot { fill: #fff; }
+.fx-node-pulse {
+  fill: none;
+  stroke: #fc1118;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fx2-node 2.4s ease-out infinite;
+  animation-delay: var(--nd, 0s);
+}
+.fx-node-box { fill: rgba(7, 9, 32, 0.85); stroke: rgba(165, 156, 255, 0.7); stroke-width: 1; }
+.fx-node-text {
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  fill: #fdfeff;
+}
+.fx-node-sub { font-family: "Poppins", sans-serif; font-size: 11px; letter-spacing: 1.5px; fill: #a59cff; }
+
+/* 3. CLICK SHOCKWAVE */
+.fx-shock {
+  position: absolute;
+  z-index: 5;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 2px solid #a59cff;
+  box-shadow: 0 0 30px rgba(90, 75, 218, 0.8), inset 0 0 20px rgba(90, 75, 218, 0.6);
+  animation: fx2-shock 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.fx-shock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #fc1118;
+  animation: fx2-shock 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+/* 4. LIVE TELEMETRY PANEL */
+.fx-telemetry {
+  position: absolute;
+  right: clamp(16px, 4vw, 64px);
+  bottom: 110px;
+  z-index: 4;
+  width: 270px;
+  padding: 16px 18px 14px;
+  font-family: "Poppins", sans-serif;
+  color: #fdfeff;
+  background: linear-gradient(160deg, rgba(253, 254, 255, 0.12), rgba(253, 254, 255, 0.03));
+  border: 1px solid rgba(253, 254, 255, 0.18);
+  border-radius: 14px;
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 20px 50px rgba(3, 4, 15, 0.5);
+  animation: fx2-panel 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2.6s both;
+  transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -9px), 0);
+}
+.fx-telemetry__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.fx-telemetry__head::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ddc84;
+  box-shadow: 0 0 10px #3ddc84;
+  animation: fx2-blink 1.6s ease-in-out infinite;
+}
+.fx-row { margin-top: 12px; }
+.fx-row__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+}
+.fx-row__top span { display: flex; align-items: center; gap: 8px; opacity: 0.8; }
+.fx-row__top span::before {
+  content: "";
+  width: 9px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+.fx-row__top b { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fx-row__top small { font-size: 1rem; font-weight: 400; opacity: 0.6; margin-left: 3px; }
+.fx-row__bar {
+  position: relative;
+  height: 3px;
+  margin-top: 7px;
+  border-radius: 3px;
+  background: rgba(253, 254, 255, 0.12);
+  overflow: hidden;
+}
+.fx-row__bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+  transform-origin: left;
+  transform: scaleX(var(--v, 0.5));
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 5. SCROLL CUE */
+.fx-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(253, 254, 255, 0.7);
+  pointer-events: none;
+  opacity: calc(1 - var(--scroll, 0) * 4);
+  animation: fx2-fade 1s ease 3s both;
+}
+.fx-scroll i {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(rgba(253, 254, 255, 0.15), rgba(253, 254, 255, 0.15));
+  position: relative;
+  overflow: hidden;
+}
+.fx-scroll i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 16px;
+  background: linear-gradient(transparent, #fc1118);
+  animation: fx2-drip 1.8s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+@keyframes fx2-spin { to { transform: rotate(360deg); } }
+@keyframes fx2-ping { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(4.5); opacity: 0; } }
+@keyframes fx2-node { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes fx2-shock { from { transform: scale(1); opacity: 1; } to { transform: scale(26); opacity: 0; } }
+@keyframes fx2-panel { from { opacity: 0; transform: translate3d(40px, 0, 0); } }
+@keyframes fx2-blink { 50% { opacity: 0.3; } }
+@keyframes fx2-fade { from { opacity: 0; } }
+@keyframes fx2-drip { from { transform: translateY(-16px); } to { transform: translateY(46px); } }
+
+/* hide extras on tablets / phones, keep lens clean */
+@media (max-width: 991px) {
+  .fx-telemetry, .fx-scroll, .fx-hud__tag { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-hud, .fx-telemetry, .fx-scroll, .fx-shock { display: none; }
+}
+
+
+
+

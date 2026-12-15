@@ -53,6 +53,7 @@
 
     initTheme();
     initMobileNav();
+    initActiveLink();
     initScrollEffects();
     initGlow(header);
     initGlow(footer);
@@ -279,6 +280,33 @@
       });
 
       syncPanel();
+    }
+
+    /* ------------------------------------------------------------------
+       ACTIVE MENU LINK: highlights the page the visitor is on
+    ------------------------------------------------------------------ */
+    function initActiveLink() {
+      /* "/", "/index.html" and "/index" all count as the same page */
+      function pageName(path) {
+        var last = path.split("/").pop().toLowerCase().replace(/\.html$/, "");
+        return last || "index";
+      }
+
+      var here = pageName(window.location.pathname);
+      var links = document.querySelectorAll(".site-nav__link, .site-nav__sublink");
+
+      Array.prototype.forEach.call(links, function (a) {
+        if (pageName(a.pathname) !== here) return;
+
+        a.classList.add("is-active");
+        a.setAttribute("aria-current", "page");
+
+        /* on a service page, highlight "Services" too */
+        var dropdown = a.closest(".has-dropdown");
+        if (dropdown) {
+          dropdown.querySelector(".site-nav__link").classList.add("is-active");
+        }
+      });
     }
 
     /* ------------------------------------------------------------------

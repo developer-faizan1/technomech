@@ -1424,3 +1424,8 @@ body:not(.has-hero) .site-header.is-scrolled {
   background: rgba(255, 255, 255, 0.14);
 }
 
+/* current page inside the Services dropdown */
+.site-nav__sublink.is-active {
+  color: var(--hf-accent);
+  font-weight: 600;
+}

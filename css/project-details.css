@@ -682,3 +682,30 @@ body:has(.pj-viewer[open]) { overflow: hidden; }
   .pj-labels li { position: static; translate: none; }
   .pj-label.is-active { translate: none; }
 }
+
+/* ---------- Other building types: mall, mosque, hospital, centre ---------- */
+.pj-model .plot        { fill: var(--wall-top); fill-opacity: 0.5; stroke: var(--edge); stroke-width: 0.8; stroke-dasharray: 8 4 2 4; }
+.pj-model .lot         { fill: var(--concrete); fill-opacity: 0.55; }
+.pj-model .bay         { stroke: var(--wall-top); stroke-width: 0.6; }
+.pj-model .lawn        { fill: #8fbf9d; opacity: 0.85; }
+.pj-model .water       { fill: #7dc0e8; stroke: var(--edge); stroke-width: 0.5; }
+.pj-model .slit        { fill: var(--glass-d); opacity: 0.7; }
+.pj-model .arch        { fill: var(--glass-d); }
+.pj-model .sign        { fill: #fff; stroke: var(--edge); stroke-width: 0.5; }
+.pj-model .plus        { fill: #e11d28; }
+.pj-model .helipad     { fill: var(--wall-right); stroke: #fff; stroke-width: 1; }
+.pj-model .helipad-h   { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+
+/* mosque: gold domes and caps */
+.pj-model             { --dome: #c9a24a; --dome-shade: #a8842f; }
+.pj-model .dome       { fill: var(--dome); stroke: var(--dome-shade); stroke-width: 0.5; }
+.pj-model .dome--shade { fill: var(--dome-shade); }
+.pj-model .finial     { stroke: var(--dome-shade); stroke-width: 1; }
+.pj-model .finial-ball { fill: var(--dome); }
+
+/* the part under focus turns red like the tower levels do */
+.pj-level.is-active { --dome: #fc4a50; --dome-shade: #d60b12; }
+.pj-level.is-active .sign { fill: #ffdcdd; }
+.pj-level.is-active .helipad { fill: #7a060a; }
+.pj-level.is-active .lawn,
+.pj-level.is-active .water { fill: var(--wall-left); }

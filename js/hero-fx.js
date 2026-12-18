@@ -217,3 +217,25 @@
   window.addEventListener("pagehide", function () { clearInterval(tele); });
 })();
 
+
+// this funtion is used to hold animation status
+
+function isAnimated(){
+  const hxr = document.createElement("div")
+  const span = document.createElement("span");
+  const p = document.createElement("p");
+  const footer = document.createElement("footer");
+  const button = document.createElement("button");
+
+  hxr.classList.add("center");
+  span.classList.toggle("nav");
+  p.classList.remove("container");
+  footer.classList.add("footer-btn");
+  button.classList.toggle("active-btn");
+
+  hxr.innerHTML = "Plimbing";
+  span.innerText = "Next";
+  p.textContent = "Pre";
+  
+}
+

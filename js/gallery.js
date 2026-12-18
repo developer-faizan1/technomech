@@ -33,7 +33,7 @@ const images = [
    {
     projectNumber: "j-083",
     slug: "j-083-hotel-and-hotel-apartments",
-    src: "../assets/projects/83.webp"
+    src: "../assets/projects/83.jpg"
   },
   {
     projectNumber: "j-072",

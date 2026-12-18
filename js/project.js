@@ -15,13 +15,21 @@
   const typeSelect = $("projectTypeFilter");
   const locationSelect = $("projectLocationFilter");
   const sortSelect = $("projectSort");
-  const tabs = [...document.querySelectorAll(".pj-tab")];
+  const statusSelect = $("projectStatusFilter");
+  const searchInput = $("projectSearch");
+  const searchClear = $("searchClear");
+  const voiceBtn = $("voiceSearch");
+  const voiceOverlay = $("voiceOverlay");
+  const voiceTitle = $("voiceTitle");
+  const voiceText = $("voiceText");
+  const voiceHint = $("voiceHint");
+  const voiceClose = $("voiceClose");
+  const voiceBigMic = $("voiceBigMic");
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   let projects = [];
-  let status = "";
   let page = 1;
   let observer;
 
@@ -53,6 +61,15 @@
   function fillSelect(select, values) {
     values.forEach((v) => select.add(new Option(v, v)));
   }
+
+  /* every typed word must appear somewhere in the project's text */
+  const matchesSearch = (p, words) => {
+    const haystack = key([
+      p.title, p.projectNumber, p.projectType, getLocation(p),
+      p.projectDescription, p.slug, getStatus(p),
+    ].map(text).join(" "));
+    return words.every((w) => haystack.includes(w));
+  };
 
   /* ---------- card ---------- */
   function cardHTML(p, index) {
@@ -160,8 +177,11 @@
 
   /* ---------- filter, sort, render ---------- */
   function render() {
+    const words = key(searchInput.value).split(" ").filter(Boolean);
+
     const result = projects.filter((p) =>
-      (!status || getStatus(p) === status) &&
+      (!words.length || matchesSearch(p, words)) &&
+      (!statusSelect.value || getStatus(p) === statusSelect.value) &&
       (!typeSelect.value || key(p.projectType) === key(typeSelect.value)) &&
       (!locationSelect.value || key(getLocation(p)) === key(locationSelect.value)));
 
@@ -193,32 +213,131 @@
     addPointerEffects();
   }
 
-  function setStatus(value) {
-    status = value;
-    tabs.forEach((tab, i) => {
-      const on = tab.dataset.status === value;
-      tab.classList.toggle("is-active", on);
-      tab.setAttribute("aria-pressed", String(on));
-      if (on) tab.parentElement.style.setProperty("--tab", i);
-    });
-  }
-
   function reset() {
-    setStatus("");
+    statusSelect.value = "";
     typeSelect.value = "";
     locationSelect.value = "";
     sortSelect.value = "default";
+    searchInput.value = "";
+    searchClear.hidden = true;
     page = 1;
     render();
   }
 
-  tabs.forEach((tab) =>
-    tab.addEventListener("click", () => {
-      setStatus(tab.dataset.status);
+  /* ---------- search (typed + voice) ---------- */
+  let searchTimer;
+  function runSearch() {
+    searchClear.hidden = !searchInput.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
       page = 1;
       render();
-    }));
-  [typeSelect, locationSelect, sortSelect].forEach((s) =>
+    }, 150);
+  }
+
+  searchInput.addEventListener("input", runSearch);
+  searchClear.addEventListener("click", () => {
+    searchInput.value = "";
+    runSearch();
+    searchInput.focus();
+  });
+
+  /* voice search: YouTube-style popup, closes by itself once it has the result */
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognition) {
+    voiceBtn.hidden = false;
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = true;
+    recognition.continuous = false;
+    recognition.maxAlternatives = 1;
+
+    let heard = "";
+    let cancelled = false;
+    let closeTimer;
+
+    const setState = (state, title, hint = "") => {
+      voiceOverlay.dataset.state = state;
+      voiceTitle.textContent = title;
+      voiceHint.textContent = hint;
+    };
+
+    const closeVoice = () => {
+      clearTimeout(closeTimer);
+      voiceOverlay.hidden = true;
+      voiceBtn.focus({ preventScroll: true });
+    };
+
+    const cancelVoice = () => {
+      cancelled = true;
+      try { recognition.abort(); } catch (err) { /* not running */ }
+      closeVoice();
+    };
+
+    function startVoice() {
+      clearTimeout(closeTimer);
+      heard = "";
+      cancelled = false;
+      voiceText.textContent = "";
+      setState("listening", "Listening...", "Say a project name, type or location");
+      voiceOverlay.hidden = false;
+      voiceClose.focus({ preventScroll: true });
+      try { recognition.start(); } catch (err) { /* already running */ }
+    }
+
+    recognition.addEventListener("result", (e) => {
+      heard = [...e.results].map((r) => r[0].transcript).join(" ").trim();
+      voiceText.textContent = heard;
+    });
+
+    recognition.addEventListener("error", (e) => {
+      if (cancelled || e.error === "aborted") return;
+      const messages = {
+        "not-allowed": ["Microphone is blocked", "Allow microphone access in your browser, then tap the mic"],
+        "service-not-allowed": ["Microphone is blocked", "Allow microphone access in your browser, then tap the mic"],
+        "audio-capture": ["No microphone found", "Connect a microphone and try again"],
+        "network": ["Connection problem", "Check your internet and tap the mic to try again"],
+        "no-speech": ["Didn't catch that", "Tap the mic and try again"],
+      };
+      const [title, hint] = messages[e.error] || ["Something went wrong", "Tap the mic and try again"];
+      setState("error", title, hint);
+    });
+
+    recognition.addEventListener("end", () => {
+      if (cancelled || voiceOverlay.dataset.state === "error") return;
+
+      const query = heard.replace(/[.?!,]+$/, "").trim();
+      if (!query) {
+        setState("error", "Didn't catch that", "Tap the mic and try again");
+        return;
+      }
+
+      searchInput.value = query;
+      runSearch();
+      setState("done", "Showing results", "");
+      voiceText.textContent = `\u201C${query}\u201D`;
+      closeTimer = setTimeout(closeVoice, 900);
+    });
+
+    voiceBtn.addEventListener("click", startVoice);
+    voiceClose.addEventListener("click", cancelVoice);
+    voiceOverlay.addEventListener("click", (e) => {
+      if (e.target === voiceOverlay) cancelVoice();
+    });
+    voiceBigMic.addEventListener("click", () => {
+      if (voiceOverlay.dataset.state === "listening") {
+        try { recognition.stop(); } catch (err) { /* not running */ }
+      } else {
+        startVoice();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !voiceOverlay.hidden) cancelVoice();
+    });
+  }
+
+  [statusSelect, typeSelect, locationSelect, sortSelect].forEach((s) =>
     s.addEventListener("change", () => {
       page = 1;
       render();

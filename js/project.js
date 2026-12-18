@@ -365,10 +365,16 @@
 
       render();
     } catch (error) {
-      console.error("Projects loading error:", error);
-      list.innerHTML = '<p class="pj-loading">Unable to load projects. Please check the JSON file.</p>';
+      list.innerHTML = '<p class="pj-loading">Unable to load projects...</p>';
     }
   }
 
   load();
 })();
+
+
+const voiceToSerach = () =>{
+  const getVoice = document.getElementById("voice");
+  const text = document.createElement("div");
+  let resVoice = document
+}

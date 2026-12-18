@@ -1075,12 +1075,53 @@
   display: none;
 }
 
-/* no tilt or lift */
+/* smooth 3D tilt: JS eases --rx / --ry every frame, so the transform itself
+   has no CSS transition. The hover lift uses the separate `translate`
+   property, which keeps its own smooth transition. */
 .sv-card,
 .sv-card:hover,
 .sv-card:focus-within {
-  transform: none;
-  will-change: auto;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  translate: 0 0;
+  will-change: transform;
+  transition:
+    translate 0.5s var(--sv-ease),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease,
+    background-color var(--transition);
+}
+
+.sv-card:hover,
+.sv-card:focus-within {
+  translate: 0 -6px;
+}
+
+.sv-card.is-tilting {
+  transition:
+    translate 0.5s var(--sv-ease),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease,
+    background-color var(--transition);
+}
+
+/* touch / reduced motion: keep cards flat */
+@media not all and (hover: hover) and (pointer: fine) {
+  .sv-card,
+  .sv-card:hover,
+  .sv-card:focus-within {
+    transform: none;
+    translate: none;
+    will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-card,
+  .sv-card:hover,
+  .sv-card:focus-within {
+    transform: none;
+    translate: none;
+  }
 }
 
 .sv-card::after {
